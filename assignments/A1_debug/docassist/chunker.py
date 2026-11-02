@@ -106,6 +106,8 @@ def chunk_document(doc: Document, size: int = None, overlap: int = None) -> list
             length = sum(len(b) for b in buf)
         buf.append(block)
         length += len(block)
+    if buf:
+        chunks.append(_make(doc, buf, len(chunks)))
     return chunks
 
 
