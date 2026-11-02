@@ -18,11 +18,11 @@ class VectorStore:
         return len(self.vectors)
 
     def search(self, query_vec: np.ndarray, n: int, allowed: np.ndarray = None) -> list[tuple[int, float]]:
-        dist = 1.0 - self.vectors @ np.asarray(query_vec, dtype=np.float32)
+        sims = self.vectors @ np.asarray(query_vec, dtype=np.float32)
         if allowed is not None:
-            dist = np.where(allowed, dist, np.inf)
-        order = np.argsort(dist)[:n]
-        return [(int(i), float(dist[i])) for i in order if np.isfinite(dist[i])]
+            sims = np.where(allowed, sims, -np.inf)
+        order = np.argsort(-sims)[:n]
+        return [(int(i), float(sims[i])) for i in order if np.isfinite(sims[i])]
 
 
 class BM25:
