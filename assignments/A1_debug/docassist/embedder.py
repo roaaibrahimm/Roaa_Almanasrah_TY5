@@ -63,9 +63,9 @@ def _embed(texts: list[str], model: str, batch_size: int = 16) -> np.ndarray:
 
 def embed_documents(texts: list[str]) -> np.ndarray:
     """Document side: each passage gets the retrieval instruction."""
-    return _embed([config.QUERY_INSTRUCTION + t for t in texts], config.EMBED_MODEL)
+    return _embed(texts, config.EMBED_MODEL)
 
 
 def embed_query(text: str) -> np.ndarray:
     """Query side: the question as the user typed it."""
-    return _embed([text], config.EMBED_MODEL)[0]
+    return _embed([config.QUERY_INSTRUCTION + text], config.EMBED_MODEL)[0]
