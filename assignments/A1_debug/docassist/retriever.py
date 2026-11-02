@@ -31,7 +31,7 @@ class Index:
         self.chunks = chunks
         self.roles = roles
         self.store = VectorStore(embed_documents([c.text for c in chunks]))
-        self.bm25 = BM25([tokenize(c.text) for c in chunks])
+        self.bm25 = BM25([tokenize(normalize_arabic(c.text)) for c in chunks])
 
     @classmethod
     def build(cls, folder=None):
