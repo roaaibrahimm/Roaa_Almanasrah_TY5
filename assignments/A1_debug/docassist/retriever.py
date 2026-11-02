@@ -56,7 +56,7 @@ def retrieve(index: Index, question: str, role: str, k: int = None) -> Retrieval
     allowed = index.allowed_mask(role)
     query = normalize_arabic(question)
     dense = index.store.search(embed_query(query), config.CANDIDATES, allowed=allowed)
-    sparse = index.bm25.search(tokenize(query), config.CANDIDATES)
+    sparse = index.bm25.search(tokenize(query), config.CANDIDATES, allowed=allowed)
     sim = dict(dense)
     hits = [Hit(index.chunks[row], sim.get(row, 0.0), score) for row, score in rrf([dense, sparse])[:k]]
     best = dense[0][1] if dense else 0.0          # the closest chunk the role may read
