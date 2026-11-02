@@ -1,0 +1,14 @@
+{
+  "NWS-AR-08_Vehicle_Use_Instructions_ar.md": {"category": "general", "lang": "ar", "effective_date": "2026-03-01", "source": "converted from the 2019 PDF archive"},
+  "NWS-AR-09_Leak_Reporting_Procedure_ar.md": {"category": "general", "lang": "ar", "effective_date": "2026-01-01"},
+  "NWS-CIRC-2026-07_Remote_Work_Update.md": {"category": "general", "lang": "en", "effective_date": "2026-07-01", "supersedes": ["NWS-HR-02_Remote_Work_Policy_2024.md"]},
+  "NWS-CS-06_Customer_Complaints_SLA.md": {"category": "general", "lang": "en", "effective_date": "2026-04-01"},
+  "NWS-FIN-03_Travel_and_Per_Diem_Policy.md": {"category": "general", "lang": "en", "effective_date": "2026-02-01"},
+  "NWS-FIN-04_Salary_Scales_and_Overtime_Rates_CONFIDENTIAL.md": {"category": "finance_confidential", "lang": "en", "effective_date": "2026-01-01"},
+  "NWS-GEN-11_Customer_Branches.md": {"category": "general", "lang": "en", "effective_date": "2026-01-01"},
+  "NWS-HR-01_Employee_Handbook.md": {"category": "general", "lang": "en", "effective_date": "2025-01-01"},
+  "NWS-HR-02_Remote_Work_Policy_2024.md": {"category": "general", "lang": "en", "effective_date": "2024-03-01"},
+  "NWS-IT-07_Password_and_Access_Policy.md": {"category": "general", "lang": "en", "effective_date": "2025-05-01"},
+  "NWS-MGT-10_Procurement_Authority_Matrix.md": {"category": "management", "lang": "en", "effective_date": "2026-01-01"},
+  "NWS-OPS-05_Field_Safety_Rules.md": {"category": "general", "lang": "en", "effective_date": "2025-09-01"}
+}

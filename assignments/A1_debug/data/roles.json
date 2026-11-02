@@ -1,0 +1,8 @@
+{
+  "roles": {
+    "employee": ["general"],
+    "hr": ["general", "finance_confidential"],
+    "finance": ["general", "finance_confidential"],
+    "management": ["general", "finance_confidential", "management"]
+  }
+}

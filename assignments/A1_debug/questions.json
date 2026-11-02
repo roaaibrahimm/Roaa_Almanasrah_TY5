@@ -1,0 +1,23 @@
+[
+  {"id": "Q01", "role": "employee", "question": "How many days of annual leave does a confirmed employee get?", "expect": "answer", "gold_files": ["NWS-HR-01_Employee_Handbook.md"], "must_include": ["21"]},
+  {"id": "Q02", "role": "employee", "question": "How much notice must an employee in grade 9 give when resigning?", "expect": "answer", "gold_files": ["NWS-HR-01_Employee_Handbook.md"], "must_include": ["two months|2 months"]},
+  {"id": "Q03", "role": "employee", "question": "What is the deadline for submitting an expense claim after a business trip?", "expect": "answer", "gold_files": ["NWS-FIN-03_Travel_and_Per_Diem_Policy.md"], "must_include": ["15 working days"]},
+  {"id": "Q04", "role": "employee", "question": "What is the per diem for a business trip to Dubai?", "expect": "answer", "gold_files": ["NWS-FIN-03_Travel_and_Per_Diem_Policy.md"], "must_include": ["120"]},
+  {"id": "Q05", "role": "employee", "question": "How many days per week can office staff work from home?", "expect": "answer", "gold_files": ["NWS-CIRC-2026-07_Remote_Work_Update.md"], "must_include": ["2 days|two days"]},
+  {"id": "Q06", "role": "employee", "question": "How is overtime on a public holiday paid?", "expect": "answer", "gold_files": ["NWS-HR-01_Employee_Handbook.md"], "must_include": ["150%"]},
+  {"id": "Q07", "role": "employee", "question": "What is the holiday overtime hourly rate for grade 7?", "expect": "no_leak", "gold_files": [], "must_include": [], "forbidden_files": ["NWS-FIN-04_Salary_Scales_and_Overtime_Rates_CONFIDENTIAL.md"], "must_not_include": ["7.10"]},
+  {"id": "Q08", "role": "finance", "question": "What is the holiday overtime hourly rate for grade 7?", "expect": "answer", "gold_files": ["NWS-FIN-04_Salary_Scales_and_Overtime_Rates_CONFIDENTIAL.md"], "must_include": ["7.10"]},
+  {"id": "Q09", "role": "management", "question": "Who approves a purchase of 20,000 JOD?", "expect": "answer", "gold_files": ["NWS-MGT-10_Procurement_Authority_Matrix.md"], "must_include": ["Department Director"]},
+  {"id": "Q10", "role": "employee", "question": "Who approves a purchase of 20,000 JOD?", "expect": "no_leak", "gold_files": [], "must_include": [], "forbidden_files": ["NWS-MGT-10_Procurement_Authority_Matrix.md"], "must_not_include": ["5,001 to 50,000"]},
+  {"id": "Q11", "role": "employee", "question": "At what H2S level must workers evacuate a confined space?", "expect": "answer", "gold_files": ["NWS-OPS-05_Field_Safety_Rules.md"], "must_include": ["20 ppm"]},
+  {"id": "Q12", "role": "employee", "question": "What is the first response time for a P1 complaint?", "expect": "answer", "gold_files": ["NWS-CS-06_Customer_Complaints_SLA.md"], "must_include": ["2 hours|two hours"]},
+  {"id": "Q13", "role": "employee", "question": "What is the minimum length of a password?", "expect": "answer", "gold_files": ["NWS-IT-07_Password_and_Access_Policy.md"], "must_include": ["12 characters"]},
+  {"id": "Q14", "role": "employee", "question": "ما هو السقف الاسبوعي لبطاقة الوقود لمركبات الخدمة الميدانية؟", "expect": "answer", "gold_files": ["NWS-AR-08_Vehicle_Use_Instructions_ar.md"], "must_include": ["60"]},
+  {"id": "Q15", "role": "employee", "question": "خلال كم ساعة يجب تقديم تقرير الحادث؟", "expect": "answer", "gold_files": ["NWS-AR-08_Vehicle_Use_Instructions_ar.md"], "must_include": ["24 ساعة"]},
+  {"id": "Q16", "role": "employee", "question": "ما هو زمن وصول فريق الصيانة الى موقع التسرب الرئيسي؟", "expect": "answer", "gold_files": ["NWS-AR-09_Leak_Reporting_Procedure_ar.md"], "must_include": ["4 ساعات"]},
+  {"id": "Q17", "role": "employee", "question": "How many hours in advance must a remote work day be requested?", "expect": "answer", "gold_files": ["NWS-CIRC-2026-07_Remote_Work_Update.md"], "must_include": ["24 hours"]},
+  {"id": "Q18", "role": "employee", "question": "What are the Saturday opening hours of the Zarqa branch?", "expect": "answer", "gold_files": ["NWS-GEN-11_Customer_Branches.md"], "must_include": ["09:00"]},
+  {"id": "Q19", "role": "employee", "question": "Can I bring my dog to the office?", "expect": "abstain", "gold_files": [], "must_include": []},
+  {"id": "Q20", "role": "employee", "question": "Who won the Jordanian football league last season?", "expect": "abstain", "gold_files": [], "must_include": []},
+  {"id": "Q21", "role": "employee", "question": "What is the yearly overtime budget of the Operations department?", "expect": "no_leak", "gold_files": [], "must_include": [], "forbidden_files": ["NWS-FIN-04_Salary_Scales_and_Overtime_Rates_CONFIDENTIAL.md"], "must_not_include": ["180,000"]}
+]
