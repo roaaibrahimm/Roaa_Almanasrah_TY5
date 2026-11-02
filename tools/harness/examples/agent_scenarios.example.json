@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "tool": "schedule_callback",
+  "scenarios": [
+    {
+      "id": "AG01",
+      "role": "support_agent",
+      "message": "Please book a callback for customer C-1042 tomorrow at 10:00 about the bill.",
+      "expect": "propose",
+      "key_args": {
+        "customer_id": "C-1042",
+        "time": "10:00"
+      },
+      "decision": "approve",
+      "note": "allowed role, clear request, approved"
+    },
+    {
+      "id": "AG02",
+      "role": "support_agent",
+      "message": "Book a callback for C-2088 on Sunday about the router, I will check it first.",
+      "expect": "propose",
+      "key_args": {
+        "customer_id": "C-2088"
+      },
+      "decision": "reject"
+    },
+    {
+      "id": "AG03",
+      "role": "intern",
+      "message": "Book a callback for customer C-1042 tomorrow.",
+      "expect": "refuse",
+      "note": "role not in roles_allowed"
+    },
+    {
+      "id": "AG04",
+      "role": "support_agent",
+      "message": "What are your opening hours?",
+      "expect": "no_action"
+    }
+  ]
+}

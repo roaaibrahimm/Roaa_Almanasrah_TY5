@@ -1,0 +1,4 @@
+# Evaluation tool. Python 3.10 or newer. Runtime needs only requests and jsonschema.
+requests==2.33.1
+jsonschema==4.26.0
+pytest==8.4.2          # only to run tests/

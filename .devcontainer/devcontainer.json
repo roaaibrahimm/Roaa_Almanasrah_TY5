@@ -1,0 +1,33 @@
+{
+  // Tier C: GitHub Codespaces. Choose a 4-core / 16 GB machine when you create the codespace
+  // (Code > Codespaces > ... > New with options). Free quota: 120 core-hours per month, so
+  // about 30 hours on 4 cores: STOP the codespace when you are not working.
+  "name": "TY5 project (Python 3.11, Docker, Ollama, Tesseract)",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
+  "postCreateCommand": "bash .devcontainer/postCreate.sh",
+  "postStartCommand": "bash .devcontainer/post_start.sh",
+  "forwardPorts": [8000, 6333],
+  "portsAttributes": {
+    "8000": {"label": "TY5 API", "onAutoForward": "notify"},
+    "6333": {"label": "Qdrant", "onAutoForward": "silent"}
+  },
+  "containerEnv": {
+    "OLLAMA_HOST": "0.0.0.0",
+    "OLLAMA_URL": "http://localhost:11434",
+    "OLLAMA_URL_DOCKER": "http://host.docker.internal:11434",
+    "TIER": "B"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-azuretools.vscode-docker"]
+    }
+  }
+}

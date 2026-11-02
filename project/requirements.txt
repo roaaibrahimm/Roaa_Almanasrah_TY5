@@ -1,0 +1,19 @@
+# Runtime dependencies of the service (installed in the Docker image and in your venv).
+# Python 3.11 (3.10 to 3.12 work). Add what you need, remove what you do not use, keep pins.
+fastapi==0.142.2
+uvicorn==0.46.0
+python-multipart==0.0.20      # multipart uploads for POST /extract
+python-dotenv==1.2.2
+requests==2.33.1
+openai==3.19.2                # OpenAI compatible client, pointed at Ollama /v1 by default
+qdrant-client==1.19.1         # Qdrant server (Docker) or local mode (QdrantClient(path=...))
+jsonschema==4.26.0            # validate extraction output against the pack schemas
+# documents
+pypdf==6.19.0
+python-docx==1.2.0
+pypdfium2==5.14.0             # render PDF pages to images for OCR (no poppler needed)
+# OCR (the tesseract binary with ara+eng is installed by the Dockerfile and the setup scripts)
+pytesseract==0.3.13
+opencv-python-headless==5.0.0.93
+numpy==2.4.4
+pillow==11.3.0

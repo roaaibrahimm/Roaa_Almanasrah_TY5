@@ -1,0 +1,13 @@
+# Keep the build context small; data, config and schemas are mounted by docker-compose.yml
+**/__pycache__
+**/*.pyc
+.venv*
+venv
+.env
+.pytest_cache
+.pytest_state
+qdrant_data
+state
+data
+eval
+tests

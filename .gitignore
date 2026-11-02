@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+.pytest_cache/
+.pytest_state/
+# secrets and local state
+.env
+project/.env
+project/qdrant_data/
+project/state/
+qdrant_data/
+chroma_db/
+# harness outputs in reports/ are NOT ignored: commit the runs you cite in deliverables/
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# data caches (OCR output, embeddings, parsed pages): keep them out of git unless you commit
+# a pre-processing result on purpose (Tier C, Kaggle) and say so in SETUP.md
+.cache/
+cache/
+project/data/cache/
+project/.pytest_state/
+*.sqlite
+*.db

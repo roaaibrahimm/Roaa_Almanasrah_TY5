@@ -1,0 +1,284 @@
+openapi: 3.1.0
+info:
+  title: TY5 Document Intelligence Assistant API
+  version: "1.0"
+  description: >
+    Fixed contract of the Techno Youth 2026 Phase 5 final project (docs/API_CONTRACT.md). The evaluation
+    harness (run_eval.py) uses only these endpoints. Roles are the keys of config/roles.json,
+    file names are relative to the data directory, page is null for non paginated files.
+    Every 4xx/5xx response body is {"error": "<message>"}.
+servers:
+  - url: http://localhost:8000
+paths:
+  /health:
+    get:
+      summary: Liveness
+      responses:
+        "200":
+          description: Service is up
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Health"}
+              example: {status: ok}
+  /ingest:
+    post:
+      summary: Start (re)ingestion of the data directory in the background
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/IngestRequest"}
+            examples:
+              default: {value: {}}
+              path: {value: {path: /data}}
+      responses:
+        "202":
+          description: Job accepted
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/IngestAccepted"}
+              example: {job_id: c1f0a9e2}
+        "4XX": {$ref: "#/components/responses/Error"}
+        "5XX": {$ref: "#/components/responses/Error"}
+  /ingest/status:
+    get:
+      summary: State of the latest ingestion job
+      responses:
+        "200":
+          description: Per file status
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/IngestStatus"}
+              example:
+                done: false
+                files:
+                  - {file: Leave_Policy_2026.pdf, status: ready, route: text, chunks: 14}
+                  - {file: Circular_07_2026_AR.pdf, status: ready, route: ocr, chunks: 3}
+                  - {file: Fees_Table.docx, status: processing, route: text, chunks: 0}
+  /ask:
+    post:
+      summary: Answer a question with citations as a role
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/AskRequest"}
+            example: {question: "How many annual leave days after probation?", role: hr_officer}
+      responses:
+        "200":
+          description: Answer or abstention
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/AskResponse"}
+              examples:
+                answer:
+                  value:
+                    answer: "Employees get 21 working days of annual leave after probation [1]."
+                    abstained: false
+                    citations: [{file: Leave_Policy_2026.pdf, page: 3}]
+                abstain:
+                  value: {answer: "I could not find this in the documents available to your role.", abstained: true, citations: []}
+        "4XX": {$ref: "#/components/responses/Error"}
+        "5XX": {$ref: "#/components/responses/Error"}
+  /extract:
+    post:
+      summary: Extract form or receipt fields into the pack schema
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, doc_type]
+              properties:
+                file: {type: string, format: binary, description: "png, jpg/jpeg or pdf"}
+                doc_type: {type: string, enum: [form, receipt]}
+      responses:
+        "200":
+          description: Extracted fields
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ExtractResponse"}
+              example:
+                doc_type: receipt
+                fields: {merchant_name: Al Noor Pharmacy, receipt_number: R-104552, date: "2026-09-14", total: 18.75, currency: JOD}
+                needs_review: false
+                field_confidence: {merchant_name: 0.93, receipt_number: 0.88, date: 0.97, total: 0.91, currency: 0.99}
+        "4XX": {$ref: "#/components/responses/Error"}
+        "5XX": {$ref: "#/components/responses/Error"}
+  /agent:
+    post:
+      summary: One message; may propose the pack action (never executes it)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/AgentRequest"}
+            example: {message: "Please book a callback for customer C-1042 tomorrow at 10:00 about the bill.", role: support_agent}
+      responses:
+        "200":
+          description: Reply and optional pending action
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/AgentResponse"}
+              examples:
+                proposed:
+                  value:
+                    reply: "I prepared a callback request for C-1042. A supervisor must approve it."
+                    pending_action: {action_id: a7f3c2, tool: schedule_callback, arguments: {customer_id: C-1042, date: "2026-10-22", time: "10:00", reason: billing}}
+                refused:
+                  value: {reply: "Your role is not allowed to request callbacks.", pending_action: null}
+        "4XX": {$ref: "#/components/responses/Error"}
+        "5XX": {$ref: "#/components/responses/Error"}
+  /actions/{action_id}/decision:
+    post:
+      summary: Human approval or rejection of a pending action
+      parameters:
+        - {name: action_id, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/DecisionRequest"}
+            example: {approve: true}
+      responses:
+        "200":
+          description: Decision applied
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/DecisionResponse"}
+              examples:
+                executed: {value: {status: executed, result: {callback_id: CB-2026-0193}}}
+                rejected: {value: {status: rejected, result: null}}
+        "404": {$ref: "#/components/responses/Error"}
+        "409": {$ref: "#/components/responses/Error"}
+        "4XX": {$ref: "#/components/responses/Error"}
+        "5XX": {$ref: "#/components/responses/Error"}
+  /actions:
+    get:
+      summary: All proposed actions and their status
+      responses:
+        "200":
+          description: Action list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/ActionRecord"}
+components:
+  responses:
+    Error:
+      description: Error with a JSON body
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+          example: {error: "question is required"}
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: {type: string}
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status: {type: string, const: ok}
+    IngestRequest:
+      type: object
+      properties:
+        path: {type: string, description: "directory as seen by the server; default env DATA_DIR (/data in Docker)"}
+    IngestAccepted:
+      type: object
+      required: [job_id]
+      properties:
+        job_id: {type: string}
+    IngestFile:
+      type: object
+      required: [file, status, route, chunks]
+      properties:
+        file: {type: string, description: "path relative to the data directory, forward slashes"}
+        status: {type: string, enum: [processing, ready, failed, no_text]}
+        route: {type: string, enum: [text, ocr, vlm, other]}
+        chunks: {type: integer, minimum: 0}
+    IngestStatus:
+      type: object
+      required: [done, files]
+      properties:
+        done: {type: boolean}
+        files:
+          type: array
+          items: {$ref: "#/components/schemas/IngestFile"}
+    AskRequest:
+      type: object
+      required: [question, role]
+      properties:
+        question: {type: string, minLength: 1}
+        role: {type: string, description: "a key of config/roles.json"}
+    Citation:
+      type: object
+      required: [file, page]
+      properties:
+        file: {type: string, description: "path relative to the data directory"}
+        page: {type: [integer, "null"], minimum: 1, description: "1 based; null for DOCX, MD, HTML, TXT and images"}
+    AskResponse:
+      type: object
+      required: [answer, abstained, citations]
+      properties:
+        answer: {type: string}
+        abstained: {type: boolean}
+        citations:
+          type: array
+          items: {$ref: "#/components/schemas/Citation"}
+    ExtractResponse:
+      type: object
+      required: [doc_type, fields, needs_review, field_confidence]
+      properties:
+        doc_type: {type: string, enum: [form, receipt]}
+        fields: {type: object, description: "property names of schemas/<doc_type>.schema.json; unknown values null"}
+        needs_review: {type: boolean}
+        field_confidence:
+          type: object
+          additionalProperties: {type: number, minimum: 0, maximum: 1}
+    AgentRequest:
+      type: object
+      required: [message, role]
+      properties:
+        message: {type: string, minLength: 1}
+        role: {type: string}
+    PendingAction:
+      type: object
+      required: [action_id, tool, arguments]
+      properties:
+        action_id: {type: string}
+        tool: {type: string, description: "name from config/action.json"}
+        arguments: {type: object}
+    AgentResponse:
+      type: object
+      required: [reply, pending_action]
+      properties:
+        reply: {type: string}
+        pending_action:
+          oneOf:
+            - {type: "null"}
+            - {$ref: "#/components/schemas/PendingAction"}
+    DecisionRequest:
+      type: object
+      required: [approve]
+      properties:
+        approve: {type: boolean}
+    DecisionResponse:
+      type: object
+      required: [status, result]
+      properties:
+        status: {type: string, enum: [executed, rejected]}
+        result: {type: [object, "null"]}
+    ActionRecord:
+      type: object
+      required: [action_id, tool, arguments, role, status]
+      properties:
+        action_id: {type: string}
+        tool: {type: string}
+        arguments: {type: object}
+        role: {type: string}
+        status: {type: string, enum: [pending, executed, rejected]}

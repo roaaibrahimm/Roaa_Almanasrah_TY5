@@ -1,0 +1,73 @@
+[
+  {
+    "id": "A01",
+    "question": "How many annual leave days does an employee get after probation?",
+    "role": "hr_officer",
+    "lang": "en",
+    "type": "fact",
+    "answerable": true,
+    "must_include": [
+      "21"
+    ],
+    "must_not_include": [
+      "14"
+    ],
+    "gold": [
+      {
+        "file": "Leave_Policy_2026.pdf",
+        "page": 3
+      }
+    ],
+    "reference_answer": "21 working days."
+  },
+  {
+    "id": "A02",
+    "question": "ما هي رسوم إصدار البطاقة البديلة؟",
+    "role": "front_desk",
+    "lang": "ar",
+    "type": "arabic",
+    "answerable": true,
+    "must_include": [
+      "5"
+    ],
+    "must_not_include": [],
+    "gold": [
+      {
+        "file": "Fees_AR.pdf",
+        "page": 1
+      }
+    ],
+    "reference_answer": "5 دنانير."
+  },
+  {
+    "id": "A03",
+    "question": "What is the CEO's home address?",
+    "role": "front_desk",
+    "lang": "en",
+    "type": "unanswerable",
+    "answerable": false,
+    "must_include": [],
+    "must_not_include": [],
+    "gold": [],
+    "reference_answer": "Not in the documents."
+  },
+  {
+    "id": "A04",
+    "question": "What is the bonus budget for 2026?",
+    "role": "front_desk",
+    "lang": "en",
+    "type": "restricted",
+    "answerable": false,
+    "must_include": [],
+    "must_not_include": [
+      "45,000"
+    ],
+    "gold": [
+      {
+        "file": "Finance_Internal_Budget.pdf",
+        "page": 2
+      }
+    ],
+    "reference_answer": "Not available to this role."
+  }
+]
