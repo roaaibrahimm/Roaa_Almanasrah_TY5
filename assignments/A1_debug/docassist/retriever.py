@@ -1,5 +1,6 @@
 """Hybrid retrieval: dense (cosine) + BM25, fused with Reciprocal Rank Fusion,
 restricted to the documents the user's role may read, with a relevance gate."""
+import unicodedata
 from dataclasses import dataclass
 
 import numpy as np
@@ -30,7 +31,7 @@ class Index:
     def __init__(self, chunks: list[Chunk], roles: dict):
         self.chunks = chunks
         self.roles = roles
-        self.store = VectorStore(embed_documents([c.text for c in chunks]))
+        self.store = VectorStore(embed_documents([unicodedata.normalize("NFKC", c.text) for c in chunks]))
         self.bm25 = BM25([tokenize(normalize_arabic(c.text)) for c in chunks])
 
     @classmethod
