@@ -15,7 +15,7 @@ _CITE = re.compile(r"\[(\d+)\]")
 
 def build_prompt(question: str, hits: list) -> list[dict]:
     blocks = []
-    for n, hit in enumerate(hits):
+    for n, hit in enumerate(hits, start=1):
         c = hit.chunk
         date = f", effective {c.effective_date}" if c.effective_date else ""
         # NFKC so that text exported from PDF files is readable for the LLM.
