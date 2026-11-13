@@ -84,4 +84,6 @@ class Retriever:
         for chunk in allowed:
             if chunk["file"] in amendments and chunk["id"] not in {c["id"] for c in selected}:
                 selected.append(chunk)
-        return sorted(selected, key=lambda c: (bool(c.get("amends")), c["effective_date"]), reverse=True)
+        # Supersession is already resolved above. Dates of unrelated documents must
+        # not overwrite relevance order (or push the best evidence out of context).
+        return selected

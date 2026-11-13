@@ -61,7 +61,7 @@ class Settings:
     chunk_size: int = field(default_factory=lambda: int(_env("CHUNK_SIZE", "1400")))
     chunk_overlap: int = field(default_factory=lambda: int(_env("CHUNK_OVERLAP", "160")))
     chunk_strategy: str = field(default_factory=lambda: _env("CHUNK_STRATEGY", "structure"))
-    retrieval: str = field(default_factory=lambda: _env("RETRIEVAL", "hybrid"))
+    retrieval: str = field(default_factory=lambda: _env("RETRIEVAL", "dense"))
     top_k: int = field(default_factory=lambda: int(_env("TOP_K", "5")))
     min_dense_score: float = field(default_factory=lambda: float(_env("MIN_DENSE_SCORE", "0.35")))
     model_timeout: float = field(default_factory=lambda: float(_env("MODEL_TIMEOUT", "90")))

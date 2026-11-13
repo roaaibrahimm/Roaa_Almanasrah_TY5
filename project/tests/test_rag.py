@@ -50,31 +50,30 @@ def test_exact_codes_rank_distinctly():
     assert lexical_rank("Which team owns EX-1235?", rows)[0][0] == rows[1]
 
 
-def test_citations_require_real_quote_and_source():
+def test_citations_require_real_source():
     chunks = [{"text": "Compensation is paid within 7 working days.", "file": "x.pdf", "page": 2}]
     data = {"answer": "Within 7 working days.", "abstained": False,
-            "sources": [{"id": 1, "quote": chunks[0]["text"]}]}
+            "sources": [1]}
     assert validate_answer("When?", data, chunks).citations[0].page == 2
-    data["sources"][0]["id"] = 2
+    data["sources"] = [2]
     assert validate_answer("When?", data, chunks).abstained
-    data["sources"][0] = {"id": 1, "quote": "invented evidence"}
+    data["sources"] = ["invented.pdf"]
     assert validate_answer("When?", data, chunks).abstained
 
 
 def test_unsupported_number_and_empty_citations_abstain():
     chunks = [{"text": "Fee 8 JOD", "file": "x.md", "page": None}]
-    data = {"answer": "Fee 99 JOD", "abstained": False, "sources": [{"id": 1, "quote": "Fee 8 JOD"}]}
+    data = {"answer": "Fee 99 JOD", "abstained": False, "sources": [1]}
     assert validate_answer("Fee?", data, chunks).abstained
     data["sources"] = []
     assert validate_answer("Fee?", data, chunks).citations == []
 
 
-def test_invalid_extra_quote_does_not_discard_verified_support():
+def test_invalid_extra_citation_is_rejected():
     chunks = [{"text": "Pickup before 14:00 on the same day.", "file": "new.pdf", "page": 1}]
-    data = {"answer": "14:00", "abstained": False, "sources": [
-        {"id": 1, "quote": "Pickup before 14:00 on the same day."}, {"id": 8, "quote": "invented"}]}
+    data = {"answer": "14:00", "abstained": False, "sources": [1, 8]}
     result = validate_answer("When?", data, chunks)
-    assert not result.abstained and len(result.citations) == 1
+    assert result.abstained and result.citations == []
 
 
 def test_long_context_keeps_question_at_end_and_is_bounded():
