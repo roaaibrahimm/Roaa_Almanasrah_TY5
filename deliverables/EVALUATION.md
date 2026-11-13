@@ -1,39 +1,21 @@
-# Evaluation on Set A (development set)
+# Set A development evaluation
 
-*Every change you keep must appear here with its before and after numbers on Set A, measured
-with `tools/harness/run_eval.py` (same set, same settings). Keep failed experiments too: a change
-that did not help, measured honestly, is evidence. Retrieval metrics (hit@k, MRR) are optional
-but valued: the harness cannot see your retrieval, so log it yourself if you can.*
+Original 31 questions: 27 answerable, 2 restricted, 2 unanswerable; 10 labelled extraction documents/90 fields; six own development action scenarios. Source questions, labels, schemas and harness are unchanged. CPU-only i7-12700H, 32 GB RAM, Windows Ollama 0.40.13; app Python 3.11 in Docker, Qdrant 1.19.2. Host deterministic tests use Python 3.13. Target Tier B 8 GB has not been benchmarked.
 
-## Setup of the measurements
-- Set A: `project/eval/set_a_dev.json`, N questions (TODO by type), extraction: TODO documents
-- Machine and tier: TODO; models: see MODELS.md
-- Command: `python tools/harness/run_eval.py --set project/eval/set_a_dev.json ... --label <name>`
+## Recorded full runs
 
-## Results by run
-| # | Run label (report folder) | Change vs previous | Answer correctness | Citation match | Refusal accuracy | Role leaks | Extraction field accuracy | Agent scenarios | p50 / p95 (s) | Kept? |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 0 | baseline | first working version | TODO | | | | | | | yes |
-| 1 | TODO | TODO | | | | | | | | |
+| Run / implementation | Answerable | Citations | Refusal | Leaks | Extraction | Agent | Ask p50 / p95 |
+|---|---|---|---|---|---|---|---|
+| [baseline](../reports/set_a_baseline/report.md), `88e123b` | 0/27 | 0/27 | 3/4 | 0 | 0/90 | 6/6 | 23.87 / 32.98 s |
 
-## Results by question type (best run)
-| Type | Correct | n | Notes |
-|---|---|---|---|
-| fact | | | |
-| table | | | |
-| keyword | | | |
-| multi_hop | | | |
-| arabic | | | |
-| cross_lingual | | | |
-| updated_policy | | | |
-| scanned | | | |
-| unanswerable | | | |
-| restricted | | | |
+Baseline: qwen2.5:1.5b, qwen3-embedding:0.6b, temperature 0/seed 17, num_ctx 4096, output 320, num_thread 8, num_gpu 0; structure 1400/160; hybrid RRF40 top-k5 cosine floor0.35; Tesseract ara+eng PSM6 220 DPI. Total official run 814.8 s. Ingestion 51.2 s, 47 chunks, **14 ready / 3 failed**. Health live, no API contract violations, 7 QA errors and 10 extraction errors. Overall questions 3/31; do not confuse this with answerable accuracy.
 
-## Retrieval (optional, if you log retrieved chunks)
-| Run | hit@1 | hit@3 | hit@5 | MRR | Notes |
-|---|---|---|---|---|---|
-| TODO | | | | | |
+Diagnosis: OpenCV 5 returns Hough lines as N×4, while the first implementation assumed N×1×4. This broke the three scanned company documents and all ten extraction inputs before OCR. Fix `b2beb40` accepts both and has a regression test. Strict rejection of any invalid auxiliary quote also discarded correct supported answers; unbounded quote arrays exhausted generation tokens and produced truncated JSON. Keep the failed baseline intact and measure repairs separately.
 
-## What I learned
-- TODO (3 to 5 bullets, each tied to a number above)
+Command from repository root (replace the interpreter with your project venv):
+
+```powershell
+.\.venv-1\Scripts\python.exe tools/harness/run_eval.py --base-url http://localhost:8000 --set project/eval/set_a_dev.json --extract-dir project/data/extract_dev --labels project/data/extract_dev/labels.json --schemas project/schemas --action project/config/action.json --agent project/eval/agent_scenarios.json --ingest --label baseline --out reports/set_a_baseline
+```
+
+Reports are raw official harness outputs. Labels/output directories must be unique. Approving the same claim twice is intentionally blocked; use isolated state or fresh scenario claim IDs in later action runs. Never erase production action history to improve a score. Retrieval-only experiments are separate from complete API runs. Set B is unavailable.
