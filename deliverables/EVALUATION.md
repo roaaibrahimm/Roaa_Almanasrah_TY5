@@ -24,6 +24,18 @@ Combined numeric_recency run (5826780/09a3da0, extraction bd9a63b): **13/27 (48.
 
 ## Retrieval-only experiments
 
+## Source lookup and model comparison
+
+Full unchanged Set A QA, [structured_lookup](../reports/set_a_structured_lookup/report.md), runtime ff1f473/2e51de8, chat **qwen2.5:3b**: **22/27 answers (81.5%)**, **23/27 citations/pages (85.2%)**, **22/27 jointly correct answer and citation**, refusals **4/4**, zero role leaks, HTTP errors, timeouts or contract violations. Ask p50/p95 **0.274/24.048 s**; all 17 documents ready. This run skips extraction and actions. It combines labelled table rendering, conservative source lookup and prior recency/number fixes; the gain is not attributable to model size alone. Remaining failures: cross-language A04/A19/A30, scanned A25 and multi-hop A29. The 80% answer target is reached on development data, not certified on unseen Set B.
+
+Full QA/extraction/actions [structured_15b](../reports/set_a_structured_15b/report.md), runtime 60ebf67, chat **qwen2.5:1.5b**, same retrieval/answering protocol: **22/27 answers**, **21/27 citations/pages (77.8%)**, **21/27 jointly correct**, **4/4 refusals**, zero leaks/errors/contracts. Ask p50/p95 **0.273/12.637 s**. Extraction **65/90 (72.2%)**, forms42/54, receipts23/36; schema-valid5/10; all9 incorrect documents reviewed; the one fully correct USD form is also reviewed by explicit currency policy. Extraction p50/p95 **7.255/16.292 s**. Agent **6/6 scenarios, 19/19 checks**, no unauthorized proposals. Its own scenario copy changes only claim IDs (82461→92561), preserving original scenarios and durable prior payouts. Total294.8 s includes ingestion and all tasks.
+
+The smaller model stays the delivery default: same answer accuracy, roughly half the p95 latency and lower model storage. The larger model offers one more jointly correct answer/citation and is documented as an optional measured alternative. Neither is validated on 8 GB RAM. Exact lookups execute without generation, so median latency does not represent a full model-generated answer. This development set has guided implementation; do not treat its scores as held-out generalization.
+
+Post-comparison fixes4596ed5 constrain foreign-key joins to first-column identifiers, parse quoted amendment facts independently and wait for liveness in evaluation wrappers. Full deterministic project+harness suite: **118 passing tests**. A fresh API run is required before attributing these fixes a quality improvement.
+
+## Retrieval-only experiments (earlier implementation)
+
 Raw data: reports/retrieval/benchmark.json; runner scripts/benchmark_retrieval.py at `5e6a3fe` plus container-import fix in `8fba99f`. All **27 answerable** questions, unchanged gold citations. A hit means **any** gold file is in returned evidence; it does not prove all hops are present or that the answer is correct. Effective amendments can add evidence beyond k. Initial implementation sorts selected evidence by effective date, so MRR measures the resulting context order, not raw vector rank.
 
 | Embedding | Chunks | Retrieval | k | hit@k | MRR | Embedding/index seconds |
@@ -41,6 +53,8 @@ All 27 trial rows retained, including worse configurations. Query vectors are co
 ## OCR preprocessing experiment
 
 Raw aggregate reports/ocr_preprocessing/recovery.json; runner scripts/score_ocr_recovery.py. Ten images/PDFs, 65 non-null scalar values, excluding checkbox/enums/items. This measures literal labelled values occurring anywhere in OCR text, **not extraction field accuracy**. Basic ara+eng: **35/65**; optional perspective/binarization cleanup: **34/65**; English-only: **40/65** (including wrong-language trials on Arabic forms). No layout-specific accuracy or calibrated probability is inferred. Cleanup is rejected as default; basic remains selected. Optional reproduction flag OCR_PREPROCESS=clean. Private raw OCR contains fictional customer data and stays under ignored project/state/.
+
+Full-pack page-segmentation comparison, reports/ocr_profiles/recovery.json, scripts/measure_ocr_variants.py: PSM3 ara+eng33/65, eng36/65, ara7/65; PSM11 ara+eng38/65, eng39/65, ara8/65. None exceeds the earlier English-only PSM6 literal recovery40/65; changing language globally would also lose Arabic names. Retain bilingual PSM6 plus selective regional OCR. These are seven complete literal-recovery trials, not seven field-accuracy benchmarks. Handwriting remains the principal extraction limit. An optional local VLM download is being attempted; no vision accuracy is claimed without a completed experiment.
 
 Baseline: qwen2.5:1.5b, qwen3-embedding:0.6b, temperature 0/seed 17, num_ctx 4096, output 320, num_thread 8, num_gpu 0; structure 1400/160; hybrid RRF40 top-k5 cosine floor0.35; Tesseract ara+eng PSM6 220 DPI. Total official run 814.8 s. Ingestion 51.2 s, 47 chunks, **14 ready / 3 failed**. Health live, no API contract violations, 7 QA errors and 10 extraction errors. Overall questions 3/31; do not confuse this with answerable accuracy.
 
