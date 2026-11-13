@@ -74,7 +74,7 @@ class AgentResponse(BaseModel):
 
 
 class DecisionRequest(BaseModel):
-    approve: bool
+    approve: bool = Field(strict=True)
 
 
 class DecisionResponse(BaseModel):

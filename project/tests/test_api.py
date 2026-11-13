@@ -19,3 +19,9 @@ def test_dependency_failure_returns_503(client, monkeypatch):
     monkeypatch.setattr(app.state.answerer, "ask", fail)
     r = client.post("/ask", json={"question": "Question", "role": "claims_officer"})
     assert r.status_code == 503 and r.json() == {"error": "Ollama unavailable"}
+
+
+def test_approval_requires_a_json_boolean(client):
+    for value in ("true", "yes", 1):
+        r = client.post("/actions/unknown/decision",json={"approve":value})
+        assert r.status_code == 422 and "error" in r.json()

@@ -6,7 +6,7 @@ from app.config import Settings
 from app.core import ClientConfig
 from app.infrastructure.store import Store
 from app.ingestion.chunking import chunk_pages, split_text
-from app.ingestion.loaders import Page, load, needs_ocr
+from app.ingestion.loaders import Page, load, needs_ocr, page_needs_ocr
 from app.ingestion.ocr import OCRResult, preprocess
 from app.ingestion.pipeline import Ingestion
 from app.text import normalize
@@ -20,6 +20,14 @@ class FakeModels:
 
 def test_normalization_keeps_source_digits():
     assert normalize("إجــازَة ١٢۳") == "اجازه 123"
+
+
+def test_mixed_pdf_banner_does_not_hide_scanned_body():
+    banner = "Digitally added document header for scanned signed policy."
+    assert not needs_ocr(banner)
+    assert page_needs_ocr(banner,True)
+    assert not page_needs_ocr(banner,False)
+    assert not page_needs_ocr("Substantial digital policy text. "*30,True)
 
 
 def test_deskew_accepts_opencv_line_shapes(monkeypatch):

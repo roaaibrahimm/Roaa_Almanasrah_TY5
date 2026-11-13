@@ -56,6 +56,23 @@ def needs_ocr(text: str) -> bool:
     return len(meaningful) < 30 or text.count("\ufffd") > max(4, len(text) * .05)
 
 
+def has_scan_image(page) -> bool:
+    resources = page.get("/Resources")
+    objects = resources.get_object().get("/XObject") if resources else None
+    if not objects:
+        return False
+    for reference in objects.get_object().values():
+        obj = reference.get_object()
+        if obj.get("/Subtype") == "/Image" and int(obj.get("/Width",0))*int(obj.get("/Height",0)) > 500_000:
+            return True
+    return False
+
+
+def page_needs_ocr(text: str, scan_image: bool) -> bool:
+    # A small digital banner does not make the scanned body readable.
+    return needs_ocr(text) or scan_image and sum(c.isalnum() for c in text) < 200
+
+
 def pdf_image(path: Path, index: int, dpi: int) -> Image.Image:
     with pdfium.PdfDocument(str(path)) as pdf:
         page = pdf[index]
@@ -81,10 +98,13 @@ def load(path: Path, settings: Settings, ocr: OCR) -> list[Page]:
             # Arabic in layout mode is visually ordered, unsuitable for retrieval.
             if not re.search(r"[\u0600-\u06ff]", text):
                 text = page.extract_text(extraction_mode="layout") or text
-            if needs_ocr(text):
+            if page_needs_ocr(text,has_scan_image(page)):
                 with pdf_image(path, i, settings.ocr_dpi) as image:
                     result = ocr.read(image)
-                pages.append(Page(i + 1, result.text, "ocr", result.quality))
+                recovered = result.text
+                if text.strip() and len(text.strip()) > 30 and text.strip() not in recovered:
+                    recovered = text + "\n" + recovered
+                pages.append(Page(i + 1, recovered, "ocr", result.quality, original_text=text or recovered))
             else:
                 pages.append(Page(i + 1, linearize_tables(text), "text", original_text=text))
         return pages
