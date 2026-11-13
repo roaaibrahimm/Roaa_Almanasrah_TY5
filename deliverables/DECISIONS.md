@@ -20,13 +20,13 @@ Consequences/risks: light OCR works locally but handwriting, dust, identifiers a
 
 ## D2. Chunking and table structure
 
-Status: revised; new table rendering awaiting full API measurement.
+Status: retained after complete API measurement.
 
 Compared fixed vs structure-aware 1400 characters/160 overlap, page-local stable IDs. Same Qwen embedding/dense k5: both 26/27 citation-file hits, context-order MRR 0.4324 fixed vs 0.5630 structure; indexing 59.82 vs 53.79 s. Source: reports/retrieval/benchmark.json (old global-date context order is explicitly part of that measurement).
 
 Select structure-aware boundaries, preserve original page text and source language. Implementation 6b282f3 linearizes PDF tables into labelled rows and joins wrapped cells; original page text remains payload metadata. Actual English first pages produced the expected service/zone/exception tables; synthetic column/wrapping/page tests pass.
 
-Consequences/risks: more labels/rows increase chunk count and embedding cost. Fixed-size comparison is not proof that every final layout is optimal. Rerun API evaluation after this representation change; switch if citation/answer quality or resource usage regresses. Never tune source tables or gold labels.
+Final source-lookup API run answers22/27 correctly with21/27 gold citations and zero leaks (reports/set_a_final). This combines representation, source lookup and reliability repairs; it is not an isolated table-rendering experiment. More labels increase embedding cost. Fixed-size comparison is not proof that every final layout is optimal. Switch if unseen citation/answer quality or resource use regresses. Never tune source tables or gold labels.
 
 ## D3. Embedding model
 
@@ -75,7 +75,7 @@ Risks: unseen amendment wording may not match the conservative resolver; ambiguo
 
 ## D7. Chat model and CPU settings
 
-Status: model comparison measured; final choice pending structured-evidence run.
+Status: selected qwen2.5:1.5b default; qwen2.5:3b measured optional alternative.
 
 | Same dense/source-ID protocol | Answerable | Refusal | p50 / p95 s |
 |---|---:|---:|---:|
@@ -84,7 +84,7 @@ Status: model comparison measured; final choice pending structured-evidence run.
 
 Source: reports/set_a_dense_sources_15b and _3b. CPU num_gpu0, threads8, temperature0, seed17, context4096, max answer320; no cloud. Conservative evidence estimate2200 tokens, question last. Some diagnostic work overlapped development runs; final isolated latency is needed for the deployment conclusion.
 
-Both models made table/partial-answer mistakes. Bigger is not sufficient. 3b has modest observed gain and higher cost; 1.5b remains the current code default while local .env tests3b. Required downloads:1.625 vs2.569 GB including embedding. /api/ps observed1.5b allocation1.173 GB + embedding1.238 GB, VRAM0; not peak RSS. Development32 GB is not an8 GB test. Revisit selection after structured lookup/translation results and measured memory/latency.
+Those rows precede source lookup. With the same structured lookup protocol, both models score22/27 answers; joint answer/citation21/27 for1.5b vs22/27 for3b. Ask p95 is12.637 vs24.048 s (reports/set_a_structured_15b and _structured_lookup). Keep1.5b for CPU latency and storage; the single joint-answer gain does not justify making3b mandatory for the8 GB client target. Required downloads:1.625 vs2.569 GB including embedding. /api/ps observed1.5b allocation1.173 GB + embedding1.238 GB, VRAM0; not peak RSS. Development32 GB is not an8 GB test. Revisit on unseen questions and constrained-memory evidence.
 
 ## D8. Extraction and human review
 
@@ -97,6 +97,7 @@ Use exact original schemas. Unknown=null even when the schema then fails validat
 | OCR crash baseline | 0/90 | 0 checked | not estimable | errors |
 | OCR repaired | 51/90 | 7/10 | 10/10 | 5.96 /16.49 |
 | Labelled values + geometry +3b | 66/90 | 5/10 | 9/9 | 12.37 /108.93 |
+| Same extraction +1.5b, structured_15b | 65/90 | 5/10 | 9/9 | 7.26 /16.29 |
 
 Sources: reports/set_a_baseline, _ocr_fix, _numeric_recency. Final row is a combined pipeline/model change, not an isolated model gain. Claim type/currency6/6 each in the final row. One fully correct USD document is reviewed intentionally. A regional-only six-form trial34/54 is diagnostic, not the API result. VLM qwen3-vl:2b-instruct is downloading for an actual comparison; no VLM result is claimed.
 
@@ -104,10 +105,10 @@ Scores are uncalibrated OCR-word quality/evidence coverage or measured checkbox 
 
 ## D9. Source-only lookups before generation
 
-Status: implemented, full measurement pending.
+Status: retained after complete31-question development measurements.
 
 A deterministic lookup from authorized labelled table cells avoids model swaps between nearby rows/columns. Unique source query anchors can join a town row to its zone conditions. Arithmetic/hypothetical requests and translation stay on the model path. High-overlap numeric source sentences/FAQ answers use explicit coverage/margin gates; related-only text does not trigger direct answering.
 
-Implementations6b282f3/ff1f473; 54 project tests pass, including invented Townville/Area9 data, requested team+target, additional-vs-base columns, missing topic refusal, Arabic FAQ and unknown layouts. No client answers, filenames or Set A IDs are in production branches. Full-source numbers are never copied from labels; source documents are unchanged.
+Implementations6b282f3/ff1f473; 4596ed5 additionally prevents sibling-row joins and parses quoted amendments independently. The57 project tests include invented Townville/Area9 data, requested team+target, additional-vs-base columns, missing topic refusal, Arabic FAQ and unknown layouts. No client answers, filenames or Set A IDs are in production branches. Full-source numbers are never copied from labels; source documents are unchanged.
 
-Tradeoff: more reliable/faster exact lookup, narrower paraphrase coverage; no claim of a statistically calibrated refusal threshold. Retain only if the complete API run improves correctness without introducing unsupported answers or leaks. No score from a partial diagnostic is presented as full Set A.
+Complete source-lookup runs reach22/27 answers for both models, up from13/27 in numeric_recency; refusals4/4 and zero leaks persist. Changes include table rendering and source selection, so this is a combined pipeline gain. Tradeoff: narrower paraphrase coverage; no calibrated refusal threshold or unseen generalization claim. No score from a partial diagnostic is presented as full Set A.

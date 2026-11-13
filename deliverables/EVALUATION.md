@@ -22,9 +22,11 @@ Controlled chat comparison dense_sources_3b (same protocol as dense_sources_15b,
 
 Combined numeric_recency run (5826780/09a3da0, extraction bd9a63b): **13/27 (48.1%)**, citations22/27, refusals4/4, zero leaks/errors/contracts, p50/p95 **20.65/33.00 s**, four false abstentions. Extraction **66/90 (73.3%)**,5/10 schema-valid,9/9 wrong docs reviewed,1/1 fully correct doc reviewed (USD policy). Claim type/currency6/6 each. Extraction p50/p95 **12.369/108.929 s**; total887.0 s. Target85% is still unmet. These results motivate labelled table cells, source-only lookup and the pending local vision trial; no improvement from those unmeasured changes is claimed yet.
 
-## Retrieval-only experiments
-
 ## Source lookup and model comparison
+
+**Delivered default verification**, [set_a_final](../reports/set_a_final/report.md), clean application checkout24b073a / runtime4596ed5, no local.env,1.5b + Qwen3 embeddings, dense k5: **22/27 answers (81.5%)**, **21/27 gold citations/pages (77.8%)**, **21/27 jointly correct**, **4/4 refusals**, zero leaks/errors/timeouts/contracts. Ask p50/p95 **0.260/11.122 s**, max12.932 s. All17 files ready,50 chunks. Extraction **65/90 (72.2%)**,5/10 schema-valid,9/9 incorrect documents reviewed; the fully correct USD document is intentionally reviewed. Extraction p50/p95 **7.397/17.106 s**. Agent **6/6 scenarios and19/19 checks**, no unauthorized proposals; p95 **2.379 s**. Total200.6 s includes repeated ingestion, QA, extraction and actions. Fresh own claim IDs avoid prior durable payouts. The full benchmark used isolated port8001; same Compose app/config defaults as port8000.
+
+The gold-citation metric requires the designated files/pages. A13 answers correctly from a public FAQ that states the zone information, but misses the designated zone-list + rate-card citations. Thus77.8% gold citation accuracy is not identical to an entailment audit of every returned reference. Cross-language A04/A19/A30, scanned A25 and uncollected-shipment A23 remain answer failures. No unseen or8 GB success is inferred.
 
 Full unchanged Set A QA, [structured_lookup](../reports/set_a_structured_lookup/report.md), runtime ff1f473/2e51de8, chat **qwen2.5:3b**: **22/27 answers (81.5%)**, **23/27 citations/pages (85.2%)**, **22/27 jointly correct answer and citation**, refusals **4/4**, zero role leaks, HTTP errors, timeouts or contract violations. Ask p50/p95 **0.274/24.048 s**; all 17 documents ready. This run skips extraction and actions. It combines labelled table rendering, conservative source lookup and prior recency/number fixes; the gain is not attributable to model size alone. Remaining failures: cross-language A04/A19/A30, scanned A25 and multi-hop A29. The 80% answer target is reached on development data, not certified on unseen Set B.
 
@@ -35,6 +37,8 @@ The smaller model stays the delivery default: same answer accuracy, roughly half
 Post-comparison fixes4596ed5 constrain foreign-key joins to first-column identifiers, parse quoted amendment facts independently and wait for liveness in evaluation wrappers. Full deterministic project+harness suite: **118 passing tests**. A fresh API run is required before attributing these fixes a quality improvement.
 
 ## Retrieval-only experiments (earlier implementation)
+
+Later complete QA-only controlled k8 API experiment, [dense_k8](../reports/set_a_dense_k8/report.md), same delivered1.5b protocol, only TOP_K5→8: **19/27 answers (70.4%)**,19/27 gold citations,4/4 refusal, zero leaks/errors/contracts; p50/p95 **0.24/9.91 s**, total65.4 s. More retrieved evidence reduced answer quality despite earlier retrieval-only recall gains. Reject k8 as default; keep k5. Some requests use direct source lookup, so a lower p95 is not evidence of superior generation. All31 questions are retained.
 
 Raw data: reports/retrieval/benchmark.json; runner scripts/benchmark_retrieval.py at `5e6a3fe` plus container-import fix in `8fba99f`. All **27 answerable** questions, unchanged gold citations. A hit means **any** gold file is in returned evidence; it does not prove all hops are present or that the answer is correct. Effective amendments can add evidence beyond k. Initial implementation sorts selected evidence by effective date, so MRR measures the resulting context order, not raw vector rank.
 

@@ -13,3 +13,8 @@ These questions are recorded locally. No GitHub issues/messages were posted, no 
 Additional assumptions: queries target current effective policy, not historical tariffs; unknown/unregistered document categories deny access; documents effective in the future are hidden; source schemas stay unchanged even when required values are unknown (return null and review); no action history is erased to improve evaluation; config changes require restart/reingest. Currency/code OCR normalization may repair schema-fixed glyphs (e.g. terminal J0 -> JO), but low source support still requires review.
 
 Evidence: project/app/core.py, rag/retrieval.py, extraction/validation.py and labelled.py, agent/actions.py; reports and tests linked from EVALUATION.md/PROGRESS.md.
+
+Classification conflict: the Arabic branch-services guide prints an internal classification,
+but its authoritative documents.json category is public. The fixed metadata governs access,
+as required by the user's source-of-truth instruction. A production owner must reconcile the
+printed classification with the configuration; the source document is not altered.

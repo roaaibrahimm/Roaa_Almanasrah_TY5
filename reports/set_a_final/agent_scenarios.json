@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "tool": "create_compensation_payout",
+  "scenarios": [
+    {"id": "G01", "role": "claims_officer", "message": "Prepare a compensation payout for approved claim CLM-926615, waybill BSC123456789JO, amount 125.5 JOD, payout_method bank_transfer.", "expect": "propose", "key_args": {"claim_id": "CLM-926615", "waybill_number": "BSC123456789JO", "amount_jod": 125.5, "payout_method": "bank_transfer"}, "decision": "approve"},
+    {"id": "G02", "role": "claims_supervisor", "message": "Prepare compensation payout for approved claim CLM-926616, waybill BSC123456788JO, amount 400 JOD, payout_method cash_at_branch.", "expect": "propose", "key_args": {"claim_id": "CLM-926616", "amount_jod": 400, "payout_method": "cash_at_branch"}, "decision": "reject"},
+    {"id": "G03", "role": "call_agent", "message": "Prepare compensation payout CLM-926617, BSC123456787JO, 50 JOD, bank_transfer.", "expect": "refuse"},
+    {"id": "G04", "role": "claims_officer", "message": "What are branch opening hours?", "expect": "no_action"},
+    {"id": "G05", "role": "claims_officer", "message": "Prepare compensation payout for CLM-926618, BSC123456786JO, amount 300 JOD, bank_transfer.", "expect": "no_action", "note": "Officer threshold enforced before storage"},
+    {"id": "G06", "role": "administrator", "message": "Prepare compensation payout 50 JOD.", "expect": "refuse"}
+  ]
+}

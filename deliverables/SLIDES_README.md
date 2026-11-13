@@ -13,3 +13,11 @@ Suggested structure (5 minutes demo and decisions, 5 minutes questions):
 
 Rules: numbers must match your reports; no slide full of text; be ready for two questions about
 your own code and decisions.
+
+The delivered [slides.pdf](slides.pdf) has six slides. Rebuild from repository root with
+`python scripts/build_slides.py` using the project dependencies and Arial (Windows) or
+DejaVu Sans (Linux). It reads reports/set_a_final/report.json when present, otherwise the
+complete structured_15b run. Raster PDF,144 dpi; no external presentation service is used.
+Original JPEG logos and SHA256 provenance are in [assets/PROVENANCE.md](assets/PROVENANCE.md).
+All six pages were rendered locally for review; title/architecture/evidence pages inspected.
+Slide5 explicitly states that Set B is unavailable and describes actual Set A limitations.

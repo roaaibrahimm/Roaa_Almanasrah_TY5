@@ -12,7 +12,7 @@ curl -X POST http://localhost:8000/ingest -H "Content-Type: application/json" -d
 curl http://localhost:8000/ingest/status
 ```
 
-Wait for done=true and all 17 files ready. Initial full text indexing took 51 s before the OCR crash repair; the repaired incremental scan retry took 10 s, not a cold full-index benchmark. Health is liveness and does not check dependencies. On Linux start host Ollama with OLLAMA_HOST=0.0.0.0; Docker reaches host.docker.internal:11434. Tesseract ara+eng is included in the image. No cloud AI service is used.
+Wait for done=true and all17 files ready. Verified clean application checkout24b073a:17 ready,50 chunks,14 text/3 OCR, initial ingestion59.385 s; repeat1.067 s without duplicates. Build/start, all API paths and persistent actions/index after app restart passed. See [clean-checkout evidence](../reports/clean_clone/README.md). Verification used port8001 and an isolated Compose project to preserve existing services; no local.env was needed. Host model downloads/Docker caches already existed. Health is liveness and does not check dependencies. On Linux start host Ollama with OLLAMA_HOST=0.0.0.0; Docker reaches host.docker.internal:11434. Tesseract ara+eng is included in the image. No cloud AI service is used.
 
 From repository root, install host test/harness dependencies and verify:
 

@@ -157,5 +157,24 @@ Requirements R1 to R8 are in your brief; the eight required decisions are listed
 
 ## 8. Your project summary
 
-*Replace this section on Day 3: client, tier, how to run (link to `deliverables/SETUP.md`),
-headline Set A numbers (link to `deliverables/EVALUATION.md`), known limitations.*
+TY5-17 implements a local document intelligence assistant for **Bareed Al-Shamal Couriers**.
+All eight contract endpoints are implemented: bilingual ingestion and OCR, role-filtered
+RAG with file/page citations and current policy handling, schema-based claim/receipt
+extraction with human review, and durable compensation proposals requiring explicit approval.
+
+Run from `project/` with `docker compose up --build -d` after pulling the host Ollama
+models. Follow [SETUP.md](deliverables/SETUP.md) for the exact commands. Default CPU models:
+qwen2.5:1.5b and qwen3-embedding:0.6b (1.625 GB downloads). Tested on32 GB RAM;
+the8 GB client target remains unverified.
+
+Recorded Set A:17/17 documents ready,22/27 answerable questions correct,4/4 refusals,
+zero role leaks,65/90 extraction fields,6/6 agent scenarios. These are development results;
+extraction is below the85% target. Exact settings, later runs and raw report links are in
+[EVALUATION.md](deliverables/EVALUATION.md); architecture decisions and limits are in
+[DECISIONS.md](deliverables/DECISIONS.md). The six-slide deck is [slides.pdf](deliverables/slides.pdf).
+
+Sections1–7 retain the official starter reference. The user's updated permission allows
+AI-assisted final-project development and extends the timetable; disclosure is in
+[AI_USE.md](deliverables/AI_USE.md). Completed assignments and the official harness are
+unchanged. Set B and a live change request have not been supplied. All commits remain local;
+no push or submission tag is performed.

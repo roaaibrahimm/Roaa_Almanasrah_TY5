@@ -13,6 +13,6 @@ Start with [SETUP.md](SETUP.md), then [EVALUATION.md](EVALUATION.md). Tests and 
 | CHANGE_REQUEST.md | Pending a supplied change request |
 | AI_USE.md | Factual final-project AI assistance; human attestation remains pending |
 | PROGRESS.md | Implementation commits, tests, integration failures and milestones |
-| SLIDES_README.md | Presentation constraints; final deck depends on measured results/assets |
+| slides.pdf / SLIDES_README.md | Six-slide measured handover, original logos, reproducible builder |
 
 All work is local. No remote push, submission tag, invented client response, assignment edit or harness change is authorized/performed.
