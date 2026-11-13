@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import time
 import uuid
+from pathlib import Path
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, File, Form, Request, UploadFile
@@ -24,6 +25,8 @@ from app.logging_setup import get_logger, setup_logging
 from app.core import ClientConfig, ServiceError
 from app.infrastructure.metrics import Metrics
 from app.infrastructure.ollama import Ollama
+from app.infrastructure.store import Store
+from app.ingestion.pipeline import Ingestion
 from app.models import (ActionRecord, AgentRequest, AgentResponse, AskRequest, AskResponse,
                         DecisionRequest, DecisionResponse, ExtractResponse, Health, IngestAccepted,
                         IngestRequest, IngestStatus)
@@ -39,7 +42,11 @@ async def lifespan(_app: FastAPI):
     _app.state.config = ClientConfig.load(settings)
     _app.state.ollama = Ollama(settings)
     _app.state.metrics = Metrics()
+    _app.state.store = Store(settings)
+    _app.state.ingestion = Ingestion(settings, _app.state.config, _app.state.store, _app.state.ollama)
     yield
+    _app.state.ingestion.close()
+    _app.state.store.close()
     log.info("stopping")
 
 
@@ -110,14 +117,15 @@ def ingest(body: IngestRequest | None = None) -> IngestAccepted:
     #          and return a job id at once. Route every file (text layer vs scan), extract,
     #          chunk, embed, index with metadata (file, page, category, lang, effective date ...).
     #          Re-ingesting must not duplicate chunks.
-    raise NotImplementedYet("POST /ingest")
+    directory = Path(body.path) if body and body.path else settings.data_dir
+    return IngestAccepted(job_id=app.state.ingestion.start(directory))
 
 
 @app.get("/ingest/status", response_model=IngestStatus)
 def ingest_status() -> IngestStatus:
     # TODO R1: one entry per file: status processing|ready|failed|no_text,
     #          route text|ocr|vlm|other, number of chunks. done=true when nothing is processing.
-    raise NotImplementedYet("GET /ingest/status")
+    return IngestStatus(**app.state.ingestion.status())
 
 
 @app.post("/ask", response_model=AskResponse)
