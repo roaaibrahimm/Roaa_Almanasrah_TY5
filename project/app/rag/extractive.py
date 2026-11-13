@@ -11,11 +11,13 @@ from app.models import AskResponse, Citation
 from app.text import normalize, tokens
 
 STOP = set("what which who when where why how many much is are was were the a an of in to for and on at as by "
-           "from with its it be do does our your this company's must made any one per "
+           "from with its it be do does our your this company's must made any one per after within "
            "ما كم هل اي من في علي عن الي خلال قبل بعد هو هي يتم ان".split())
 
 
 def content_words(text: str) -> set[str]:
+    for word in ("collected", "delivered", "claimed", "paid", "insured"):
+        text = re.sub(r"\bun" + word + r"\b", "not " + word, text, flags=re.I)
     return {t[:-1] if t.endswith("s") and len(t)>4 else t for t in tokens(text) if t not in STOP}
 
 
@@ -41,7 +43,9 @@ def factual_sentences(text: str) -> list[tuple[str,str]]:
     for group in groups:
         if re.search(r'following text:\s*["“]', group, re.I):
             continue  # Already parsed as bounded, independent quoted replacements.
-        if " | " in group or re.search(r"^\s*[سج]\s*\d?\s*[:：]",group):
+        is_table = any(" | " in line and all(":" in cell for cell in line.split(" | "))
+                       for line in group.splitlines())
+        if is_table or re.search(r"^\s*[سج]\s*\d?\s*[:：]",group):
             continue
         group = re.sub(r"\s+"," ",group).strip()
         for sentence in re.split(r"(?<=[.!?])\s+",group):
@@ -68,7 +72,10 @@ def extractive_lookup(question: str, chunks: list[dict]) -> AskResponse | None:
         for answer, context in factual_sentences(chunk["text"]):
             if bool(re.search(r"[\u0600-\u06ff]",answer)) != arabic:
                 continue
-            score = len(content_words(context) & query) / len(query)
+            context_words = content_words(context)
+            if not (query & {"not", "never", "without"}) <= context_words:
+                continue
+            score = len(context_words & query) / len(query)
             if score >= .72:
                 key = normalize(answer)
                 if key not in candidates or score > candidates[key][0]:

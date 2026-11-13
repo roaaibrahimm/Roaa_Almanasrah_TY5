@@ -65,18 +65,34 @@ def table_lookup(question: str, chunks: list[dict]) -> AskResponse | None:
                 continue
             seen.add(line)
             rows.append((line,chunk))
+    if not rows:
+        return None
+    # A column header alone is not evidence that a row answers the question.
+    # Anchor a row by its identifier/value, then follow explicit source-cell keys.
+    anchored = []
+    references = set()
+    for line, chunk in rows:
+        cells = [part.split(":", 1) for part in line.split(" | ")]
+        value_words = words(cells[0][1])
+        specific = query - {"what", "is", "the", "per", "a", "an", "of", "for", "in", "to"}
+        code_match = any(re.sub(r"\W", "", code).casefold() in re.sub(r"\W", "", line).casefold() for code in codes)
+        label_match = len(specific) >= 3 and len(value_words & specific) / len(specific) >= .85
+        value_match = bool(value_words) and len(value_words & query) / len(value_words) >= .75
+        if code_match or label_match or value_match:
+            anchored.append((line, chunk))
+            references.update(normalize(value.strip()) for _, value in cells[1:])
+    for line, chunk in rows:
+        identifier = normalize(line.split(" | ", 1)[0].split(":", 1)[1].strip())
+        if identifier in references and (line, chunk) not in anchored:
+            anchored.append((line, chunk))
+    rows = anchored
     if not 1 <= len(rows) <= 3:
         return None
     answers, citations = [], []
     for line,chunk in rows:
         cells = [part.split(":",1) for part in line.split(" | ")]
         scores = [len(words(header) & query) for header,_ in cells]
-        matching_code = any(re.sub(r"\W","",code).casefold() in re.sub(r"\W","",line).casefold() for code in codes)
-        specific = query - {"what","is","the","per","a","an","of","for","in","to"}
-        label_match = len(specific) >= 3 and len(words(cells[0][1]) & specific) / len(specific) >= .85
-        if not matching_code and not label_match and not any(scores[1:]):
-            return None
-        if (matching_code or label_match) and not any(scores[1:]):
+        if not any(scores[1:]):
             chosen = cells
         else:
             maximum = max(scores[1:],default=0)

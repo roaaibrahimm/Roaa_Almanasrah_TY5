@@ -170,3 +170,33 @@ def test_quoted_amendments_are_independent_facts_in_long_pdf_paragraph():
     chunks = [{"file":"amendment.pdf", "page":1, "text":text}]
     result = extractive_lookup("Within how many working days are archive requests acknowledged?",chunks)
     assert result and result.answer == "Archive requests are acknowledged within 9 working days."
+
+
+def test_ocr_pipe_noise_does_not_discard_a_prose_fact():
+    chunks = [{"file":"scan.pdf","page":1,
+               "text":"3. Archive requests are resolved within 9 working days. * | : :\nPlease brief the archive team."}]
+    result = extractive_lookup("Within how many working days are archive requests resolved?",chunks)
+    assert result and "9" in result.answer
+
+
+def test_negative_prefix_matches_explicit_negative_condition():
+    chunks = [{"file":"archive.pdf","page":1,
+               "text":"Documents not collected within 18 days are returned to the applicant."}]
+    result = extractive_lookup("After how many days are uncollected documents returned to the applicant?",chunks)
+    assert result and "18" in result.answer
+    positive = [{**chunks[0],"text":"Documents collected within 18 days are returned to the applicant."}]
+    assert extractive_lookup("After how many days are uncollected documents returned to the applicant?",positive) is None
+
+
+def test_table_lookup_ignores_unrelated_service_and_follows_actual_zone_key():
+    chunks = [{"file":"prices.pdf","page":1,"text":
+               "Service: Delivery in Townville | Price: 9.000\nZone: Area 9 | Zone surcharge: 6.250"},
+              {"file":"zones.pdf","page":2,"text":"Town: Townville | Delivery zone: Area 9"}]
+    result = table_lookup("What zone surcharge applies to Townville?",chunks)
+    assert result and "6.250" in result.answer and "9.000" not in result.answer
+    assert {c.file for c in result.citations} == {"prices.pdf","zones.pdf"}
+
+
+def test_common_table_header_cannot_anchor_an_unrelated_question():
+    chunks = [{"file":"prices.pdf","page":1,"text":"Service: Domestic letters | Working days: 8"}]
+    assert table_lookup("Within how many working days are archive requests resolved?",chunks) is None
