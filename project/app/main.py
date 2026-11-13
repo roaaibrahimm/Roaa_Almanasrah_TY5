@@ -27,6 +27,8 @@ from app.infrastructure.metrics import Metrics
 from app.infrastructure.ollama import Ollama
 from app.infrastructure.store import Store
 from app.ingestion.pipeline import Ingestion
+from app.rag.retrieval import Retriever
+from app.rag.answering import Answerer
 from app.models import (ActionRecord, AgentRequest, AgentResponse, AskRequest, AskResponse,
                         DecisionRequest, DecisionResponse, ExtractResponse, Health, IngestAccepted,
                         IngestRequest, IngestStatus)
@@ -44,6 +46,7 @@ async def lifespan(_app: FastAPI):
     _app.state.metrics = Metrics()
     _app.state.store = Store(settings)
     _app.state.ingestion = Ingestion(settings, _app.state.config, _app.state.store, _app.state.ollama)
+    _app.state.answerer = Answerer(Retriever(settings, _app.state.config, _app.state.store, _app.state.ollama))
     yield
     _app.state.ingestion.close()
     _app.state.store.close()
@@ -133,7 +136,7 @@ def ask(req: AskRequest) -> AskResponse:
     # TODO R2: answer req.question for req.role with citations (file + page).
     #          Only documents this role may see; prefer the newest valid document;
     #          abstain (abstained=true) when the documents do not contain the answer.
-    raise NotImplementedYet("POST /ask")
+    return app.state.answerer.ask(req.question, req.role)
 
 
 @app.post("/extract", response_model=ExtractResponse)
