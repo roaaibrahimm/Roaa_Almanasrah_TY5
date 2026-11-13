@@ -7,9 +7,12 @@ Set-Location $root
 if (-not (Test-Path ".venv")) {
     Write-Host "Creating .venv with $(python --version)"
     python -m venv .venv
+    if ($LASTEXITCODE -ne 0) { throw "Virtual environment creation failed" }
 }
 & .\.venv\Scripts\python.exe -m pip install --upgrade pip
+if ($LASTEXITCODE -ne 0) { throw "pip upgrade failed" }
 & .\.venv\Scripts\python.exe -m pip install -r project\requirements.txt -r project\requirements-dev.txt -r tools\harness\requirements.txt
+if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed" }
 if (-not (Test-Path "project\.env")) { Copy-Item project\.env.example project\.env; Write-Host "Created project\.env" }
 $tess = Get-Command tesseract -ErrorAction SilentlyContinue
 if (-not $tess) {

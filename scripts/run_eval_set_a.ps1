@@ -13,3 +13,4 @@ if ($Ingest) { $a += "--ingest" }
 if ($Compare) { $a += @("--compare", $Compare) }
 if ($Agent) { $a += @("--agent", $Agent) }
 & $py @a
+exit $LASTEXITCODE
