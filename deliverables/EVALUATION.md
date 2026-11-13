@@ -10,6 +10,28 @@ Original 31 questions: 27 answerable, 2 restricted, 2 unanswerable; 10 labelled 
 
 OCR-only repair run [ocr_fix](../reports/set_a_ocr_fix/report.md), runtime `b2beb40`: QA and agent deliberately not rerun. All 17 files ready, 50 chunks, routes 14 text/3 OCR; incremental ingestion 10.1 s (14 unchanged text files cached, not a cold full-index time). Extraction **51/90 (56.7%)**, forms 26/54, receipts 25/36, 7/10 schema-valid, all 10 wrong documents flagged, no errors/contract violations, extraction p50/p95 **5.957/16.493 s**. Retain the crash fix; field accuracy remains below the 85% client target. Report duration 81.0 s. No fully correct document existed, so unnecessary review rate is not estimable.
 
+QA-only [quote_fix](../reports/set_a_quote_fix/report.md), runtime `227b0d4`: **7/27 answers (25.9%)**, citations/pages 8/27, refusals 3/4, zero leaks/HTTP errors/timeouts/contract violations; p50/p95 **15.062/21.495 s**, 475.0 s total. It also uses repaired OCR, so the comparison against the first full baseline is not solely a generation effect. Some diagnostic OCR work overlapped this development run; use final isolated-run latency for deployment conclusions. Quote bounds retained; excessive abstentions and wrong unrelated answers remain.
+
+## Retrieval-only experiments
+
+Raw data: reports/retrieval/benchmark.json; runner scripts/benchmark_retrieval.py at `5e6a3fe` plus container-import fix in `8fba99f`. All **27 answerable** questions, unchanged gold citations. A hit means **any** gold file is in returned evidence; it does not prove all hops are present or that the answer is correct. Effective amendments can add evidence beyond k. Initial implementation sorts selected evidence by effective date, so MRR measures the resulting context order, not raw vector rank.
+
+| Embedding | Chunks | Retrieval | k | hit@k | MRR | Embedding/index seconds |
+|---|---|---|---|---|---|---|
+| qwen3-embedding:0.6b | structure 1400/160 | dense | 3 | 26/27 | 0.7222 | 53.79 |
+| qwen3-embedding:0.6b | structure 1400/160 | dense | 5 | 26/27 | 0.5630 | 53.79 |
+| qwen3-embedding:0.6b | structure 1400/160 | dense | 8 | 27/27 | 0.3315 | 53.79 |
+| qwen3-embedding:0.6b | fixed 1400/160 | dense | 5 | 26/27 | 0.4324 | 59.82 |
+| qwen3-embedding:0.6b | structure 1400/160 | BM25 | 5 | 23/27 | 0.4346 | 53.79 |
+| qwen3-embedding:0.6b | structure 1400/160 | hybrid RRF40 | 5 | 23/27 | 0.4716 | 53.79 |
+| bge-m3:latest | structure 1400/160 | dense | 5 | 25/27 | 0.3837 | 27.39 |
+
+All 27 trial rows retained, including worse configurations. Query vectors are cold for first dense-k3 pass per model/strategy and reused in later passes; cached medians are not model inference times and must not be compared as end-to-end API latency. Qwen3 has better citation-file retrieval here, BGE indexes faster. Structure-aware chunks retain better context order than fixed at equal hit rate. Global date ordering degrades relevance as k increases; fix that independently of full supersession filtering.
+
+## OCR preprocessing experiment
+
+Raw aggregate reports/ocr_preprocessing/recovery.json; runner scripts/score_ocr_recovery.py. Ten images/PDFs, 65 non-null scalar values, excluding checkbox/enums/items. This measures literal labelled values occurring anywhere in OCR text, **not extraction field accuracy**. Basic ara+eng: **35/65**; optional perspective/binarization cleanup: **34/65**; English-only: **40/65** (including wrong-language trials on Arabic forms). No layout-specific accuracy or calibrated probability is inferred. Cleanup is rejected as default; basic remains selected. Optional reproduction flag OCR_PREPROCESS=clean. Private raw OCR contains fictional customer data and stays under ignored project/state/.
+
 Baseline: qwen2.5:1.5b, qwen3-embedding:0.6b, temperature 0/seed 17, num_ctx 4096, output 320, num_thread 8, num_gpu 0; structure 1400/160; hybrid RRF40 top-k5 cosine floor0.35; Tesseract ara+eng PSM6 220 DPI. Total official run 814.8 s. Ingestion 51.2 s, 47 chunks, **14 ready / 3 failed**. Health live, no API contract violations, 7 QA errors and 10 extraction errors. Overall questions 3/31; do not confuse this with answerable accuracy.
 
 Diagnosis: OpenCV 5 returns Hough lines as N×4, while the first implementation assumed N×1×4. This broke the three scanned company documents and all ten extraction inputs before OCR. Fix `b2beb40` accepts both and has a regression test. Strict rejection of any invalid auxiliary quote also discarded correct supported answers; unbounded quote arrays exhausted generation tokens and produced truncated JSON. Keep the failed baseline intact and measure repairs separately.

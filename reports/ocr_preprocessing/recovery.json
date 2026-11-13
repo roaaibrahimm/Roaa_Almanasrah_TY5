@@ -1,0 +1,431 @@
+{
+  "metric": "literal labelled-value recovery anywhere in OCR text; not field accuracy",
+  "trials": [
+    {
+      "input": "project/state/extraction_ocr.json",
+      "recovered": 35,
+      "total": 65,
+      "items": [
+        {
+          "file": "form_01.jpg",
+          "recovered": 6,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": true,
+            "weight_kg": true,
+            "incident_date": true,
+            "email": true
+          }
+        },
+        {
+          "file": "form_02.jpg",
+          "recovered": 3,
+          "total": 6,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": true,
+            "declared_value": true,
+            "weight_kg": true,
+            "incident_date": false
+          }
+        },
+        {
+          "file": "form_03.jpg",
+          "recovered": 4,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": true,
+            "declared_value": true,
+            "weight_kg": true,
+            "incident_date": true,
+            "email": false
+          }
+        },
+        {
+          "file": "form_04.jpg",
+          "recovered": 1,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": false,
+            "declared_value": false,
+            "weight_kg": false,
+            "incident_date": true,
+            "email": false
+          }
+        },
+        {
+          "file": "form_05.jpg",
+          "recovered": 2,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": false,
+            "declared_value": false,
+            "weight_kg": true,
+            "incident_date": false,
+            "email": false
+          }
+        },
+        {
+          "file": "form_06.pdf",
+          "recovered": 5,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": true,
+            "weight_kg": false,
+            "incident_date": true,
+            "email": true
+          }
+        },
+        {
+          "file": "receipt_01.jpg",
+          "recovered": 4,
+          "total": 6,
+          "fields": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": true,
+            "waybill_number": false,
+            "tax_amount": false,
+            "total_amount": true
+          }
+        },
+        {
+          "file": "receipt_02.jpg",
+          "recovered": 2,
+          "total": 6,
+          "fields": {
+            "receipt_no": true,
+            "receipt_date": false,
+            "branch": false,
+            "waybill_number": false,
+            "tax_amount": false,
+            "total_amount": true
+          }
+        },
+        {
+          "file": "receipt_03.jpg",
+          "recovered": 4,
+          "total": 6,
+          "fields": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": true,
+            "waybill_number": false,
+            "tax_amount": true,
+            "total_amount": false
+          }
+        },
+        {
+          "file": "receipt_04.pdf",
+          "recovered": 4,
+          "total": 6,
+          "fields": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": true,
+            "waybill_number": false,
+            "tax_amount": false,
+            "total_amount": true
+          }
+        }
+      ]
+    },
+    {
+      "input": "project/state/extraction_clean_ocr.json",
+      "recovered": 34,
+      "total": 65,
+      "items": [
+        {
+          "file": "form_01.jpg",
+          "recovered": 6,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": true,
+            "weight_kg": true,
+            "incident_date": true,
+            "email": true
+          }
+        },
+        {
+          "file": "form_02.jpg",
+          "recovered": 3,
+          "total": 6,
+          "fields": {
+            "waybill_number": true,
+            "claimant_name": false,
+            "mobile": true,
+            "declared_value": false,
+            "weight_kg": true,
+            "incident_date": false
+          }
+        },
+        {
+          "file": "form_03.jpg",
+          "recovered": 3,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": true,
+            "declared_value": true,
+            "weight_kg": false,
+            "incident_date": true,
+            "email": false
+          }
+        },
+        {
+          "file": "form_04.jpg",
+          "recovered": 0,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": false,
+            "declared_value": false,
+            "weight_kg": false,
+            "incident_date": false,
+            "email": false
+          }
+        },
+        {
+          "file": "form_05.jpg",
+          "recovered": 2,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": false,
+            "declared_value": false,
+            "weight_kg": true,
+            "incident_date": false,
+            "email": false
+          }
+        },
+        {
+          "file": "form_06.pdf",
+          "recovered": 6,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": true,
+            "weight_kg": true,
+            "incident_date": true,
+            "email": true
+          }
+        },
+        {
+          "file": "receipt_01.jpg",
+          "recovered": 5,
+          "total": 6,
+          "fields": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": true,
+            "waybill_number": false,
+            "tax_amount": true,
+            "total_amount": true
+          }
+        },
+        {
+          "file": "receipt_02.jpg",
+          "recovered": 3,
+          "total": 6,
+          "fields": {
+            "receipt_no": false,
+            "receipt_date": false,
+            "branch": true,
+            "waybill_number": false,
+            "tax_amount": true,
+            "total_amount": true
+          }
+        },
+        {
+          "file": "receipt_03.jpg",
+          "recovered": 3,
+          "total": 6,
+          "fields": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": true,
+            "waybill_number": false,
+            "tax_amount": false,
+            "total_amount": false
+          }
+        },
+        {
+          "file": "receipt_04.pdf",
+          "recovered": 3,
+          "total": 6,
+          "fields": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": true,
+            "waybill_number": false,
+            "tax_amount": false,
+            "total_amount": false
+          }
+        }
+      ]
+    },
+    {
+      "input": "project/state/extraction_eng_ocr.json",
+      "recovered": 40,
+      "total": 65,
+      "items": [
+        {
+          "file": "form_01.jpg",
+          "recovered": 6,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": true,
+            "weight_kg": true,
+            "incident_date": true,
+            "email": true
+          }
+        },
+        {
+          "file": "form_02.jpg",
+          "recovered": 4,
+          "total": 6,
+          "fields": {
+            "waybill_number": true,
+            "claimant_name": false,
+            "mobile": true,
+            "declared_value": true,
+            "weight_kg": true,
+            "incident_date": false
+          }
+        },
+        {
+          "file": "form_03.jpg",
+          "recovered": 4,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": true,
+            "declared_value": true,
+            "weight_kg": true,
+            "incident_date": true,
+            "email": false
+          }
+        },
+        {
+          "file": "form_04.jpg",
+          "recovered": 2,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": false,
+            "declared_value": true,
+            "weight_kg": false,
+            "incident_date": true,
+            "email": false
+          }
+        },
+        {
+          "file": "form_05.jpg",
+          "recovered": 2,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": false,
+            "declared_value": false,
+            "weight_kg": true,
+            "incident_date": false,
+            "email": false
+          }
+        },
+        {
+          "file": "form_06.pdf",
+          "recovered": 6,
+          "total": 7,
+          "fields": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": true,
+            "weight_kg": true,
+            "incident_date": true,
+            "email": true
+          }
+        },
+        {
+          "file": "receipt_01.jpg",
+          "recovered": 4,
+          "total": 6,
+          "fields": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": true,
+            "waybill_number": false,
+            "tax_amount": false,
+            "total_amount": true
+          }
+        },
+        {
+          "file": "receipt_02.jpg",
+          "recovered": 3,
+          "total": 6,
+          "fields": {
+            "receipt_no": true,
+            "receipt_date": false,
+            "branch": false,
+            "waybill_number": false,
+            "tax_amount": true,
+            "total_amount": true
+          }
+        },
+        {
+          "file": "receipt_03.jpg",
+          "recovered": 4,
+          "total": 6,
+          "fields": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": true,
+            "waybill_number": false,
+            "tax_amount": true,
+            "total_amount": false
+          }
+        },
+        {
+          "file": "receipt_04.pdf",
+          "recovered": 5,
+          "total": 6,
+          "fields": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": true,
+            "waybill_number": false,
+            "tax_amount": true,
+            "total_amount": true
+          }
+        }
+      ]
+    }
+  ]
+}
