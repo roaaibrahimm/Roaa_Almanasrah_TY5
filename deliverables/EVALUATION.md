@@ -1,5 +1,45 @@
 # Set A development evaluation
 
+**CPU memory envelope completed:** the whole isolated stack passed5.5 GiB hard
+limits, no swap/OOM/restarts/GPU, kernel peak sum3.3206 GiB. Full capped run23/27
+grounded QA,78/90 fields,4/4 refusals,6/6 actions, zero errors/leaks; ask p95/max
+14.260/19.076 s, extract p95 9.842 s. See [resource evidence](../reports/cpu_envelope/README.md).
+OS/backend/version also differ from native release; no pure RAM-only causal claim
+or physical8 GB laptop certification is made.
+
+## Current clean-checkout release
+
+[Release report](../reports/set_a_release/report.md), application tree at3689657
+(RAG dafd3cf, extraction5ec65b0/437dcab), default1.5b/Qwen3/dense k5:
+
+| Measure | Complete release result |
+|---|---:|
+| Answerable questions, correct answer and designated citation | **25/27 (92.6%)** |
+| Refusals / role leaks | **4/4 / 0** |
+| Extraction | **78/90 (86.7%)**; forms45/54, receipts33/36 |
+| Schema-valid / wrong documents reviewed | **7/10 / 5/5** |
+| Fully correct documents reviewed | **5/5** (4 USD policy,1 weak OCR support) |
+| Agent | **6/6 scenarios,19/19 checks**, no unauthorized proposals |
+| Ask p50 / p95 / max | **0.260 /12.832 /14.550 s** |
+| Extract p50 / p95 / max | **7.794 /8.942 /8.942 s** |
+| API errors / timeouts / contract violations | **0 /0 /0** |
+
+All17 documents ready,50 chunks,14 text/3 OCR. New local clone, fresh volumes,
+default models and no.env; initial ingestion poll finished at66 s. Total252.0 s
+includes ingestion, all31 questions, all10 uploads and all6 action scenarios.
+All131 deterministic tests and26 real API/restart checks pass. Host model/download
+caches already existed; this is not a fresh operating-system installation.
+
+Prior full [completion](../reports/set_a_completion/report.md) scored24/27 answers
+and citations,78/90 fields,6/6 actions, zero leaks/errors/contracts, ask p95 10.65 s
+and extract p95 9.044 s. A04 changed between generated answers; do not attribute
+that extra correct answer to the unrelated TOTAL-row fix or claim exact model
+repeatability. Both complete runs and all failed experiments remain available.
+These are development-set results, not unseen Set B evidence. Two cross-language
+questions, handwriting/email/identifier ambiguity, and conservative review costs
+remain known limitations. Physical8 GB hardware is separate from the capped-stack
+experiment documented below when measured.
+
 ## Completion pass: source grounding repair
 
 ### Extraction completion experiments

@@ -1,6 +1,12 @@
 # TY5-17 handover
 
-Start with [SETUP.md](SETUP.md), then [EVALUATION.md](EVALUATION.md). Tests and live measurements are distinct; currently the API is implemented, while quality targets remain under improvement.
+For the next session, start with [RESUME.md](RESUME.md). Full capped-stack CPU
+verification also passed; reports/cpu_envelope records the exact memory results.
+
+Start with [SETUP.md](SETUP.md), then [EVALUATION.md](EVALUATION.md). All API paths are
+implemented. Clean-checkout Set A reaches 25/27 grounded answers and 78/90 extraction
+fields, with 131 automated tests and 26 deployment/restart checks passing. These are
+development measurements; physical 8 GB hardware and unseen Set B are separate checks.
 
 | File | Content |
 |---|---|

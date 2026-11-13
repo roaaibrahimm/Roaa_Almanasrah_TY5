@@ -1,5 +1,32 @@
 # Implementation evidence
 
+Shutdown checkpoint: RESUME.md. All files/results are saved and committed locally
+before closing. CPU envelope completed: whole stack5.5 GiB hard limits, peak sum
+3.3206 GiB, no swap/OOM/restarts/GPU;23/27 grounded QA,78/90 fields,6/6 agent,
+max ask19.076 s. Named volumes/model files are preserved; no active evaluation or
+download jobs. No push/tags. Earlier checkpoints below are historical snapshots.
+
+## Current completion status
+
+Both development accuracy targets are met. Clean-checkout release at3689657:
+25/27 grounded answers/citations,78/90 extraction fields,4/4 refusals, zero leaks,
+errors/timeouts/contracts,6/6 agent scenarios and19/19 action checks. Ask p95
+12.832 s; extraction p95 8.942 s. The prior complete run24/27 is also retained;
+one generated cross-language answer varied. Final deterministic suite131 passes;
+26 real API/restart checks pass on the updated clean checkout. Reports:
+set_a_release, set_a_completion and release_verification.
+
+Code milestones: dafd3cf source grounding,5ec65b0 receipt rows/conservative OCR
+fusion,437dcab independent TOTAL readings,3689657 isolated CPU memory profile,
+6bea5ac updated presentation builder. Local commits only; no tags/push. Source
+documents, labels, schemas, roles, completed assignments and official harness are
+unchanged. Original unrelated scratch files are preserved untracked.
+
+The capped CPU stack is being measured separately. Real Set B, a formal change
+request and the owner's human review remain outside the available inputs. The
+records below are historical snapshots; earlier pending/failed states are retained
+for audit and do not describe the current completion metrics above.
+
 ## Repository audit — 2026-11-13
 
 Starting commit: `962afce`. Pre-existing modified `project/README.md` is the installed client-pack README; preserve its content. Untracked assignment transcripts and root scratch files are unrelated and excluded from all staging. No applicable AGENTS.md was found. Assignments and official harness are read-only references. No push or submission tags are authorized.

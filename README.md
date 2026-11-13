@@ -1,5 +1,9 @@
 # TY5-17 Document Intelligence Assistant — Techno Youth 2026
 
+Continue after shutdown from [RESUME.md](deliverables/RESUME.md). The full service
+stack passed5.5 GiB limits (kernel peak sum3.32 GiB), without swap/OOM. This excludes
+host OS/VM overhead; [resource evidence](reports/cpu_envelope/README.md).
+
 Implemented project: [run locally](deliverables/SETUP.md),
 [measured results](deliverables/EVALUATION.md), [project summary](#8-your-project-summary).
 
@@ -170,9 +174,11 @@ models. Follow [SETUP.md](deliverables/SETUP.md) for the exact commands. Default
 qwen2.5:1.5b and qwen3-embedding:0.6b (1.625 GB downloads). Tested on32 GB RAM;
 the8 GB client target remains unverified.
 
-Recorded Set A:17/17 documents ready,22/27 answerable questions correct,4/4 refusals,
-zero role leaks,65/90 extraction fields,6/6 agent scenarios. These are development results;
-extraction is below the85% target. Exact settings, later runs and raw report links are in
+Clean-checkout Set A: **17/17 documents ready, 25/27 correct answers with matching
+citations (92.6%), 4/4 refusals, zero role leaks, 78/90 extraction fields (86.7%),
+and 6/6 agent scenarios**. All 131 automated tests and 26 deployment/restart checks
+pass. Development accuracy targets are met; handwriting, cross-language paraphrases
+and conservative review flags remain limitations. Exact settings and raw reports are in
 [EVALUATION.md](deliverables/EVALUATION.md); architecture decisions and limits are in
 [DECISIONS.md](deliverables/DECISIONS.md). The six-slide deck is [slides.pdf](deliverables/slides.pdf).
 

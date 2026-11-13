@@ -1,6 +1,16 @@
 # Engineering decision log
 
-Date: 2026-11-13. All measurements are from this repository/client pack. No Set B data exists. Reports are raw official API runs unless explicitly labelled component/retrieval-only. The Set A answer target is met; extraction accuracy and8 GB verification remain open. Historical milestone details and commit hashes are in PROGRESS.md.
+Additional resource decision: keep default host Ollama and offer the isolated CPU
+profile. Whole stack passed5.5 GiB limits, peak sum3.3206 GiB, no swap/OOM/restarts,
+23/27 grounded QA and78/90 fields. Exact image pinned in reports/cpu_envelope;
+existing weights mounted read-only. This is distinct from a physical8 GB laptop
+test and adds no required model. OS/backend differences prevent a RAM-only claim.
+
+All measurements are from this repository/client pack. No Set B data exists.
+Reports are raw official API runs unless explicitly labelled component/retrieval-only.
+Both development accuracy targets are now met: clean-checkout release25/27 grounded
+answers and78/90 extraction fields. Physical8 GB verification remains distinct from
+container resource tests. Historical milestones and commit hashes are in PROGRESS.md.
 
 ## D1. Routing and OCR
 
@@ -26,7 +36,12 @@ Compared fixed vs structure-aware 1400 characters/160 overlap, page-local stable
 
 Select structure-aware boundaries, preserve original page text and source language. Implementation 6b282f3 linearizes PDF tables into labelled rows and joins wrapped cells; original page text remains payload metadata. Actual English first pages produced the expected service/zone/exception tables; synthetic column/wrapping/page tests pass.
 
-Final source-lookup API run answers22/27 correctly with21/27 gold citations and zero leaks (reports/set_a_final). This combines representation, source lookup and reliability repairs; it is not an isolated table-rendering experiment. More labels increase embedding cost. Fixed-size comparison is not proof that every final layout is optimal. Switch if unseen citation/answer quality or resource use regresses. Never tune source tables or gold labels.
+Earlier source-lookup run22/27 answers and21/27 gold citations is retained in
+reports/set_a_final. RAG repair dafd3cf reaches24/27 for both; clean-checkout release
+reaches25/27 for both, with zero leaks. This combines representation, anchored row
+joins, factual OCR parsing and prior reliability repairs; it is not an isolated
+table-rendering experiment. More labels increase embedding cost. Switch if unseen
+quality or resource use regresses. Never tune source tables or gold labels.
 
 ## D3. Embedding model
 
@@ -98,12 +113,26 @@ Use exact original schemas. Unknown=null even when the schema then fails validat
 | OCR repaired | 51/90 | 7/10 | 10/10 | 5.96 /16.49 |
 | Labelled values + geometry +3b | 66/90 | 5/10 | 9/9 | 12.37 /108.93 |
 | Same extraction +1.5b, structured_15b | 65/90 | 5/10 | 9/9 | 7.26 /16.29 |
+| Regional receipt rows + conservative fusion, release | 78/90 | 7/10 | 5/5 | 7.79 /8.94 |
 
 Sources: reports/set_a_baseline, _ocr_fix, _numeric_recency, _structured_15b and _final. These are combined pipeline/model changes, not isolated model gains. Claim type/currency6/6 each; one fully correct USD document is reviewed intentionally. A regional-only six-form trial34/54 is diagnostic, not the API result.
 
 Full qwen3-vl:2b-instruct component trial:63/90 fields (35/54 forms,28/36 receipts),8/10 schema/consistency valid, zero errors, p50/p95 42.529/107.408 s. Source: reports/vision_extraction. Same ten inputs/scorer, different vision-only pipeline without API confidence/review. Better receipt recovery is insufficient: overall accuracy is lower and latency exceeds the30 s client target. Reject as runtime dependency. Images/crops/stronger OCR may merit new experiments; no unmeasured improvement is claimed.
 
-Scores are uncalibrated OCR-word quality/evidence coverage or measured checkbox ink-density margin; threshold0.65 plus schema/consistency/unsupported-value checks. No model-generated confidence is treated as a probability. Risk: handwritten fields/Arabic receipts remain below85% target; one slow generation reached108.9 s. Revisit on complete90-field vision/OCR results, error/review behavior, CPU time and total download/RAM budget.
+Implementation5ec65b0 uses geometric receipt rows, actual amount columns, separate
+Latin identifier reading, sparse Arabic labels, and conservative numeric fusion.
+Weak regional consensus cannot replace a clearly supported page value. Photo-shadow
+flattening is limited to derived receipt views; original inputs are unchanged.
+TOTAL resolution uses observed readings only;437dcab avoids counting one view twice.
+It never computes a replacement printed total from items.
+
+Release78/90 meets the aggregate85% target: forms45/54, receipts33/36. Scores remain
+uncalibrated OCR-word quality/evidence coverage or checkbox ink-density margin;
+threshold0.65 plus schema/consistency/unsupported-value checks. All5 incorrect
+documents are reviewed, and all5 fully correct documents are also reviewed:4 because
+USD requires review,1 because OCR support is weak. This conservative false-review
+cost is explicit. Handwriting, email/identifier ambiguity and unseen receipt layouts
+remain risks. No model confidence is treated as a calibrated probability.
 
 ## D9. Source-only lookups before generation
 
@@ -111,6 +140,12 @@ Status: retained after complete31-question development measurements.
 
 A deterministic lookup from authorized labelled table cells avoids model swaps between nearby rows/columns. Unique source query anchors can join a town row to its zone conditions. Arithmetic/hypothetical requests and translation stay on the model path. High-overlap numeric source sentences/FAQ answers use explicit coverage/margin gates; related-only text does not trigger direct answering.
 
-Implementations6b282f3/ff1f473; 4596ed5 additionally prevents sibling-row joins and parses quoted amendments independently. The57 project tests include invented Townville/Area9 data, requested team+target, additional-vs-base columns, missing topic refusal, Arabic FAQ and unknown layouts. No client answers, filenames or Set A IDs are in production branches. Full-source numbers are never copied from labels; source documents are unchanged.
+Implementations6b282f3/ff1f473;4596ed5 prevents sibling-row joins and parses quoted
+amendments independently. dafd3cf requires genuine row anchors, follows explicit
+foreign keys, preserves OCR prose containing stray pipes, and retains negation when
+matching factual paraphrases. The70 project tests plus61 unchanged official tests
+include invented Townville/Area9 data, missing-topic refusal and unknown layouts.
+No client answers, filenames or Set A IDs are in production branches. Source values
+are never copied from labels; original documents are unchanged.
 
 Complete source-lookup runs reach22/27 answers for both models, up from13/27 in numeric_recency; refusals4/4 and zero leaks persist. Changes include table rendering and source selection, so this is a combined pipeline gain. Tradeoff: narrower paraphrase coverage; no calibrated refusal threshold or unseen generalization claim. No score from a partial diagnostic is presented as full Set A.

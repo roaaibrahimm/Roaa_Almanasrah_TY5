@@ -1,5 +1,10 @@
 # Run and verify TY5-17
 
+After shutdown, continue from [RESUME.md](RESUME.md). Sources, reports, commits,
+models and named data volumes persist. Full stack also passed a5.5 GiB capped CPU
+test without swap/OOM; see [resource evidence](../reports/cpu_envelope/README.md).
+This excludes host OS/VM overhead and is not a physical8 GB laptop test.
+
 Use a clean checkout of this private repository. Docker Desktop/Engine with Compose v2.24+ and host Ollama are required. Development used an i7-12700H/32 GB, CPU inference; the 8 GB client target is not yet runtime-verified. Exact model sizes and measurements: [MODELS.md](MODELS.md), [EVALUATION.md](EVALUATION.md).
 
 ```bash
@@ -41,7 +46,7 @@ preserved. No Docker or model service is needed for these tests.
 
 Copy project/.env.example to project/.env only to override defaults (never commit .env). Paths are relative to project/. State persists in app_state and qdrant_data volumes; native state in project/state. Ingest again after source/config/model changes. Unregistered files fail closed until configured with a category. Repeat action evaluation needs fresh claim IDs or isolated state: an already paid claim intentionally cannot execute again.
 
-Troubleshooting: inspect docker compose logs app; missing/down Ollama or Qdrant produces JSON 503 where used. Check Ollama tags and host reachability; PDF/OCR failures appear per file. API is a local training interface without authenticated identities; decisions create local payout records. Current quality targets are not yet met; use measured report values, not just passing tests.
+Troubleshooting: inspect docker compose logs app; missing/down Ollama or Qdrant produces JSON 503 where used. Check Ollama tags and host reachability; PDF/OCR failures appear per file. API is a local training interface without authenticated identities; decisions create local payout records. Development targets are met in the release report; handwriting and some cross-language questions still need review. Use measured report values, not just passing tests.
 
 The optional measured3b chat uses the same Qwen3 embedding: run
 `scripts/pull_models.ps1 -Tier A` (or `bash scripts/pull_models.sh A`) and set

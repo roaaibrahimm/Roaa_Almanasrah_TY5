@@ -16,8 +16,9 @@ your own code and decisions.
 
 The delivered [slides.pdf](slides.pdf) has six slides. Rebuild from repository root with
 `python scripts/build_slides.py` using the project dependencies and Arial (Windows) or
-DejaVu Sans (Linux). It reads reports/set_a_final/report.json when present, otherwise the
-complete structured_15b run. Raster PDF,144 dpi; no external presentation service is used.
+DejaVu Sans (Linux). It prefers reports/set_a_release/report.json, then completion,
+then earlier final/structured_15b baselines. Raster PDF,144 dpi; no external
+presentation service is used.
 Original JPEG logos and SHA256 provenance are in [assets/PROVENANCE.md](assets/PROVENANCE.md).
 All six pages were rendered locally for review; title/architecture/evidence pages inspected.
 Slide5 explicitly states that Set B is unavailable and describes actual Set A limitations.

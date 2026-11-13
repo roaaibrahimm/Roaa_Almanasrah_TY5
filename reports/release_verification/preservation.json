@@ -1,0 +1,16 @@
+{
+  "protected_ref": "962afce",
+  "protected": {
+    "assignments": true,
+    "tools/harness": true
+  },
+  "inputs_unchanged": {
+    "project/data": true,
+    "project/config": true,
+    "project/schemas": true,
+    "project/eval/set_a_dev.json": true
+  },
+  "app_tree": "a1203eaec54e30f777019a996e5d769aa4f41c60",
+  "tested_checkout": "3689657",
+  "tested_app_tree": "a1203eaec54e30f777019a996e5d769aa4f41c60"
+}

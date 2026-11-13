@@ -12,3 +12,8 @@ is not.*
 AI assistance applies to the final project only. No completed assignment was edited. The user explicitly reports that the instructor extended the deadline and permits AI-assisted development; historical timetable restrictions are not applied.
 
 Human authorship attestation/signature is pending the owner's review. The agent cannot sign or claim the owner's understanding on their behalf.
+
+Completion work also used AI assistance for source-grounding repairs, geometric
+receipt parsing, conservative OCR fusion, isolated Windows test execution, and
+container-memory verification tooling. Every measured claim is linked to local
+reports; neither Set B outcomes nor human/client responses were generated.
