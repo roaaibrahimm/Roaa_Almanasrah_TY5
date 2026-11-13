@@ -8,6 +8,7 @@ from decimal import Decimal
 from app.core import ServiceError
 from app.models import AskResponse, Citation
 from app.rag.retrieval import Retriever
+from app.rag.context import focus_tables, table_lookup
 from app.text import normalize
 
 ANSWER_SCHEMA = {
@@ -25,6 +26,8 @@ If the evidence does not explicitly support the requested fact, abstain=true, an
 A related topic is not enough. Do not infer a new shipping service, prohibition, budget or fact from absence.
 Answer concisely in the language of the QUESTION, translating evidence when needed. Preserve exact values,
 units, identifiers, dates and table columns. For tables distinguish base price, additional kg and days.
+Answer EVERY requested part: when asked for a team AND a target, include both. Give the requested fact/value,
+never a placeholder such as a schema property name. Arabic questions require Arabic answers with the value.
 Join evidence for multi-step questions (town -> zone -> rate). Cite all sources used.
 Effective amendments override ONLY the clauses they change. Other base rules remain valid. Prefer the newer
 effective amendment when two values conflict. Give the CURRENT value only, without quoting old values.
@@ -85,6 +88,10 @@ class Answerer:
         chunks = self.retriever.retrieve(question, role)
         if not chunks:
             return refusal(question)
+        chunks = focus_tables(question, chunks)
+        lookup = table_lookup(question,chunks)
+        if lookup is not None:
+            return lookup
         # Collapse PDF layout padding and bound evidence before the model context fills.
         # Keep the question last so backend context trimming cannot remove it first.
         evidence = []

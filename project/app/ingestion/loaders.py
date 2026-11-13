@@ -16,6 +16,7 @@ from pypdf import PdfReader
 from app.config import Settings
 from app.core import ServiceError
 from app.ingestion.ocr import OCR
+from app.ingestion.tables import linearize_tables
 
 SUPPORTED = {".pdf", ".docx", ".md", ".html", ".htm", ".txt", ".png", ".jpg", ".jpeg"}
 
@@ -26,6 +27,7 @@ class Page:
     text: str
     route: str
     quality: float = 1.0
+    original_text: str | None = None
 
 
 class HTMLText(HTMLParser):
@@ -84,7 +86,7 @@ def load(path: Path, settings: Settings, ocr: OCR) -> list[Page]:
                     result = ocr.read(image)
                 pages.append(Page(i + 1, result.text, "ocr", result.quality))
             else:
-                pages.append(Page(i + 1, text, "text"))
+                pages.append(Page(i + 1, linearize_tables(text), "text", original_text=text))
         return pages
     if suffix in {".png", ".jpg", ".jpeg"}:
         with Image.open(path) as image:

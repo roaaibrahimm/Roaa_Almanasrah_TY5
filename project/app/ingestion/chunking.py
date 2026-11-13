@@ -39,5 +39,6 @@ def chunk_pages(file: str, pages: list[Page], metadata: dict, settings: Settings
             result.append({**metadata, "id": str(uuid.uuid5(uuid.NAMESPACE_URL, key)),
                            "file": file, "page": page.number, "text": text,
                            "search_text": normalize(text), "route": page.route,
+                           "page_text": page.original_text or page.text,
                            "quality": page.quality, "offset": offset})
     return result

@@ -6,6 +6,7 @@ from app.core import ClientConfig
 from app.rag.answering import Answerer, validate_answer
 from app.rag.retrieval import Retriever, active_files, lexical_rank
 from app.rag.recency import effective_context
+from app.rag.context import focus_tables, table_lookup
 
 
 def test_supersedes_differs_from_amends():
@@ -112,3 +113,28 @@ def test_amended_clause_hidden_but_unmodified_identity_rule_preserved():
     assert "200.000" in result[0]["text"]
     assert "14:00" in result[1]["text"]
     assert "15:00" in chunks[0]["text"]
+
+
+def test_table_focus_joins_a_source_key_without_hardcoded_values():
+    chunks = [{"text":"Town: Townville | Delivery zone: Area 9\nTown: Elsewhere | Delivery zone: Area 2"},
+              {"text":"Zone: Area 9 | Surcharge: 6.250\nZone: Area 2 | Surcharge: 1.750"}]
+    result = focus_tables("What surcharge applies to Townville?", chunks)
+    assert "Townville" in result[0]["text"] and "Elsewhere" not in result[0]["text"]
+    assert "6.250" in result[1]["text"] and "1.750" not in result[1]["text"]
+    assert "Elsewhere" in chunks[0]["text"]
+
+
+def test_explicit_table_lookup_includes_both_requested_fields():
+    chunks = [{"file":"codes.pdf","page":2,"text":"Code: XX-9876 | Owner team: TEST-TEAM | Target (hours): 13"}]
+    result = table_lookup("Which team owns XX-9876 and what is its target in hours?",chunks)
+    assert result and "TEST-TEAM" in result.answer and "13" in result.answer
+    assert result.citations[0].page == 2
+    assert table_lookup("Should I refund a shipment with XX-9876?",chunks) is None
+    assert table_lookup("ما تفسير XX-9876؟",chunks) is None
+
+
+def test_table_lookup_distinguishes_additional_and_base_columns():
+    chunks = [{"file":"rates.pdf","page":1,
+               "text":"Service code: ZX-987 | Base price: 12.000 | Each additional kg: 0.625 | Days: 4"}]
+    result = table_lookup("What is the price per additional kilogram for ZX-987?",chunks)
+    assert result and "0.625" in result.answer and "12.000" not in result.answer

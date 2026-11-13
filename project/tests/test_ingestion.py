@@ -10,6 +10,7 @@ from app.ingestion.loaders import Page, load, needs_ocr
 from app.ingestion.ocr import OCRResult, preprocess
 from app.ingestion.pipeline import Ingestion
 from app.text import normalize
+from app.ingestion.tables import linearize_tables
 
 
 class FakeModels:
@@ -40,6 +41,15 @@ def test_clean_preprocessing_retains_content_and_upscales():
         with preprocess(source, clean=True) as result:
             assert result.width == 1500
             assert result.getextrema() == (0, 255)
+
+
+def test_table_rows_keep_column_labels_and_wrapped_cells():
+    source = "Table 1: Rates\n\n Code        Service        Base price    Additional kg\n ZX-001      Small parcel   3.000         0.750\n             up to 5 kg\n ZX-002      Large parcel   5.000         1.000\n\n3. Conditions\nUnchanged rule"
+    text = linearize_tables(source)
+    assert "Base price: 3.000" in text
+    assert "Additional kg: 0.750" in text
+    assert "Small parcel up to 5 kg" in text
+    assert "Unchanged rule" in text and "ZX-002" in text
 
 
 def test_chunks_preserve_pages_and_stable_ids():
