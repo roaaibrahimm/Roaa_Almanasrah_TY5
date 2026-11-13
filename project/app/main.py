@@ -30,6 +30,8 @@ from app.ingestion.pipeline import Ingestion
 from app.rag.retrieval import Retriever
 from app.rag.answering import Answerer
 from app.agent.actions import Agent, ActionStore
+from app.extraction.pipeline import Extractor
+from starlette.concurrency import run_in_threadpool
 from app.models import (ActionRecord, AgentRequest, AgentResponse, AskRequest, AskResponse,
                         DecisionRequest, DecisionResponse, ExtractResponse, Health, IngestAccepted,
                         IngestRequest, IngestStatus)
@@ -49,6 +51,7 @@ async def lifespan(_app: FastAPI):
     _app.state.ingestion = Ingestion(settings, _app.state.config, _app.state.store, _app.state.ollama)
     _app.state.answerer = Answerer(Retriever(settings, _app.state.config, _app.state.store, _app.state.ollama))
     _app.state.agent = Agent(_app.state.config, _app.state.ollama, ActionStore(settings.state_dir))
+    _app.state.extractor = Extractor(settings, _app.state.config, _app.state.ollama)
     yield
     _app.state.ingestion.close()
     _app.state.store.close()
@@ -146,7 +149,11 @@ async def extract(file: UploadFile = File(...), doc_type: str = Form(...)) -> Ex
     # TODO R3: read the uploaded form or receipt (png, jpg, pdf), extract the fields of
     #          schemas/<doc_type>.schema.json, validate them, set needs_review and
     #          field_confidence. Reject an unknown doc_type with 422.
-    raise NotImplementedYet("POST /extract")
+    try:
+        content = await file.read(settings.max_upload_mb * 1024 * 1024 + 1)
+        return await run_in_threadpool(app.state.extractor.extract, content, file.filename or "", doc_type)
+    finally:
+        await file.close()
 
 
 @app.post("/agent", response_model=AgentResponse)
