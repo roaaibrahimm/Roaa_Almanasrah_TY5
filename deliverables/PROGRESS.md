@@ -77,6 +77,23 @@ Implementation `bd9a63b`: detect the numbered form's four-choice/two-currency ch
 6b282f3 adds labelled PDF table cells/continuation rows with original page payload, source-key joins and conservative exact table lookup; all112 project+harness checks passed (51+61). ff1f473 adds numeric factual sentence/FAQ lookup with0.72 coverage/0.12 margin and the isolated local vision runner;54 project tests passed. Generation remains the fallback. Full runtime quality measurement is next; no source/evaluation data changed. Downloading optional qwen3-vl:2b-instruct (primary manifest https://ollama.com/library/qwen3-vl:2b-instruct lists1.9 GB) after approval; no model weights are committed and no VLM accuracy/RAM claim is made yet.
 # Source lookup measurements and final hardening
 
+## Windows terminal test fix
+
+The owner's pasted terminal log showed24 fixture-setup errors and cache warnings,
+all WinError5. They correctly used.venv-1; this was not an application assertion
+failure. ACL inspection confirmed that Temp/pytest-of-JCC and project/.pytest_cache
+were owned by CodexSandboxOffline, while the terminal runs as the owner. Earlier
+passing sandbox runs did not verify that the owner could reuse those private paths.
+
+Added scripts/run_tests.py: use the selected interpreter, absolute test paths, a
+fresh temporary directory and cache for every invocation, and propagate pytest's
+exit status. No shared directory is deleted or repermissioned. The exact command
+from project/ passed all118 tests in9.67 s; root invocation/argument forwarding and
+exit5 for no selected tests were also verified. This validates isolated operation
+in the agent session; the owner's terminal rerun remains the final user-side check.
+Official tests and completed assignments are unchanged; no runtime app code changed.
+
+
 **Final delivery status:** all eight endpoints implemented;17/17 documents,50 chunks;118 deterministic tests and26 clean-checkout API/restart checks pass. Final default full Set A:22/27 answers,21/27 designated citations,4/4 refusals, zero leaks/errors/contracts; extraction65/90, agent6/6. Required model downloads1.625 GB. Main service8000 is healthy; temporary verification containers were removed without deleting their volumes; phase4 containers remain healthy. No push/tags. Application code4596ed5 is the tested and running version; later commits cover scripts/presentation/docs.
 
 Vision completed on all ten inputs:63/90 fields, p95 107.408 s vs delivered65/90,p95 17.106 s. Reject runtime integration; full raw evidence saved. k8 full QA19/27 is also rejected. Remaining acceptance gaps: extraction target85%, actual8 GB runtime verification and genuine Set B (unavailable). The owner must review the AI disclosure and explain the code personally. Original assignments/harness/client inputs are unchanged; unrelated original scratch files remain untracked. The checkpoint notes below are historical snapshots, including pending work later completed above.
