@@ -6,7 +6,9 @@ fall back to schema extraction. Checkbox geometry comes from the uploaded image.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass
+from typing import Any
 
 import cv2
 import numpy as np
@@ -15,12 +17,14 @@ from PIL import Image
 
 from app.config import Settings
 from app.ingestion.ocr import preprocess
+from app.extraction.validation import amount
 
 
 @dataclass
 class Reading:
-    value: str | None
+    value: Any
     score: float
+    confirmations: int = 1
 
 
 def checkbox_rows(gray: np.ndarray) -> list[list[tuple[int, int, int, int]]]:
@@ -64,26 +68,47 @@ def read_line(gray: np.ndarray, settings: Settings, key: str, lang: str) -> Read
     ink = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)[1]
     horizontal = cv2.morphologyEx(ink, cv2.MORPH_OPEN,
                                   cv2.getStructuringElement(cv2.MORPH_RECT, (max(20, gray.shape[1]//3), 1)))
-    image = Image.fromarray(255 - cv2.subtract(ink, horizontal))
+    ink = cv2.subtract(ink, horizontal)
+    image = Image.fromarray(255 - ink)
     config = "--psm 7"
     whitelist = {"waybill_number": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
                  "mobile": "0123456789", "declared_value": "0123456789.",
                  "weight_kg": "0123456789.", "incident_date": "0123456789/.-"}
     if key in whitelist:
         config += " -c tessedit_char_whitelist=" + whitelist[key]
-    try:
-        data = pytesseract.image_to_data(image, lang=lang, config=config,
+    def recognize(source, options):
+        data = pytesseract.image_to_data(source, lang=lang, config=options,
                                         output_type=pytesseract.Output.DICT, timeout=8)
+        words = [(t, float(c)) for t,c in zip(data["text"],data["conf"]) if t.strip()]
+        return Reading(" ".join(t for t,_ in words).strip(" .,:;|_") or None,
+                       float(np.mean([max(0,c) for _,c in words])) / 100 if words else 0.)
+    try:
+        reading = recognize(image, config)
     finally:
         image.close()
-    words = [(t, float(c)) for t,c in zip(data["text"],data["conf"]) if t.strip()]
-    text = " ".join(t for t,_ in words).strip(" .,:;|_")
-    score = float(np.mean([max(0,c) for _,c in words])) / 100 if words else 0.
+    if key in {"declared_value", "weight_kg"}:
+        count, components, stats, _ = cv2.connectedComponentsWithStats(ink,8)
+        for i in range(1,count):
+            if stats[i,cv2.CC_STAT_AREA] < 3:
+                ink[components==i] = 0
+        yy, xx = np.where(ink > 0)
+        if len(xx) >= 30:
+            cropped = 255 - ink[max(0,yy.min()-3):yy.max()+4,max(0,xx.min()-3):xx.max()+4]
+            cropped = cv2.copyMakeBorder(cropped,12,12,12,12,cv2.BORDER_CONSTANT,value=255)
+            scale = min(3.,120/cropped.shape[0])
+            cropped = cv2.resize(cropped,None,fx=scale,fy=scale,interpolation=cv2.INTER_CUBIC)
+            choices = [reading, recognize(cropped,config), recognize(cropped,config.replace("--psm 7","--psm 13"))]
+            counts = Counter(amount(r.value) for r in choices if amount(r.value) is not None)
+            if counts:
+                winner = max(counts,key=lambda v:(counts[v],max(r.score for r in choices if amount(r.value)==v)))
+                best = max((r for r in choices if amount(r.value)==winner),key=lambda r:r.score)
+                reading = Reading(best.value,best.score,counts[winner])
+    text, score = reading.value, reading.score
     if key == "email":
-        text = re.sub(r"\s+", "", text)
+        text = re.sub(r"\s+", "", text or "")
         if "@" not in text:
             text = ""
-    return Reading(text or None, score)
+    return Reading(text or None, score, reading.confirmations)
 
 
 def read_form(image: Image.Image, settings: Settings, source_text: str) -> dict[str, Reading]:

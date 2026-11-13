@@ -73,3 +73,33 @@ def test_ambiguous_values_are_not_selected():
     source = "Declared value: 10.000\nDeclared value: 20.000\nDate 31/02/2026"
     assert "declared_value" not in labelled_values(source,"form")
     assert "incident_date" not in labelled_values(source,"form")
+
+
+def test_sparse_arabic_receipt_labels_require_unique_printed_values():
+    source = "الفرع: مركز الميناء\nنقدا\nالعملة\nطريقة الدفع\nدينار"
+    fields = labelled_values(source,"receipt")
+    assert fields["branch"] == "مركز الميناء"
+    assert fields["payment_method"] == "cash"
+    assert fields["currency"] == "JOD"
+    assert "currency" not in labelled_values(source+"\nدولار","receipt")
+    assert "payment_method" not in labelled_values(source+"\nبطاقة","receipt")
+
+
+def test_weak_regional_consensus_cannot_replace_a_printed_label(monkeypatch,tmp_path):
+    import io
+    from PIL import Image
+    from app.extraction.form_layout import Reading
+    from app.ingestion.loaders import Page
+    import app.extraction.pipeline as pipeline
+    source = "Declared value: 144.000\nCurrency: JOD\nWeight (kg): 2.5"
+    class Model:
+        def json(self,*args,**kwargs):
+            return {"declared_value":144,"currency":"JOD","weight_kg":2.5}
+    monkeypatch.setattr(pipeline,"load",lambda *a:[Page(None,source,"ocr",.8)])
+    monkeypatch.setattr(pipeline,"read_form",lambda *a:{"declared_value":Reading("14.000",.2,2)})
+    buffer = io.BytesIO()
+    with Image.new("RGB",(20,20),"white") as image:
+        image.save(buffer,format="PNG")
+    settings = replace(Settings(),state_dir=tmp_path,ocr_langs="eng")
+    result = Extractor(settings,ClientConfig.load(settings),Model()).extract(buffer.getvalue(),"test.png","form")
+    assert result.fields["declared_value"] == 144

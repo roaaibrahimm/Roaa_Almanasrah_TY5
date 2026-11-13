@@ -19,6 +19,19 @@ def labelled_values(text: str, kind: str) -> dict:
             dates.add(value)
     if len(dates) == 1:
         result["incident_date" if kind == "form" else "receipt_date"] = dates.pop()
+    if kind == "receipt":
+        normalized = normalize(raw)
+        branch = re.findall(r"(?:الفرع|\bbranch)\s*[:：]\s*([^\n]+)",raw,re.I)
+        if len(set(branch)) == 1:
+            result["branch"] = branch[0].strip()
+        aliases = {
+            "payment_method": (r"payment|طريقه الدفع",{"cash":r"\bcash\b|نقد[اًا]","card":r"\bcard\b|بطاقه","account":r"\baccount\b|حساب"}),
+            "currency": (r"currency|العمله",{"JOD":r"\bjod\b|دينار","USD":r"\busd\b|دولار"})}
+        for field,(label,options) in aliases.items():
+            if re.search(label,normalized):
+                matches = [key for key,pattern in options.items() if re.search(pattern,normalized)]
+                if len(matches) == 1:
+                    result[field] = matches[0]
     if kind == "form":
         phones = set(re.findall(r"(?<!\d)07[789]\d{7}(?!\d)", raw))
         if len(phones) == 1:
