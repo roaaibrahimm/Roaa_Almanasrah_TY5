@@ -67,3 +67,11 @@ def test_unsupported_number_and_empty_citations_abstain():
     assert validate_answer("Fee?", data, chunks).abstained
     data["sources"] = []
     assert validate_answer("Fee?", data, chunks).citations == []
+
+
+def test_invalid_extra_quote_does_not_discard_verified_support():
+    chunks = [{"text": "Pickup before 14:00 on the same day.", "file": "new.pdf", "page": 1}]
+    data = {"answer": "14:00", "abstained": False, "sources": [
+        {"id": 1, "quote": "Pickup before 14:00 on the same day."}, {"id": 8, "quote": "invented"}]}
+    result = validate_answer("When?", data, chunks)
+    assert not result.abstained and len(result.citations) == 1
