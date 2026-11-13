@@ -118,7 +118,7 @@ def main():
 
     im, d = page("A focused next week", "Next steps / handover")
     for i, (title, text) in enumerate([
-        ("Improve extraction", "Measure a local vision model on all ten inputs; retain only a real quality and CPU-latency gain."),
+        ("Improve extraction", "The measured 2b vision model was weaker and slower. Compare stronger multilingual OCR, field crops and image settings."),
         ("Validate constrained hardware", "Run the complete stack with 8 GB RAM and record peak host + Docker + Ollama memory."),
         ("Evaluate unseen questions", "Run real Set B unchanged; diagnose retrieval, OCR, recency and generation failures."),
         ("Prepare production boundaries", "Add authenticated approvers and an accepted-claim registry before any real payout integration."),
