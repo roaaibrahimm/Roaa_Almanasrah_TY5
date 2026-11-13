@@ -75,3 +75,19 @@ def test_invalid_extra_quote_does_not_discard_verified_support():
         {"id": 1, "quote": "Pickup before 14:00 on the same day."}, {"id": 8, "quote": "invented"}]}
     result = validate_answer("When?", data, chunks)
     assert not result.abstained and len(result.citations) == 1
+
+
+def test_long_context_keeps_question_at_end_and_is_bounded():
+    import json
+    class FakeModel:
+        def json(self, messages, schema):
+            prompt = messages[-1]["content"]
+            payload = json.loads(prompt)
+            assert prompt.endswith('"question":"What is the deadline?"}')
+            assert len(payload["evidence"]) < 20
+            return {"answer": "", "abstained": True, "sources": []}
+    class FakeRetriever:
+        ollama = FakeModel()
+        def retrieve(self, *args):
+            return [{"text": "سياسة " * 250, "effective_date": "2026-01-01"} for _ in range(20)]
+    assert Answerer(FakeRetriever()).ask("What is the deadline?", "call_agent").abstained

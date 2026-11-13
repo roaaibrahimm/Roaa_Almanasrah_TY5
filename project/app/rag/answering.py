@@ -84,10 +84,26 @@ class Answerer:
         chunks = self.retriever.retrieve(question, role)
         if not chunks:
             return refusal(question)
-        evidence = [{"id": i, "effective_date": c["effective_date"],
-                     "amends": c.get("amends"), "text": c["text"]} for i, c in enumerate(chunks, 1)]
+        # Collapse PDF layout padding and bound evidence before the model context fills.
+        # Keep the question last so backend context trimming cannot remove it first.
+        evidence = []
+        budget = 2200
+        selected = []
+        for c in chunks:
+            text = re.sub(r"[^\S\n]+", " ", c["text"]).strip()
+            cost = sum(.9 if "\u0600" <= char <= "\u06ff" else .3 for char in text) + 60
+            if cost > budget and selected:
+                continue
+            if cost > budget:
+                text = text[:int(budget / .9)]
+            evidence.append({"id": len(evidence) + 1, "effective_date": c["effective_date"],
+                             "amends": bool(c.get("amends")), "text": text})
+            selected.append(c)
+            budget -= cost
+        chunks = selected
         result = self.retriever.ollama.json([
             {"role": "system", "content": SYSTEM},
-            {"role": "user", "content": json.dumps({"question": question, "evidence": evidence}, ensure_ascii=False)}
+            {"role": "user", "content": json.dumps({"evidence": evidence, "question": question},
+                                                    ensure_ascii=False, separators=(",", ":"))}
         ], ANSWER_SCHEMA)
         return validate_answer(question, result, chunks)

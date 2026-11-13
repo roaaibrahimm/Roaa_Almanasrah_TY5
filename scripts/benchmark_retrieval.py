@@ -14,6 +14,8 @@ from dataclasses import asdict, replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "project"))
+if Path("/app/app").is_dir():
+    sys.path.insert(0, "/app")
 from app.config import Settings
 from app.core import ClientConfig
 from app.infrastructure.ollama import Ollama
