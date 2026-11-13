@@ -1,5 +1,17 @@
 # Set A development evaluation
 
+## Completion pass: source grounding repair
+
+Full31-question QA-only report [rag_repair](../reports/set_a_rag_repair/report.md),
+same1.5b/Qwen3/dense k5 defaults: **24/27 answers and24/27 designated citations
+(88.9%)**,4/4 refusals, zero leaks/errors/contracts. Parsing OCR pipe noise as prose,
+preserving explicit negation in factual lookup, and requiring real table-row anchors
+fix the observed failure classes without hardcoded document values/questions.
+The complete deterministic suite is **122 passing tests**. Extraction/actions are
+deliberately not rerun in this QA-only report; their latest complete baseline remains
+65/90 and6/6. OCR experiments overlapped some development requests, so use the
+eventual isolated completion run for final latency. Raw failed prior runs are retained.
+
 Original 31 questions: 27 answerable, 2 restricted, 2 unanswerable; 10 labelled extraction documents/90 fields; six own development action scenarios. Source questions, labels, schemas and harness are unchanged. CPU-only i7-12700H, 32 GB RAM, Windows Ollama 0.40.13; app Python 3.11 in Docker, Qdrant 1.19.2. Host deterministic tests use Python 3.13. Target Tier B 8 GB has not been benchmarked.
 
 ## Recorded full runs
