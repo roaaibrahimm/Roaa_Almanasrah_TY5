@@ -11,6 +11,7 @@ from app.core import ClientConfig
 from app.infrastructure.ollama import Ollama
 from app.infrastructure.store import Store
 from app.text import tokens
+from app.rag.recency import effective_context
 
 STOP = set("what which is are the a an of in to for and on how with by from its it be do does our your this as".split())
 
@@ -57,6 +58,7 @@ class Retriever:
         files = active_files(self.config, categories)
         ready = {r["file"] for r in self.store.files() if r["status"] == "ready"}
         allowed = [c for c in self.store.chunks(categories) if c["file"] in files & ready]
+        allowed = effective_context(allowed, self.config)
         if not allowed:
             return []
         by_id = {c["id"]: c for c in allowed}

@@ -5,6 +5,7 @@ from app.config import Settings
 from app.core import ClientConfig
 from app.rag.answering import Answerer, validate_answer
 from app.rag.retrieval import Retriever, active_files, lexical_rank
+from app.rag.recency import effective_context
 
 
 def test_supersedes_differs_from_amends():
@@ -98,3 +99,16 @@ def test_equivalent_amount_precision_and_phone_grouping_are_supported():
     assert not result.abstained
     assert not validate_answer("Phone?", {"answer": "035550101", "abstained": False, "sources": [1]}, chunks).abstained
     assert validate_answer("Fee?", {"answer": "JOD 12.76", "abstained": False, "sources": [1]}, chunks).abstained
+
+
+def test_amended_clause_hidden_but_unmodified_identity_rule_preserved():
+    cfg = ClientConfig.load(Settings())
+    base = "BSC-POL-002_Shipping_and_Claims_Policy.pdf"
+    amendment = "BSC-CIR-134_Circular_134_2026.pdf"
+    chunks = [{"file":base,"text":"5.1 Pickup before 15:00.\n6. Delivery\n6.1 Identity above JOD 200.000.\n"},
+              {"file":amendment,"text":'Clause 5.1 is replaced by the following text: "Pickup before 14:00."'}]
+    result = effective_context(chunks,cfg)
+    assert "15:00" not in result[0]["text"]
+    assert "200.000" in result[0]["text"]
+    assert "14:00" in result[1]["text"]
+    assert "15:00" in chunks[0]["text"]
