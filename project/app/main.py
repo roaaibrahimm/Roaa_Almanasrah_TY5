@@ -29,6 +29,7 @@ from app.infrastructure.store import Store
 from app.ingestion.pipeline import Ingestion
 from app.rag.retrieval import Retriever
 from app.rag.answering import Answerer
+from app.agent.actions import Agent, ActionStore
 from app.models import (ActionRecord, AgentRequest, AgentResponse, AskRequest, AskResponse,
                         DecisionRequest, DecisionResponse, ExtractResponse, Health, IngestAccepted,
                         IngestRequest, IngestStatus)
@@ -47,6 +48,7 @@ async def lifespan(_app: FastAPI):
     _app.state.store = Store(settings)
     _app.state.ingestion = Ingestion(settings, _app.state.config, _app.state.store, _app.state.ollama)
     _app.state.answerer = Answerer(Retriever(settings, _app.state.config, _app.state.store, _app.state.ollama))
+    _app.state.agent = Agent(_app.state.config, _app.state.ollama, ActionStore(settings.state_dir))
     yield
     _app.state.ingestion.close()
     _app.state.store.close()
@@ -152,19 +154,19 @@ def agent(req: AgentRequest) -> AgentResponse:
     # TODO R4: let the LLM decide (tool calling) whether the message needs the action in
     #          config/action.json. If the role may request it, store a PENDING action and return
     #          it; never execute here. Roles without permission get pending_action=null.
-    raise NotImplementedYet("POST /agent")
+    return app.state.agent.propose(req.message, req.role)
 
 
 @app.post("/actions/{action_id}/decision", response_model=DecisionResponse)
 def decide(action_id: str, req: DecisionRequest) -> DecisionResponse:
     # TODO R4: 404 for an unknown id, 409 if it is not pending; execute only when approve=true.
-    raise NotImplementedYet("POST /actions/{action_id}/decision")
+    return app.state.agent.decide(action_id, req.approve)
 
 
 @app.get("/actions", response_model=list[ActionRecord])
 def list_actions() -> list[ActionRecord]:
     # TODO R4: every proposed action with its role and status.
-    raise NotImplementedYet("GET /actions")
+    return app.state.agent.store.list()
 
 
 if __name__ == "__main__":
