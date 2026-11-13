@@ -27,3 +27,10 @@ Windows: use scripts/setup_venv.ps1 and .venv/Scripts/python.exe. This developme
 Copy project/.env.example to project/.env only to override defaults (never commit .env). Paths are relative to project/. State persists in app_state and qdrant_data volumes; native state in project/state. Ingest again after source/config/model changes. Unregistered files fail closed until configured with a category. Repeat action evaluation needs fresh claim IDs or isolated state: an already paid claim intentionally cannot execute again.
 
 Troubleshooting: inspect docker compose logs app; missing/down Ollama or Qdrant produces JSON 503 where used. Check Ollama tags and host reachability; PDF/OCR failures appear per file. API is a local training interface without authenticated identities; decisions create local payout records. Current quality targets are not yet met; use measured report values, not just passing tests.
+
+The optional measured3b chat uses the same Qwen3 embedding: run
+`scripts/pull_models.ps1 -Tier A` (or `bash scripts/pull_models.sh A`) and set
+CHAT_MODEL=qwen2.5:3b in project/.env. BGE is an experiment, not a required runtime
+download. Windows setup/download scripts fail on native-command errors; evaluation
+returns the official harness exit code. Optional VLM downloads are for the separate
+component experiment until a complete measured result justifies runtime integration.

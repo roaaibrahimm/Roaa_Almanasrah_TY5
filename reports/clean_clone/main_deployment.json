@@ -1,0 +1,110 @@
+{
+  "port": 8000,
+  "health": "ok",
+  "ingest_status_code": 202,
+  "files": [
+    {
+      "file": "BSC-ANN-411_Internal_Notice_AR.pdf",
+      "status": "ready",
+      "route": "ocr",
+      "chunks": 1
+    },
+    {
+      "file": "BSC-CIR-134_Circular_134_2026.pdf",
+      "status": "ready",
+      "route": "text",
+      "chunks": 2
+    },
+    {
+      "file": "BSC-COM-113_Carrier_Rates_and_Commercial_Margins.pdf",
+      "status": "ready",
+      "route": "text",
+      "chunks": 3
+    },
+    {
+      "file": "BSC-DIR-026_Branch_and_Hub_Directory.docx",
+      "status": "ready",
+      "route": "text",
+      "chunks": 2
+    },
+    {
+      "file": "BSC-FAQ-041_Customer_Guide_to_Shipping.pdf",
+      "status": "ready",
+      "route": "text",
+      "chunks": 4
+    },
+    {
+      "file": "BSC-FAQ-072_Shipping_FAQ_AR.pdf",
+      "status": "ready",
+      "route": "text",
+      "chunks": 3
+    },
+    {
+      "file": "BSC-GDE-099_Branch_Services_Guide_AR.pdf",
+      "status": "ready",
+      "route": "text",
+      "chunks": 2
+    },
+    {
+      "file": "BSC-MEM-318_Memo_Claims_Supervisors.pdf",
+      "status": "ready",
+      "route": "ocr",
+      "chunks": 1
+    },
+    {
+      "file": "BSC-NTC-529_Customer_Notice_AR.jpg",
+      "status": "ready",
+      "route": "ocr",
+      "chunks": 1
+    },
+    {
+      "file": "BSC-POL-002_Shipping_and_Claims_Policy.pdf",
+      "status": "ready",
+      "route": "text",
+      "chunks": 7
+    },
+    {
+      "file": "BSC-RATE-2025_Domestic_Rate_Card_2025.pdf",
+      "status": "ready",
+      "route": "text",
+      "chunks": 6
+    },
+    {
+      "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+      "status": "ready",
+      "route": "text",
+      "chunks": 6
+    },
+    {
+      "file": "BSC-REF-084_Delivery_Exception_Code_Reference.pdf",
+      "status": "ready",
+      "route": "text",
+      "chunks": 4
+    },
+    {
+      "file": "BSC-SOP-033_Claims_Handling_Procedure.pdf",
+      "status": "ready",
+      "route": "text",
+      "chunks": 3
+    },
+    {
+      "file": "BSC-TAM-67_Taameem_67_2026_AR.pdf",
+      "status": "ready",
+      "route": "text",
+      "chunks": 1
+    },
+    {
+      "file": "BSC-WIKI-01_Claims_Team_Quick_Reference.md",
+      "status": "ready",
+      "route": "text",
+      "chunks": 1
+    },
+    {
+      "file": "BSC-ZONE-066_Delivery_Zones_List.pdf",
+      "status": "ready",
+      "route": "text",
+      "chunks": 3
+    }
+  ],
+  "actions_count": 4
+}
