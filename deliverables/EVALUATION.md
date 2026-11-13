@@ -2,6 +2,28 @@
 
 ## Completion pass: source grounding repair
 
+### Extraction completion experiments
+
+Full ten-upload/90-field API run [regional_fields](../reports/set_a_regional_fields/report.md)
+reached73/90 (81.1%), up from65/90. It also exposed regressions when low-confidence
+regional consensus replaced correctly labelled page values. Those regressions are
+retained in the report, not omitted.
+
+After requiring strong regional evidence for numeric replacement and adding a separate
+Arabic sparse-text pass, [regional_fusion](../reports/set_a_regional_fusion/report.md)
+reaches **78/90 (86.7%)**,7/10 schema-valid, all5 incorrect documents reviewed, zero
+HTTP/errors/contracts. Extraction p50/p95 **7.718/10.393 s**, total84.9 s. The85%
+development target is reached on all ten unchanged inputs. This extraction-only run
+does not remeasure QA/actions. A later TOTAL-row consensus fix uses only observed
+readings and lowers confidence on disagreement; its effect awaits the complete run.
+
+Private OCR variants remain under ignored project/state. Complete six-form diagnostic
+reports/form_channels/benchmark.json scores42 scalar fields (excluding checkboxes):
+blue PSM7 5/42, blue PSM13 4/42, gray PSM7 20/42, gray PSM13 18/42, maximum word-score
+selection22/42. Color isolation is rejected as a general default. Only numeric-region
+cropping/alternate segmentation is retained, with conservative fusion and review.
+These are component metrics, not replacements for the official90-field API score.
+
 Full31-question QA-only report [rag_repair](../reports/set_a_rag_repair/report.md),
 same1.5b/Qwen3/dense k5 defaults: **24/27 answers and24/27 designated citations
 (88.9%)**,4/4 refusals, zero leaks/errors/contracts. Parsing OCR pipe noise as prose,

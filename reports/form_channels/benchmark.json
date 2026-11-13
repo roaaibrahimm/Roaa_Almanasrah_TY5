@@ -1,0 +1,402 @@
+[
+  {
+    "channel": "blue",
+    "psm": 7,
+    "correct": 5,
+    "total": 42,
+    "items": [
+      {
+        "file": "form_01.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_02.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": true
+        }
+      },
+      {
+        "file": "form_03.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_04.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_05.jpg",
+        "fields": {
+          "waybill_number": true,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": true,
+          "weight_kg": false,
+          "incident_date": true,
+          "email": false
+        }
+      },
+      {
+        "file": "form_06.pdf",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": false
+        }
+      }
+    ]
+  },
+  {
+    "channel": "blue",
+    "psm": 13,
+    "correct": 4,
+    "total": 42,
+    "items": [
+      {
+        "file": "form_01.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_02.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": true
+        }
+      },
+      {
+        "file": "form_03.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_04.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_05.jpg",
+        "fields": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": false,
+          "declared_value": true,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_06.pdf",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": false
+        }
+      }
+    ]
+  },
+  {
+    "channel": "gray",
+    "psm": 7,
+    "correct": 20,
+    "total": 42,
+    "items": [
+      {
+        "file": "form_01.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": true,
+          "mobile": true,
+          "declared_value": false,
+          "weight_kg": false,
+          "incident_date": true,
+          "email": false
+        }
+      },
+      {
+        "file": "form_02.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": true,
+          "incident_date": true,
+          "email": true
+        }
+      },
+      {
+        "file": "form_03.jpg",
+        "fields": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": true,
+          "declared_value": true,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_04.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_05.jpg",
+        "fields": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": false,
+          "declared_value": true,
+          "weight_kg": false,
+          "incident_date": true,
+          "email": false
+        }
+      },
+      {
+        "file": "form_06.pdf",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": true,
+          "mobile": false,
+          "declared_value": true,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": true
+        }
+      }
+    ]
+  },
+  {
+    "channel": "gray",
+    "psm": 13,
+    "correct": 18,
+    "total": 42,
+    "items": [
+      {
+        "file": "form_01.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": true,
+          "mobile": true,
+          "declared_value": false,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_02.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": true,
+          "declared_value": true,
+          "weight_kg": false,
+          "incident_date": true,
+          "email": true
+        }
+      },
+      {
+        "file": "form_03.jpg",
+        "fields": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": true,
+          "declared_value": true,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_04.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": true,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_05.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": true,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_06.pdf",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": true,
+          "mobile": true,
+          "declared_value": true,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": true
+        }
+      }
+    ]
+  },
+  {
+    "channel": "best",
+    "psm": null,
+    "correct": 22,
+    "total": 42,
+    "items": [
+      {
+        "file": "form_01.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": true,
+          "mobile": true,
+          "declared_value": false,
+          "weight_kg": false,
+          "incident_date": true,
+          "email": false
+        }
+      },
+      {
+        "file": "form_02.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": true,
+          "declared_value": false,
+          "weight_kg": true,
+          "incident_date": true,
+          "email": true
+        }
+      },
+      {
+        "file": "form_03.jpg",
+        "fields": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": true,
+          "declared_value": true,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_04.jpg",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "declared_value": false,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": false
+        }
+      },
+      {
+        "file": "form_05.jpg",
+        "fields": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": false,
+          "declared_value": true,
+          "weight_kg": false,
+          "incident_date": true,
+          "email": false
+        }
+      },
+      {
+        "file": "form_06.pdf",
+        "fields": {
+          "waybill_number": false,
+          "claimant_name": true,
+          "mobile": true,
+          "declared_value": true,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": true
+        }
+      }
+    ]
+  }
+]
