@@ -24,9 +24,10 @@ def font(size: int, bold=False):
 
 
 def main():
-    source = ROOT / "reports/set_a_final/report.json"
-    if not source.exists():
-        source = ROOT / "reports/set_a_structured_15b/report.json"
+    source = next(ROOT / name for name in (
+        "reports/set_a_release/report.json", "reports/set_a_completion/report.json",
+        "reports/set_a_final/report.json", "reports/set_a_structured_15b/report.json")
+        if (ROOT / name).exists())
     report = json.loads(source.read_text(encoding="utf-8"))
     qa, ext, agent = (report[k]["summary"] for k in ("qa", "extraction", "agent"))
     slides = []
@@ -106,14 +107,15 @@ def main():
     im, d = page("Decisions backed by complete runs", "Engineering evidence")
     card(d, 100, 275, f"{qa['answer_correct']}/27", "Answer correctness", f"Citations {qa['citation_correct']}/27; refusals {qa['refusal_correct']}/4")
     card(d, 700, 275, f"{qa['latency_s']['p95']:.1f}s", "Ask p95 on this CPU", "Source lookup avoids generation when safe")
-    card(d, 1300, 275, f"{ext['fields_correct']}/90", "Extraction fields correct", "85% client target remains unmet")
+    card(d, 1300, 275, f"{ext['fields_correct']}/90", "Extraction fields correct",
+         "85% development target reached" if ext['field_accuracy'] >= .85 else "85% target remains unmet")
     paragraph(d, "Retrieval: Qwen3 structure/dense k5 found gold files in 26/27 earlier trials; hybrid k5 found 23/27. Keep the measured simpler retriever.", 100, 585, size=35)
-    paragraph(d, "Chat: source-lookup runs with 1.5b and 3b both scored 22/27. The smaller default reduced p95 from 24.0s to 12.6s; 3b gave one more jointly correct answer/citation.", 100, 750, size=35)
+    paragraph(d, "Extraction: keep local OCR with labelled receipt rows and conservative field fusion. The vision-only candidate scored 63/90 and was slower. Human review handles conflicts and weak readings.", 100, 750, size=35)
 
     im, d = page("Know the remaining failure modes", "Limits / no unseen scores invented")
     paragraph(d, "Set B has not been supplied. No freeze tag, live change request or unseen result is claimed.", 100, 285, size=43, bold=True)
     paragraph(d, "Development weaknesses: Arabic handwriting, receipt line items, cross-language paraphrases and some scan questions. Low support stays null or triggers human review.", 100, 450, size=38)
-    paragraph(d, "Safety evidence: 118 deterministic tests; zero role leaks in recorded QA runs; six action scenarios passed. The fixed API is a local training interface, without authenticated approver identities.", 100, 640, size=36)
+    paragraph(d, "Safety evidence: 131 deterministic tests; zero role leaks in recorded QA runs; six action scenarios passed. The fixed API is a local training interface, without authenticated approver identities.", 100, 640, size=36)
     paragraph(d, "Confidence scores are evidence/quality heuristics, not calibrated probabilities. Tested hardware has 32 GB; the 8 GB target needs its own memory benchmark.", 100, 820, size=32, color=MUTED)
 
     im, d = page("A focused next week", "Next steps / handover")
