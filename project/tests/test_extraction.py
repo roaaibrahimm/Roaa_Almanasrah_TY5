@@ -6,6 +6,7 @@ from app.config import Settings
 from app.core import ClientConfig, ServiceError
 from app.extraction.pipeline import Extractor
 from app.extraction.validation import amount, date_iso, normalize_value, validate_fields
+from app.extraction.labelled import labelled_values
 
 
 def test_arabic_numbers_and_dates():
@@ -57,3 +58,18 @@ def test_currency_not_converted():
     schema = ClientConfig.load(Settings()).schemas["receipt"]
     assert normalize_value("USD", schema["properties"]["currency"]) == "USD"
     assert normalize_value("39.6", schema["properties"]["total_amount"]) == 39.6
+
+
+def test_explicit_labels_override_model_arithmetic_and_date_guessing():
+    source = "Waybill: XYZ123456789J0\nDeclared value: 125.000\nWeight (kg): 2.3\nDate: 18/10/2026\nEmail:\n"
+    fields = labelled_values(source, "form")
+    assert fields["declared_value"] == 125.0
+    assert fields["incident_date"] == "2026-10-18"
+    assert fields["waybill_number"] == "XYZ123456789JO"
+    assert fields["email"] is None
+
+
+def test_ambiguous_values_are_not_selected():
+    source = "Declared value: 10.000\nDeclared value: 20.000\nDate 31/02/2026"
+    assert "declared_value" not in labelled_values(source,"form")
+    assert "incident_date" not in labelled_values(source,"form")
