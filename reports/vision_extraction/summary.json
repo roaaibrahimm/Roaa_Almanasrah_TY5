@@ -1,0 +1,16 @@
+{
+  "kind": "standalone local vision component, not official API",
+  "model": "qwen3-vl:2b-instruct",
+  "files": 10,
+  "fields_correct": 63,
+  "fields_total": 90,
+  "form_correct": 35,
+  "receipt_correct": 28,
+  "errors": 0,
+  "schema_and_consistency_valid": 8,
+  "latency_s": {
+    "p50": 42.52945599996019,
+    "p95": 107.40826639998704,
+    "total": 579.9355750997784
+  }
+}

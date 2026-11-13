@@ -1,0 +1,759 @@
+{
+  "kind": "local vision component, not API",
+  "model": "qwen3-vl:2b-instruct",
+  "items": [
+    {
+      "file": "form_01.jpg",
+      "seconds": 42.52945599996019,
+      "fields": {
+        "waybill_number": "BSC384763755JO",
+        "claimant_name": "Anas Majd Obeidat",
+        "mobile": "0775553793",
+        "claim_type": "damage",
+        "declared_value": 397000.0,
+        "currency": "USD",
+        "weight_kg": 1.1,
+        "incident_date": "0307-02-20",
+        "email": "anas.obeidat78@example.com"
+      },
+      "invalid_fields": [],
+      "score": {
+        "correct": 7,
+        "total": 9,
+        "accuracy": 0.7777777777777778,
+        "per_field": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": true,
+          "claim_type": true,
+          "declared_value": false,
+          "currency": true,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": true
+        },
+        "wrong": {
+          "declared_value": {
+            "got": 397000.0,
+            "expected": 397.0,
+            "kind": "amount"
+          },
+          "incident_date": {
+            "got": "0307-02-20",
+            "expected": "2026-07-03",
+            "kind": "date"
+          }
+        },
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        }
+      },
+      "model_stats": {
+        "prompt_eval_count": 1627,
+        "eval_count": 128,
+        "load_duration": 2097887600,
+        "total_duration": 40364304800
+      }
+    },
+    {
+      "file": "form_02.jpg",
+      "seconds": 51.10890729993116,
+      "fields": {
+        "waybill_number": "BSC525384526JO",
+        "claimant_name": "Shahd Laith Abbadi",
+        "mobile": "0785554606",
+        "claim_type": "loss",
+        "declared_value": 394000.0,
+        "currency": "USD",
+        "weight_kg": 7.6,
+        "incident_date": "1306-02-20",
+        "email": null
+      },
+      "invalid_fields": [],
+      "score": {
+        "correct": 7,
+        "total": 9,
+        "accuracy": 0.7777777777777778,
+        "per_field": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": true,
+          "claim_type": true,
+          "declared_value": false,
+          "currency": true,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": true
+        },
+        "wrong": {
+          "declared_value": {
+            "got": 394000.0,
+            "expected": 394.0,
+            "kind": "amount"
+          },
+          "incident_date": {
+            "got": "1306-02-20",
+            "expected": "2026-06-13",
+            "kind": "date"
+          }
+        },
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        }
+      },
+      "model_stats": {
+        "prompt_eval_count": 1627,
+        "eval_count": 119,
+        "load_duration": 2066961200,
+        "total_duration": 48963946400
+      }
+    },
+    {
+      "file": "form_03.jpg",
+      "seconds": 62.10359450010583,
+      "fields": {
+        "waybill_number": "BSC527087500JO",
+        "claimant_name": "شيد قبس الصمادي",
+        "mobile": "0795559037",
+        "claim_type": "damage",
+        "declared_value": 850000.0,
+        "currency": "JOD",
+        "weight_kg": null,
+        "incident_date": "2906-02-20",
+        "email": "shahd.smadi16@example.com"
+      },
+      "invalid_fields": [
+        "weight_kg"
+      ],
+      "score": {
+        "correct": 4,
+        "total": 9,
+        "accuracy": 0.4444444444444444,
+        "per_field": {
+          "waybill_number": true,
+          "claimant_name": false,
+          "mobile": true,
+          "claim_type": false,
+          "declared_value": false,
+          "currency": true,
+          "weight_kg": false,
+          "incident_date": false,
+          "email": true
+        },
+        "wrong": {
+          "claimant_name": {
+            "got": "شيد قبس الصمادي",
+            "expected": "شهد قيس الصمادي",
+            "kind": "text"
+          },
+          "claim_type": {
+            "got": "damage",
+            "expected": "delay",
+            "kind": "enum"
+          },
+          "declared_value": {
+            "got": 850000.0,
+            "expected": 850.0,
+            "kind": "amount"
+          },
+          "weight_kg": {
+            "got": null,
+            "expected": 0.8,
+            "kind": "amount"
+          },
+          "incident_date": {
+            "got": "2906-02-20",
+            "expected": "2026-06-29",
+            "kind": "date"
+          }
+        },
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        }
+      },
+      "model_stats": {
+        "prompt_eval_count": 1666,
+        "eval_count": 133,
+        "load_duration": 2093179800,
+        "total_duration": 59919724400
+      }
+    },
+    {
+      "file": "form_04.jpg",
+      "seconds": 71.70348369993735,
+      "fields": {
+        "waybill_number": "BSC687756917JO",
+        "claimant_name": "موسى يزن مصي",
+        "mobile": "0775551640",
+        "claim_type": "damage",
+        "declared_value": 789000.0,
+        "currency": "JOD",
+        "weight_kg": 24.0,
+        "incident_date": "1807-02-20",
+        "email": "mousa.hamdan94@example.com"
+      },
+      "invalid_fields": [],
+      "score": {
+        "correct": 4,
+        "total": 9,
+        "accuracy": 0.4444444444444444,
+        "per_field": {
+          "waybill_number": true,
+          "claimant_name": false,
+          "mobile": true,
+          "claim_type": false,
+          "declared_value": false,
+          "currency": false,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": true
+        },
+        "wrong": {
+          "claimant_name": {
+            "got": "موسى يزن مصي",
+            "expected": "موسى يزن حمدان",
+            "kind": "text"
+          },
+          "claim_type": {
+            "got": "damage",
+            "expected": "loss",
+            "kind": "enum"
+          },
+          "declared_value": {
+            "got": 789000.0,
+            "expected": 789.0,
+            "kind": "amount"
+          },
+          "currency": {
+            "got": "JOD",
+            "expected": "USD",
+            "kind": "enum"
+          },
+          "incident_date": {
+            "got": "1807-02-20",
+            "expected": "2026-07-18",
+            "kind": "date"
+          }
+        },
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        }
+      },
+      "model_stats": {
+        "prompt_eval_count": 1666,
+        "eval_count": 137,
+        "load_duration": 2147095600,
+        "total_duration": 69089148700
+      }
+    },
+    {
+      "file": "form_05.jpg",
+      "seconds": 107.40826639998704,
+      "fields": {
+        "waybill_number": "BSC763606928JO",
+        "claimant_name": "Yazan Hamza Freihat",
+        "mobile": "0785551761",
+        "claim_type": "delay",
+        "declared_value": 331000.0,
+        "currency": "USD",
+        "weight_kg": 15.0,
+        "incident_date": "1709-02-26",
+        "email": "yazan.freihat11@example.com"
+      },
+      "invalid_fields": [],
+      "score": {
+        "correct": 6,
+        "total": 9,
+        "accuracy": 0.6666666666666666,
+        "per_field": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": false,
+          "claim_type": true,
+          "declared_value": false,
+          "currency": true,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": true
+        },
+        "wrong": {
+          "mobile": {
+            "got": "0785551761",
+            "expected": "0785555176",
+            "kind": "id"
+          },
+          "declared_value": {
+            "got": 331000.0,
+            "expected": 331.0,
+            "kind": "amount"
+          },
+          "incident_date": {
+            "got": "1709-02-26",
+            "expected": "2026-09-17",
+            "kind": "date"
+          }
+        },
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        }
+      },
+      "model_stats": {
+        "prompt_eval_count": 2295,
+        "eval_count": 128,
+        "load_duration": 2223533800,
+        "total_duration": 104637863100
+      }
+    },
+    {
+      "file": "form_06.pdf",
+      "seconds": 89.73613529989962,
+      "fields": {
+        "waybill_number": "BSC216609806JO",
+        "claimant_name": "Lubna Bashar Masri",
+        "mobile": "0795554827",
+        "claim_type": "loss",
+        "declared_value": 259000.0,
+        "currency": "USD",
+        "weight_kg": 10.9,
+        "incident_date": "2706-02-20",
+        "email": "lubna.masri52@example.com"
+      },
+      "invalid_fields": [],
+      "score": {
+        "correct": 7,
+        "total": 9,
+        "accuracy": 0.7777777777777778,
+        "per_field": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": true,
+          "claim_type": true,
+          "declared_value": false,
+          "currency": true,
+          "weight_kg": true,
+          "incident_date": false,
+          "email": true
+        },
+        "wrong": {
+          "declared_value": {
+            "got": 259000.0,
+            "expected": 259.0,
+            "kind": "amount"
+          },
+          "incident_date": {
+            "got": "2706-02-20",
+            "expected": "2026-06-27",
+            "kind": "date"
+          }
+        },
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        }
+      },
+      "model_stats": {
+        "prompt_eval_count": 2307,
+        "eval_count": 127,
+        "load_duration": 1955915100,
+        "total_duration": 87234017100
+      }
+    },
+    {
+      "file": "receipt_01.jpg",
+      "seconds": 37.89358089992311,
+      "fields": {
+        "receipt_no": "SR-16029934",
+        "receipt_date": "1307-02-20",
+        "branch": "Mecca Street",
+        "waybill_number": "BSC990785037JO",
+        "payment_method": "account",
+        "currency": "JOD",
+        "items": [
+          {
+            "description": "Standard parcel",
+            "amount": 4.5
+          },
+          {
+            "description": "Fragile handling",
+            "amount": 1.75
+          },
+          {
+            "description": "International documents",
+            "amount": 16.5
+          },
+          {
+            "description": "Packing service",
+            "amount": 3.5
+          }
+        ],
+        "tax_amount": 4.2,
+        "total_amount": 30.45
+      },
+      "invalid_fields": [],
+      "score": {
+        "correct": 8,
+        "total": 9,
+        "accuracy": 0.8888888888888888,
+        "per_field": {
+          "receipt_no": true,
+          "receipt_date": false,
+          "branch": true,
+          "waybill_number": true,
+          "payment_method": true,
+          "currency": true,
+          "items": true,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "wrong": {
+          "receipt_date": {
+            "got": "1307-02-20",
+            "expected": "2026-07-13",
+            "kind": "date"
+          }
+        },
+        "kinds": {
+          "receipt_no": "id",
+          "receipt_date": "date",
+          "branch": "text",
+          "waybill_number": "id",
+          "payment_method": "enum",
+          "currency": "enum",
+          "items": "items",
+          "tax_amount": "amount",
+          "total_amount": "amount"
+        }
+      },
+      "model_stats": {
+        "prompt_eval_count": 1201,
+        "eval_count": 211,
+        "load_duration": 2112049500,
+        "total_duration": 35800513800
+      }
+    },
+    {
+      "file": "receipt_02.jpg",
+      "seconds": 41.32569540000986,
+      "fields": {
+        "receipt_no": "SR-49179554",
+        "receipt_date": "0908-02-20",
+        "branch": "الشمال للتوصيل",
+        "waybill_number": "BSC232955855JO",
+        "payment_method": "card",
+        "currency": "JOD",
+        "items": [
+          {
+            "description": "الصندف",
+            "amount": 7.5
+          },
+          {
+            "description": "تأمين القيمة المصرف بها",
+            "amount": 15.25
+          },
+          {
+            "description": "مستندات دولية",
+            "amount": 5.75
+          },
+          {
+            "description": "شحن سريع للبوم الثاني",
+            "amount": 28.5
+          },
+          {
+            "description": "ضرية المبيعات",
+            "amount": 4.56
+          },
+          {
+            "description": "الإجمالي (ديوار)",
+            "amount": 33.06
+          }
+        ],
+        "tax_amount": 0.0,
+        "total_amount": 33.06
+      },
+      "invalid_fields": [
+        "items",
+        "tax_amount",
+        "total_amount"
+      ],
+      "score": {
+        "correct": 4,
+        "total": 9,
+        "accuracy": 0.4444444444444444,
+        "per_field": {
+          "receipt_no": true,
+          "receipt_date": false,
+          "branch": false,
+          "waybill_number": true,
+          "payment_method": false,
+          "currency": true,
+          "items": false,
+          "tax_amount": false,
+          "total_amount": true
+        },
+        "wrong": {
+          "receipt_date": {
+            "got": "0908-02-20",
+            "expected": "2026-08-09",
+            "kind": "date"
+          },
+          "branch": {
+            "got": "الشمال للتوصيل",
+            "expected": "مكتب ميناء العقبة",
+            "kind": "text"
+          },
+          "payment_method": {
+            "got": "card",
+            "expected": "cash",
+            "kind": "enum"
+          },
+          "items": {
+            "got": [
+              {
+                "description": "الصندف",
+                "amount": 7.5
+              },
+              {
+                "description": "تأمين القيمة المصرف بها",
+                "amount": 15.25
+              },
+              {
+                "description": "مستندات دولية",
+                "amount": 5.75
+              },
+              {
+                "description": "شحن سريع للبوم الثاني",
+                "amount": 28.5
+              },
+              {
+                "description": "ضرية المبيعات",
+                "amount": 4.56
+              },
+              {
+                "description": "الإجمالي (ديوار)",
+                "amount": 33.06
+              }
+            ],
+            "expected": [
+              {
+                "description": "تأمين القيمة المصرح بها",
+                "amount": 7.5
+              },
+              {
+                "description": "مستندات دولية",
+                "amount": 15.25
+              },
+              {
+                "description": "شحن سريع لليوم التالي",
+                "amount": 5.75
+              }
+            ],
+            "kind": "items"
+          },
+          "tax_amount": {
+            "got": 0.0,
+            "expected": 4.56,
+            "kind": "amount"
+          }
+        },
+        "kinds": {
+          "receipt_no": "id",
+          "receipt_date": "date",
+          "branch": "text",
+          "waybill_number": "id",
+          "payment_method": "enum",
+          "currency": "enum",
+          "items": "items",
+          "tax_amount": "amount",
+          "total_amount": "amount"
+        }
+      },
+      "model_stats": {
+        "prompt_eval_count": 1199,
+        "eval_count": 280,
+        "load_duration": 1830836900,
+        "total_duration": 39261054600
+      }
+    },
+    {
+      "file": "receipt_03.jpg",
+      "seconds": 37.9473963000346,
+      "fields": {
+        "receipt_no": "SR-20232086",
+        "receipt_date": "1306-02-20",
+        "branch": "Abdali",
+        "waybill_number": "BSC210785700JO",
+        "payment_method": "cash",
+        "currency": "USD",
+        "items": [
+          {
+            "description": "Declared value insurance",
+            "amount": 10.26
+          },
+          {
+            "description": "International documents",
+            "amount": 23.88
+          }
+        ],
+        "tax_amount": 5.46,
+        "total_amount": 39.6
+      },
+      "invalid_fields": [],
+      "score": {
+        "correct": 8,
+        "total": 9,
+        "accuracy": 0.8888888888888888,
+        "per_field": {
+          "receipt_no": true,
+          "receipt_date": false,
+          "branch": true,
+          "waybill_number": true,
+          "payment_method": true,
+          "currency": true,
+          "items": true,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "wrong": {
+          "receipt_date": {
+            "got": "1306-02-20",
+            "expected": "2026-06-13",
+            "kind": "date"
+          }
+        },
+        "kinds": {
+          "receipt_no": "id",
+          "receipt_date": "date",
+          "branch": "text",
+          "waybill_number": "id",
+          "payment_method": "enum",
+          "currency": "enum",
+          "items": "items",
+          "tax_amount": "amount",
+          "total_amount": "amount"
+        }
+      },
+      "model_stats": {
+        "prompt_eval_count": 1218,
+        "eval_count": 160,
+        "load_duration": 2072116600,
+        "total_duration": 35809940400
+      }
+    },
+    {
+      "file": "receipt_04.pdf",
+      "seconds": 38.1790592999896,
+      "fields": {
+        "receipt_no": "SR-21225641",
+        "receipt_date": "2308-02-20",
+        "branch": "Abdali",
+        "waybill_number": "BSC891427451JO",
+        "payment_method": "cash",
+        "currency": "JOD",
+        "items": [
+          {
+            "description": "International documents",
+            "amount": 16.25
+          }
+        ],
+        "tax_amount": 2.6,
+        "total_amount": 18.85
+      },
+      "invalid_fields": [],
+      "score": {
+        "correct": 8,
+        "total": 9,
+        "accuracy": 0.8888888888888888,
+        "per_field": {
+          "receipt_no": true,
+          "receipt_date": false,
+          "branch": true,
+          "waybill_number": true,
+          "payment_method": true,
+          "currency": true,
+          "items": true,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "wrong": {
+          "receipt_date": {
+            "got": "2308-02-20",
+            "expected": "2026-08-23",
+            "kind": "date"
+          }
+        },
+        "kinds": {
+          "receipt_no": "id",
+          "receipt_date": "date",
+          "branch": "text",
+          "waybill_number": "id",
+          "payment_method": "enum",
+          "currency": "enum",
+          "items": "items",
+          "tax_amount": "amount",
+          "total_amount": "amount"
+        }
+      },
+      "model_stats": {
+        "prompt_eval_count": 1225,
+        "eval_count": 140,
+        "load_duration": 2064602200,
+        "total_duration": 36073864400
+      }
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "seed": 17,
+    "num_gpu": 0,
+    "num_thread": 8,
+    "num_ctx": 4096,
+    "num_predict": 1000
+  }
+}

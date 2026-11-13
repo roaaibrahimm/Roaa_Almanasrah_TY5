@@ -1,4 +1,7 @@
-# `<firstname>_<lastname>_TY5`: Techno Youth 2026, Phase 5
+# TY5-17 Document Intelligence Assistant — Techno Youth 2026
+
+Implemented project: [run locally](deliverables/SETUP.md),
+[measured results](deliverables/EVALUATION.md), [project summary](#8-your-project-summary).
 
 Starter repository for Phase 5 (Sunday 18 to Wednesday 21 October 2026): practical assignments
 A1 to A3 and the individual final project, a local-first **Document Intelligence Assistant** for

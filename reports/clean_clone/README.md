@@ -41,3 +41,8 @@ app108.4 MiB, Qdrant116.3 MiB. Host Ollama allocations/process memory are record
 separately. Docker's VM memory limit is15.48 GiB; this is not an8 GB machine test.
 Existing phase4 containers and the main ty5 deployment were not modified by this
 isolated verification.
+
+After all checks/evaluation, only the ty5-cleanverify containers/network were
+removed with docker compose -p ty5-cleanverify down (without -v). Its volumes and
+action records remain. Main port8000 app/Qdrant and existing phase4 services are
+healthy. Use a new Compose project name for another truly empty-state verification.

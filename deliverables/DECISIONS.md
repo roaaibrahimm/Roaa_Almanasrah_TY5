@@ -1,6 +1,6 @@
 # Engineering decision log
 
-Date: 2026-11-13. All measurements are from this repository/client pack. No Set B data exists. Reports are raw official API runs unless explicitly labelled component/retrieval-only. Current quality targets remain unmet. Historical milestone details and commit hashes are in PROGRESS.md.
+Date: 2026-11-13. All measurements are from this repository/client pack. No Set B data exists. Reports are raw official API runs unless explicitly labelled component/retrieval-only. The Set A answer target is met; extraction accuracy and8 GB verification remain open. Historical milestone details and commit hashes are in PROGRESS.md.
 
 ## D1. Routing and OCR
 
@@ -88,7 +88,7 @@ Those rows precede source lookup. With the same structured lookup protocol, both
 
 ## D8. Extraction and human review
 
-Status: revised OCR/layout pipeline; local vision comparison pending.
+Status: OCR/layout selected; complete local vision comparison rejected.
 
 Use exact original schemas. Unknown=null even when the schema then fails validation; review it. Normalize Arabic/Persian digits, identifiers, ISO dates and amounts; validate formats/enums, receipt items+tax vs printed total within0.0005. Preserve USD and require review because no authoritative FX rate is supplied.
 
@@ -99,7 +99,9 @@ Use exact original schemas. Unknown=null even when the schema then fails validat
 | Labelled values + geometry +3b | 66/90 | 5/10 | 9/9 | 12.37 /108.93 |
 | Same extraction +1.5b, structured_15b | 65/90 | 5/10 | 9/9 | 7.26 /16.29 |
 
-Sources: reports/set_a_baseline, _ocr_fix, _numeric_recency. Final row is a combined pipeline/model change, not an isolated model gain. Claim type/currency6/6 each in the final row. One fully correct USD document is reviewed intentionally. A regional-only six-form trial34/54 is diagnostic, not the API result. VLM qwen3-vl:2b-instruct is downloading for an actual comparison; no VLM result is claimed.
+Sources: reports/set_a_baseline, _ocr_fix, _numeric_recency, _structured_15b and _final. These are combined pipeline/model changes, not isolated model gains. Claim type/currency6/6 each; one fully correct USD document is reviewed intentionally. A regional-only six-form trial34/54 is diagnostic, not the API result.
+
+Full qwen3-vl:2b-instruct component trial:63/90 fields (35/54 forms,28/36 receipts),8/10 schema/consistency valid, zero errors, p50/p95 42.529/107.408 s. Source: reports/vision_extraction. Same ten inputs/scorer, different vision-only pipeline without API confidence/review. Better receipt recovery is insufficient: overall accuracy is lower and latency exceeds the30 s client target. Reject as runtime dependency. Images/crops/stronger OCR may merit new experiments; no unmeasured improvement is claimed.
 
 Scores are uncalibrated OCR-word quality/evidence coverage or measured checkbox ink-density margin; threshold0.65 plus schema/consistency/unsupported-value checks. No model-generated confidence is treated as a probability. Risk: handwritten fields/Arabic receipts remain below85% target; one slow generation reached108.9 s. Revisit on complete90-field vision/OCR results, error/review behavior, CPU time and total download/RAM budget.
 
