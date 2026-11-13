@@ -18,6 +18,10 @@ QA-only dense_sources_15b (`cdf5ce6`): **10/27 (37.0%)**, citations 19/27 (70.4%
 
 Regional form reading (not the API): reports/form_layout/metrics.json, six forms, **34/54** scalar fields, all six nine-field layouts detected. Pipeline `bd9a63b` uses checkbox geometry, accepts other regional fields only selectively, then applies explicit labelled source values. Its field fusion is not the same as this regional-only trial and needs official API measurement. Literal recovery and regional OCR are diagnostic metrics, not substitutes for the 90-field extraction evaluation.
 
+Controlled chat comparison dense_sources_3b (same protocol as dense_sources_15b, only CHAT_MODEL changed): **12/27 (44.4%)**, citations23/27, refusals4/4, zero leaks, p50/p95 **18.15/24.28 s**, total560.4 s. This is a modest quality gain over1.5b with higher latency; a private diagnostic trace overlapped one request, so these are development timings, not a clean deployment benchmark.
+
+Combined numeric_recency run (5826780/09a3da0, extraction bd9a63b): **13/27 (48.1%)**, citations22/27, refusals4/4, zero leaks/errors/contracts, p50/p95 **20.65/33.00 s**, four false abstentions. Extraction **66/90 (73.3%)**,5/10 schema-valid,9/9 wrong docs reviewed,1/1 fully correct doc reviewed (USD policy). Claim type/currency6/6 each. Extraction p50/p95 **12.369/108.929 s**; total887.0 s. Target85% is still unmet. These results motivate labelled table cells, source-only lookup and the pending local vision trial; no improvement from those unmeasured changes is claimed yet.
+
 ## Retrieval-only experiments
 
 Raw data: reports/retrieval/benchmark.json; runner scripts/benchmark_retrieval.py at `5e6a3fe` plus container-import fix in `8fba99f`. All **27 answerable** questions, unchanged gold citations. A hit means **any** gold file is in returned evidence; it does not prove all hops are present or that the answer is correct. Effective amendments can add evidence beyond k. Initial implementation sorts selected evidence by effective date, so MRR measures the resulting context order, not raw vector rank.

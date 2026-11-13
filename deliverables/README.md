@@ -1,20 +1,18 @@
-# deliverables/
+# TY5-17 handover
 
-Read this folder first when you look at a project: it explains how to run the system and why
-it is built the way it is. Replace every `TODO` and every example row; delete the instructions
-in *italics* when you are done. Keep each file short, factual and backed by your own
-measurements (numbers from the harness reports, with the report folder or commit).
+Start with [SETUP.md](SETUP.md), then [EVALUATION.md](EVALUATION.md). Tests and live measurements are distinct; currently the API is implemented, while quality targets remain under improvement.
 
-| File | When |
+| File | Content |
 |---|---|
-| `SETUP.md` | Day 3, before the freeze (one page) |
-| `MODELS.md` | Day 2, final before the freeze |
-| `CLIENT_QUESTIONS.md` | Day 1 (16:30), updated later |
-| `DECISIONS.md` | Day 1 start, then Day 2 and Day 3 with evidence |
-| `EVALUATION.md` | Day 2 and Day 3 (Set A, before and after each improvement) |
-| `FAILURE_ANALYSIS.md` | Day 3, 14:30 to 16:30 (Set B) |
-| `CHANGE_REQUEST.md` | Day 4, 09:30 to 11:00 (branch `change-request`) |
-| `AI_USE.md` | all the time |
-| `slides.pdf` | Day 4 (see `SLIDES_README.md`) |
+| SETUP.md | Local Docker/native startup, ingestion, tests and evaluation |
+| MODELS.md | Exact downloaded model tags/sizes, CPU settings and measured allocations |
+| DECISIONS.md | Eight evidence-based decisions and explicit remaining evidence gaps |
+| EVALUATION.md | Original baseline, retained/rejected experiments and raw reports |
+| CLIENT_QUESTIONS.md | Real contradictions and documented assumptions; no fabricated answers |
+| FAILURE_ANALYSIS.md | Pending real Set B |
+| CHANGE_REQUEST.md | Pending a supplied change request |
+| AI_USE.md | Factual final-project AI assistance; human attestation remains pending |
+| PROGRESS.md | Implementation commits, tests, integration failures and milestones |
+| SLIDES_README.md | Presentation constraints; final deck depends on measured results/assets |
 
-After the `freeze` tag only files in `deliverables/` may change (on `main`).
+All work is local. No remote push, submission tag, invented client response, assignment edit or harness change is authorized/performed.

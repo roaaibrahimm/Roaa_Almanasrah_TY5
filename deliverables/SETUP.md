@@ -1,42 +1,29 @@
-# Setup (one page maximum)
+# Run and verify TY5-17
 
-*Someone who has never seen your project must be able to start it and verify it in 10 minutes
-from a clean clone, on a CPU machine with Docker and Ollama on the host (target: 8 cores,
-32 GB RAM, no GPU).*
+Use a clean checkout of this private repository. Docker Desktop/Engine with Compose v2.24+ and host Ollama are required. Development used an i7-12700H/32 GB, CPU inference; the 8 GB client target is not yet runtime-verified. Exact model sizes and measurements: [MODELS.md](MODELS.md), [EVALUATION.md](EVALUATION.md).
 
-## Prerequisites
-- Docker with compose plugin; Ollama on the host listening on `0.0.0.0` (Linux)
-- Models (exact tags, see `MODELS.md`): `ollama pull TODO` ...
-- Hardware tier I developed on: TODO (A / B / C)
-
-## Start
 ```bash
-git clone TODO && cd TODO
+ollama pull qwen2.5:1.5b
+ollama pull qwen3-embedding:0.6b
 cd project
-cp .env.example .env          # only if you need to change a default
 docker compose up --build -d
-curl http://localhost:8000/health        # {"status": "ok"}
-curl -X POST http://localhost:8000/ingest -H "Content-Type: application/json" -d "{}"
-curl http://localhost:8000/ingest/status # wait until "done": true (TODO: about N minutes)
+curl http://localhost:8000/health
+curl -X POST http://localhost:8000/ingest -H "Content-Type: application/json" -d '{}'
+curl http://localhost:8000/ingest/status
 ```
 
-## Verify
+Wait for done=true and all 17 files ready. Initial full text indexing took 51 s before the OCR crash repair; the repaired incremental scan retry took 10 s, not a cold full-index benchmark. Health is liveness and does not check dependencies. On Linux start host Ollama with OLLAMA_HOST=0.0.0.0; Docker reaches host.docker.internal:11434. Tesseract ara+eng is included in the image. No cloud AI service is used.
+
+From repository root, install host test/harness dependencies and verify:
+
 ```bash
-curl -X POST http://localhost:8000/ask -H "Content-Type: application/json" \
-  -d '{"question": "TODO a Set A question", "role": "TODO"}'
-python tools/harness/run_eval.py --set project/eval/set_a_dev.json --out reports/verify --limit 5
+bash scripts/setup_venv.sh
+.venv/bin/python -m pytest project/tests tools/harness/tests -q
+.venv/bin/python tools/harness/run_eval.py --wait-health 60 --set project/eval/set_a_dev.json --extract-dir project/data/extract_dev --labels project/data/extract_dev/labels.json --schemas project/schemas --action project/config/action.json --agent project/eval/agent_scenarios.json --ingest --label verify --out reports/verify
 ```
-Expected: TODO (for example 5/5 answered, p50 about N s on my machine).
 
-## Configuration
-| Variable | Default | Meaning |
-|---|---|---|
-| CHAT_MODEL | TODO | |
-| EMBED_MODEL | TODO | |
-| TODO | | |
+Windows: use scripts/setup_venv.ps1 and .venv/Scripts/python.exe. This development session uses the existing .venv-1/Scripts/python.exe. Use curl.exe in PowerShell. Native fallback: scripts/run_local.ps1 or run_local.sh; install Tesseract ara+eng and set TESSERACT_CMD if outside PATH.
 
-## Without Docker (if Docker fails)
-TODO: `scripts/run_local.sh` ...
+Copy project/.env.example to project/.env only to override defaults (never commit .env). Paths are relative to project/. State persists in app_state and qdrant_data volumes; native state in project/state. Ingest again after source/config/model changes. Unregistered files fail closed until configured with a category. Repeat action evaluation needs fresh claim IDs or isolated state: an already paid claim intentionally cannot execute again.
 
-## Known limitations
-- TODO
+Troubleshooting: inspect docker compose logs app; missing/down Ollama or Qdrant produces JSON 503 where used. Check Ollama tags and host reachability; PDF/OCR failures appear per file. API is a local training interface without authenticated identities; decisions create local payout records. Current quality targets are not yet met; use measured report values, not just passing tests.

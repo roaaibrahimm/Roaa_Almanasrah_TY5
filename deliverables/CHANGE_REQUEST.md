@@ -1,31 +1,5 @@
-# Change request (Day 4, 09:30 to 11:00)
+# Change request — awaiting an actual request
 
-*Work on branch `change-request` (from your `freeze` commit or from `main`), push by 11:00.
-Keep the change small, tested and measured.*
+No live change request has been supplied. None is invented. No freeze tag or change-request branch was created from the historical timetable.
 
-## The request
-TODO: paste the change request exactly as received.
-
-## Understanding and questions
-- What exactly changes for the client: TODO
-- Ambiguities and the assumption I made: TODO
-
-## Design
-- Files changed and why: TODO
-- Contract impact (API fields, config, schemas): TODO (the API contract must stay compatible)
-
-## Verification
-| Check | Before | After | How measured |
-|---|---|---|---|
-| The new behaviour (test or harness item) | | | |
-| Set A answer correctness (no regression) | | | |
-| Tests | N passed | N passed | `python -m pytest` |
-
-## Time log
-| Time | What |
-|---|---|
-| 09:35 | received |
-| TODO | |
-
-## What I would do with more time
-- TODO
+For a future authorized request, record its exact wording, questions/assumptions, design and affected files, API compatibility, before/after tests and full Set A measurements, implementation/documentation commits, and remaining limitations. This file will be completed from the real request and measured results.

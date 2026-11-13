@@ -1,165 +1,113 @@
-# Decision log
+# Engineering decision log
 
-*One record per decision, using the template below. The 8 required decisions (R8) are listed
-with empty records: fill them in, then add your own (D9, D10 ...). A good record compares at
-least two options that you actually tried or measured on YOUR client data, shows the numbers,
-and says what would make you change your mind. "Everyone uses X" or "the AI suggested X" is not
-evidence. Update a record when new evidence arrives (Set B, change request) and keep the old
-text struck through or in a "History" line.*
+Date: 2026-11-13. All measurements are from this repository/client pack. No Set B data exists. Reports are raw official API runs unless explicitly labelled component/retrieval-only. Current quality targets remain unmet. Historical milestone details and commit hashes are in PROGRESS.md.
 
-*Write where every number comes from: the harness report folder (for example
-`reports/set_a_hybrid_k8`), the script, or the commit, so that anyone can re-run it.*
+## D1. Routing and OCR
 
-## Template
+Status: decided; quality limitations remain.
 
-```
-## D<n>. <title>
-Status: proposed | decided | revised (date)
-Context: what problem, which requirement, which constraint (tier, latency, Arabic share, roles).
-Options considered:
-| Option | Pros | Cons |
-|---|---|---|
-| A ... | | |
-| B ... | | |
-Decision: what I chose and the exact settings.
-Evidence (measured on my data):
-| Option | Metric 1 | Metric 2 | Latency p50 | n | Source |
-|---|---|---|---|---|---|
-| A | | | | | reports/... |
-| B | | | | | reports/... |
-Consequences: trade-offs accepted, risks, what it costs (time, RAM, disk), what else it affects.
-What would change my mind: the observation or number that would make me switch.
-```
+Context: 17 files, Arabic/English, two PDFs with empty text layers and one photographed notice. Route per page using meaningful-character/replacement-character checks; preserve PDF page and null non-PDF page.
 
----
+Options actually measured: basic Tesseract ara+eng, optional perspective/binarization cleanup, English-only. Select basic PSM6/220 DPI, deskew; CPU-only.
 
-## D1. Document routing and OCR engine
-Status: TODO
-Context: TODO *(how many files are scanned or images, how many Arabic; how do you detect a scan
-without trusting the pack's metadata; R1)*
-Options considered:
-| Option | Pros | Cons |
-|---|---|---|
-| TODO | | |
-| TODO | | |
-Decision: TODO
-Evidence (measured on my data):
-| Option | Scan detection correct (files) | CER or key facts found on scanned pages | s/page | Source |
-|---|---|---|---|---|
-| TODO | | | | |
-Consequences: TODO
-What would change my mind: TODO
+| Evidence | Basic | Cleanup | English-only |
+|---|---:|---:|---:|
+| Literal scalar values recovered in ten extraction inputs | 35/65 | 34/65 | 40/65 |
 
-## D2. Chunking
-Status: TODO
-Context: TODO *(document structure: tables, articles, short circulars, Arabic)*
-Options considered:
-| Option | Pros | Cons |
-|---|---|---|
-| TODO | | |
-| TODO | | |
-Decision: TODO *(method, size, overlap, headers or metadata added to chunks)*
-Evidence (measured on my data):
-| Option | Answer correctness Set A | Citation file match | hit@k (if logged) | Source |
-|---|---|---|---|---|
-| TODO | | | | |
-Consequences: TODO
-What would change my mind: TODO
+Source: reports/ocr_preprocessing/recovery.json, scripts/score_ocr_recovery.py. This is literal recovery, not CER or checked-box field accuracy. Original OCR integration crashed on OpenCV array shape; repair b2beb40 led to 17 ready, 14 text/3 OCR, 50 chunks. Incremental retry 10.1 s (14 cached files), not a cold total. Source: reports/set_a_ocr_fix/report.json.
+
+Consequences/risks: light OCR works locally but handwriting, dust, identifiers and decimal points remain weak. English-only cannot replace Arabic recognition globally. Cleanup is rejected as default but retained as a reproducible option. Revisit when a different engine/PSM or local VLM improves labelled fields without unacceptable CPU/memory cost. No PaddleOCR accuracy is claimed.
+
+## D2. Chunking and table structure
+
+Status: revised; new table rendering awaiting full API measurement.
+
+Compared fixed vs structure-aware 1400 characters/160 overlap, page-local stable IDs. Same Qwen embedding/dense k5: both 26/27 citation-file hits, context-order MRR 0.4324 fixed vs 0.5630 structure; indexing 59.82 vs 53.79 s. Source: reports/retrieval/benchmark.json (old global-date context order is explicitly part of that measurement).
+
+Select structure-aware boundaries, preserve original page text and source language. Implementation 6b282f3 linearizes PDF tables into labelled rows and joins wrapped cells; original page text remains payload metadata. Actual English first pages produced the expected service/zone/exception tables; synthetic column/wrapping/page tests pass.
+
+Consequences/risks: more labels/rows increase chunk count and embedding cost. Fixed-size comparison is not proof that every final layout is optimal. Rerun API evaluation after this representation change; switch if citation/answer quality or resource usage regresses. Never tune source tables or gold labels.
 
 ## D3. Embedding model
-Status: TODO
-Context: TODO *(Arabic and cross lingual questions, tier, RAM)*
-Options considered:
-| Option | Pros | Cons |
-|---|---|---|
-| bge-m3 | | |
-| qwen3-embedding:0.6b | | |
-Decision: TODO
-Evidence (measured on my data):
-| Model | Answer correctness | Arabic / cross lingual items | Index time | Query latency | Source |
-|---|---|---|---|---|---|
-| TODO | | | | | |
-Consequences: TODO
-What would change my mind: TODO
 
-## D4. Retrieval approach and top k
-Status: TODO
-Context: TODO *(codes, numbers, keywords vs paraphrases; dense, BM25, hybrid, reranker)*
-Options considered:
-| Option | Pros | Cons |
-|---|---|---|
-| TODO | | |
-| TODO | | |
-Decision: TODO *(approach, k, fusion, reranker or not)*
-Evidence (measured on my data):
-| Option | k | Answer correctness | Citation match | Latency p50 / p95 | Source |
-|---|---|---|---|---|---|
-| TODO | | | | | |
-Consequences: TODO
-What would change my mind: TODO
+Status: decided, subject to final representation verification.
 
-## D5. Refusal rule and threshold
-Status: TODO
-Context: TODO *(unanswerable questions, false abstentions, how the rule is applied: score gate,
-LLM instruction, both)*
-Options considered:
-| Option | Pros | Cons |
-|---|---|---|
-| TODO | | |
-| TODO | | |
-Decision: TODO *(rule and exact threshold)*
-Evidence (measured on my data):
-| Threshold / rule | Unanswerable abstained | False abstentions on answerable | Source |
-|---|---|---|---|
-| TODO | | | |
-Consequences: TODO
-What would change my mind: TODO
+| Model, structure/dense k5 | Gold file/page hit | Cross-lingual items | Arabic-question items | Index s |
+|---|---:|---:|---:|---:|
+| qwen3-embedding:0.6b | 26/27 | 2/3 | 4/4 | 53.79 |
+| bge-m3:latest | 25/27 | 1/3 | 4/4 | 27.39 |
 
-## D6. Recency and role enforcement
-Status: TODO
-Context: TODO *(which documents supersede which; which roles see which categories; where the
-filter is applied: index payload filter, post filter, prompt)*
-Options considered:
-| Option | Pros | Cons |
-|---|---|---|
-| TODO | | |
-| TODO | | |
-Decision: TODO
-Evidence (measured on my data):
-| Option | updated_policy items correct | Role leaks (restricted items) | Source |
-|---|---|---|---|
-| TODO | | | |
-Consequences: TODO
-What would change my mind: TODO
+Source: reports/retrieval/benchmark.json, scripts/benchmark_retrieval.py. Select Qwen3, 1024 dimensions, instructed query prefix, batches8, CPU8 threads. Exact downloads 639,150,858 vs 1,157,672,605 bytes. First cold-query pass median 0.200 vs 0.086 s; later query medians use cached vectors and are not inference comparisons.
 
-## D7. Chat model and settings for my hardware tier
-Status: TODO
-Context: TODO *(tier, RAM, latency target of the client)*
-Options considered:
-| Option | Pros | Cons |
-|---|---|---|
-| qwen2.5:3b | | |
-| qwen2.5:1.5b | | |
-Decision: TODO *(model tag, temperature, context size, max tokens, prompt language)*
-Evidence (measured on my data):
-| Model / settings | Answer correctness | Refusal accuracy | p50 / p95 | RAM | Source |
-|---|---|---|---|---|---|
-| TODO | | | | | |
-Consequences: TODO
-What would change my mind: TODO
+Consequence: Qwen is smaller and has better measured retrieval here, BGE indexes faster. Small cross-language n is weak evidence for generalization. Change if final-source/unseen retrieval or CPU constraints reverse this tradeoff. No unseen-set score is claimed.
 
-## D8. Extraction approach and validation
-Status: TODO
-Context: TODO *(forms vs receipts, Arabic share, scan quality, schema fields)*
-Options considered:
-| Option | Pros | Cons |
-|---|---|---|
-| OCR + LLM to JSON | | |
-| VLM to JSON | | |
-Decision: TODO *(pipeline, validation rules, when needs_review is set)*
-Evidence (measured on my data):
-| Option | Field accuracy (extract_dev) | Wrong docs flagged needs_review | s/doc | Source |
-|---|---|---|---|---|
-| TODO | | | | |
-Consequences: TODO
-What would change my mind: TODO
+## D4. Retrieval and top-k
+
+Status: revised from hybrid to dense.
+
+Same Qwen/structure: dense k3 and k5 26/27 hits; k8 27/27. BM25/hybrid k5 23/27; hybrid k8 24/27. All 27 trial rows, including worse options, are retained. A hit is any gold file/page, not proof of a complete answer; multi-hop coverage was also checked against returned page references.
+
+Select dense k5, cosine floor0.35, effective/permission filtering and amendment evidence. Global sorting by unrelated document dates was rejected (cdf5ce6); relevance order stays intact. Optional BM25/hybrid remain configurable; no reranker model is required.
+
+Risks: one cross-language miss at k5 and wrong within-page chunks. k8 adds recall but can overwhelm the small chat context. Source-only table keys and gated factual lookup are an additional measured-design direction (D9), not a claimed embedding improvement. Revisit using complete answer/citation/latency results rather than hit rate alone.
+
+## D5. Abstention and evidence validation
+
+Status: provisional threshold; strict authorization is fixed.
+
+Select deny unknown roles, no evidence => abstain, numeric equivalence support checks, real source-ID/page mapping and model insufficiency instruction. Direct table lookup requires explicit source anchors/headers; factual sentence lookup requires >=0.72 word coverage and >=0.12 margin, same language. These are transparent heuristics, not calibrated probabilities.
+
+Measured evolution: first strict-quote baseline 21 false abstentions and 3/4 refusal successes; compact-source 1.5b 4/4 refusal, 10/27 answers; 3b 4/4 refusal, 12/27 answers. Numeric/recency repair: 4 false abstentions, 4/4 refusal, 13/27 answers. Sources: corresponding reports/set_a_* and EVALUATION.md. Changes are combined; do not interpret them as a pure cosine-threshold sweep.
+
+Rejected exact-quote copying exhausted tokens and rejected valid paraphrases/table output. Later decimal/phone equivalence repair accepts 12.750=12.75 while rejecting 12.76. A higher cosine floor and independent entailment model were considered, not benchmarked. Risks: lexical overlap can miss paraphrases; model fallback can misread or omit requested details. Revisit if unseen false answers/false refusals or confidentiality checks fail.
+
+## D6. Roles and partial amendments
+
+Status: decided architecture; generation quality monitored separately.
+
+Role categories come only from roles.json; unknown roles stop before model/store access. Both SQLite and Qdrant filter categories; current metadata/effective dates/ready manifest further intersect candidates. No restricted content reaches chat context or direct lookup.
+
+supersedes hides the accessible old rate card; amends preserves unchanged base rules. A private diagnostic showed 3b returning old pickup15:00 despite seeing current14:00. Repair09a3da0 removes explicitly replaced clause bodies from generation context, including conservative near-identical Arabic provision matching; original indexed text/file/page remains intact. Unit tests preserve the unmodified identity rule while removing the old clause.
+
+Evidence: zero leaks on the two restricted Set A items across recorded runs; unknown-role/no-generation, Qdrant/SQLite filtering, future date and supersession tests. Numeric/recency run got 2/3 updated-policy questions, showing application filtering alone does not guarantee generation accuracy. Source: reports/set_a_numeric_recency and project/tests/test_rag.py.
+
+Risks: unseen amendment wording may not match the conservative resolver; ambiguous cases can still need abstention. Configuration changes require restart/reingest. Change only with clause-level tests, accessible-context inspection and zero-leak evaluation.
+
+## D7. Chat model and CPU settings
+
+Status: model comparison measured; final choice pending structured-evidence run.
+
+| Same dense/source-ID protocol | Answerable | Refusal | p50 / p95 s |
+|---|---:|---:|---:|
+| qwen2.5:1.5b | 10/27 | 4/4 | 9.81 / 13.54 |
+| qwen2.5:3b | 12/27 | 4/4 | 18.15 / 24.28 |
+
+Source: reports/set_a_dense_sources_15b and _3b. CPU num_gpu0, threads8, temperature0, seed17, context4096, max answer320; no cloud. Conservative evidence estimate2200 tokens, question last. Some diagnostic work overlapped development runs; final isolated latency is needed for the deployment conclusion.
+
+Both models made table/partial-answer mistakes. Bigger is not sufficient. 3b has modest observed gain and higher cost; 1.5b remains the current code default while local .env tests3b. Required downloads:1.625 vs2.569 GB including embedding. /api/ps observed1.5b allocation1.173 GB + embedding1.238 GB, VRAM0; not peak RSS. Development32 GB is not an8 GB test. Revisit selection after structured lookup/translation results and measured memory/latency.
+
+## D8. Extraction and human review
+
+Status: revised OCR/layout pipeline; local vision comparison pending.
+
+Use exact original schemas. Unknown=null even when the schema then fails validation; review it. Normalize Arabic/Persian digits, identifiers, ISO dates and amounts; validate formats/enums, receipt items+tax vs printed total within0.0005. Preserve USD and require review because no authoritative FX rate is supplied.
+
+| Actual API pipeline | Fields | Schema-valid | Wrong docs reviewed | p50 / p95 s |
+|---|---:|---:|---:|---:|
+| OCR crash baseline | 0/90 | 0 checked | not estimable | errors |
+| OCR repaired | 51/90 | 7/10 | 10/10 | 5.96 /16.49 |
+| Labelled values + geometry +3b | 66/90 | 5/10 | 9/9 | 12.37 /108.93 |
+
+Sources: reports/set_a_baseline, _ocr_fix, _numeric_recency. Final row is a combined pipeline/model change, not an isolated model gain. Claim type/currency6/6 each in the final row. One fully correct USD document is reviewed intentionally. A regional-only six-form trial34/54 is diagnostic, not the API result. VLM qwen3-vl:2b-instruct is downloading for an actual comparison; no VLM result is claimed.
+
+Scores are uncalibrated OCR-word quality/evidence coverage or measured checkbox ink-density margin; threshold0.65 plus schema/consistency/unsupported-value checks. No model-generated confidence is treated as a probability. Risk: handwritten fields/Arabic receipts remain below85% target; one slow generation reached108.9 s. Revisit on complete90-field vision/OCR results, error/review behavior, CPU time and total download/RAM budget.
+
+## D9. Source-only lookups before generation
+
+Status: implemented, full measurement pending.
+
+A deterministic lookup from authorized labelled table cells avoids model swaps between nearby rows/columns. Unique source query anchors can join a town row to its zone conditions. Arithmetic/hypothetical requests and translation stay on the model path. High-overlap numeric source sentences/FAQ answers use explicit coverage/margin gates; related-only text does not trigger direct answering.
+
+Implementations6b282f3/ff1f473; 54 project tests pass, including invented Townville/Area9 data, requested team+target, additional-vs-base columns, missing topic refusal, Arabic FAQ and unknown layouts. No client answers, filenames or Set A IDs are in production branches. Full-source numbers are never copied from labels; source documents are unchanged.
+
+Tradeoff: more reliable/faster exact lookup, narrower paraphrase coverage; no claim of a statistically calibrated refusal threshold. Retain only if the complete API run improves correctness without introducing unsupported answers or leaks. No score from a partial diagnostic is presented as full Set A.
