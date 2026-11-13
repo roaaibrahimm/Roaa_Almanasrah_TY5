@@ -24,6 +24,12 @@ def factual_sentences(text: str) -> list[tuple[str,str]]:
     lines = [line for line in text.splitlines() if not re.search(r"Fictional|Page \d",line)]
     text = "\n".join(lines)
     result = []
+    # Quoted replacements are independent facts even when the PDF extractor puts
+    # several amended clauses in the same paragraph. Retain the exact source text.
+    for match in re.finditer(r'following text:\s*["“]([^"”]+)["”]', text, re.I):
+        body = re.sub(r"\s+", " ", match.group(1)).strip()
+        if len(body) <= 500 and len(body.split()) >= 5 and re.search(r"\d", normalize(body)):
+            result.append((body, body))
     question = ""
     for line in lines:
         if re.match(r"\s*س\s*\d",line):
@@ -33,6 +39,8 @@ def factual_sentences(text: str) -> list[tuple[str,str]]:
             result.append((answer,question+" "+answer))
     groups = re.split(r"\n\s*\n|\n(?=\s*\d+\.\s+[A-Z])|\n(?=\s*\d+\.\d+\s)",text)
     for group in groups:
+        if re.search(r'following text:\s*["“]', group, re.I):
+            continue  # Already parsed as bounded, independent quoted replacements.
         if " | " in group or re.search(r"^\s*[سج]\s*\d?\s*[:：]",group):
             continue
         group = re.sub(r"\s+"," ",group).strip()

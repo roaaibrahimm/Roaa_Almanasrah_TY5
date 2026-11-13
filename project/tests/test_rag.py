@@ -117,10 +117,11 @@ def test_amended_clause_hidden_but_unmodified_identity_rule_preserved():
 
 
 def test_table_focus_joins_a_source_key_without_hardcoded_values():
-    chunks = [{"text":"Town: Townville | Delivery zone: Area 9\nTown: Elsewhere | Delivery zone: Area 2"},
+    chunks = [{"text":"Town: Townville | Delivery zone: Area 9\nTown: Sibling | Delivery zone: Area 9\nTown: Elsewhere | Delivery zone: Area 2"},
               {"text":"Zone: Area 9 | Surcharge: 6.250\nZone: Area 2 | Surcharge: 1.750"}]
     result = focus_tables("What surcharge applies to Townville?", chunks)
     assert "Townville" in result[0]["text"] and "Elsewhere" not in result[0]["text"]
+    assert "Sibling" not in result[0]["text"]
     assert "6.250" in result[1]["text"] and "1.750" not in result[1]["text"]
     assert "Elsewhere" in chunks[0]["text"]
 
@@ -161,3 +162,11 @@ def test_table_label_lookup_requires_specific_source_label():
     result = table_lookup("What is the annual training allowance?",chunks)
     assert result and "876.125" in result.answer
     assert table_lookup("What is the secret international expansion budget?",chunks) is None
+
+
+def test_quoted_amendments_are_independent_facts_in_long_pdf_paragraph():
+    text = 'Clause 1 is replaced by the following text: "Archive requests are acknowledged within 9 working days." '
+    text += 'Clause 2 is replaced by the following text: "' + 'Other unrelated policy text. ' * 25 + '"'
+    chunks = [{"file":"amendment.pdf", "page":1, "text":text}]
+    result = extractive_lookup("Within how many working days are archive requests acknowledged?",chunks)
+    assert result and result.answer == "Archive requests are acknowledged within 9 working days."

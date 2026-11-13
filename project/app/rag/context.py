@@ -30,8 +30,9 @@ def focus_tables(question: str, chunks: list[dict]) -> list[dict]:
             if len(value) <= 25 and re.search(r"[A-Za-z]",value) and re.search(r"\d",value):
                 keys.add(normalize(value))
     for row in rows:
-        values = {normalize(cell.split(":",1)[1].strip()) for cell in row.split(" | ")}
-        if values & keys:
+        # Join to the referenced row's identifier, not sibling rows sharing a value.
+        identifier = normalize(row.split(" | ",1)[0].split(":",1)[1].strip())
+        if identifier in keys:
             selected.add(row)
     result = []
     row_set = set(rows)

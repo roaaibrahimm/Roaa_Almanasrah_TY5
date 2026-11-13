@@ -5,7 +5,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 $py = if (Test-Path ".venv\Scripts\python.exe") { ".venv\Scripts\python.exe" } else { "python" }
-$a = @("tools\harness\run_eval.py", "--base-url", $BaseUrl, "--set", "project\eval\set_a_dev.json",
+$a = @("tools\harness\run_eval.py", "--wait-health", "60", "--base-url", $BaseUrl, "--set", "project\eval\set_a_dev.json",
        "--extract-dir", "project\data\extract_dev", "--schemas", "project\schemas",
        "--action", "project\config\action.json", "--label", $Label, "--out", "reports\set_a_$Label")
 if (Test-Path "project\data\extract_dev\labels.json") { $a += @("--labels", "project\data\extract_dev\labels.json") }
