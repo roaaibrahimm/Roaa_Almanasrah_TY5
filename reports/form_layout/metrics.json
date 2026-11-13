@@ -1,0 +1,103 @@
+{
+  "kind": "regional OCR only; not final API output",
+  "correct": 34,
+  "total": 54,
+  "items": [
+    {
+      "file": "form_01.jpg",
+      "correct": 6,
+      "total": 9,
+      "per_field": {
+        "waybill_number": false,
+        "claimant_name": true,
+        "mobile": true,
+        "claim_type": true,
+        "declared_value": false,
+        "currency": true,
+        "weight_kg": true,
+        "incident_date": true,
+        "email": false
+      }
+    },
+    {
+      "file": "form_02.jpg",
+      "correct": 6,
+      "total": 9,
+      "per_field": {
+        "waybill_number": false,
+        "claimant_name": true,
+        "mobile": false,
+        "claim_type": true,
+        "declared_value": false,
+        "currency": true,
+        "weight_kg": true,
+        "incident_date": true,
+        "email": true
+      }
+    },
+    {
+      "file": "form_03.jpg",
+      "correct": 7,
+      "total": 9,
+      "per_field": {
+        "waybill_number": false,
+        "claimant_name": true,
+        "mobile": true,
+        "claim_type": true,
+        "declared_value": true,
+        "currency": true,
+        "weight_kg": true,
+        "incident_date": true,
+        "email": false
+      }
+    },
+    {
+      "file": "form_04.jpg",
+      "correct": 3,
+      "total": 9,
+      "per_field": {
+        "waybill_number": false,
+        "claimant_name": false,
+        "mobile": false,
+        "claim_type": true,
+        "declared_value": true,
+        "currency": true,
+        "weight_kg": false,
+        "incident_date": false,
+        "email": false
+      }
+    },
+    {
+      "file": "form_05.jpg",
+      "correct": 5,
+      "total": 9,
+      "per_field": {
+        "waybill_number": false,
+        "claimant_name": true,
+        "mobile": false,
+        "claim_type": true,
+        "declared_value": true,
+        "currency": true,
+        "weight_kg": false,
+        "incident_date": true,
+        "email": false
+      }
+    },
+    {
+      "file": "form_06.pdf",
+      "correct": 7,
+      "total": 9,
+      "per_field": {
+        "waybill_number": false,
+        "claimant_name": true,
+        "mobile": false,
+        "claim_type": true,
+        "declared_value": true,
+        "currency": true,
+        "weight_kg": true,
+        "incident_date": true,
+        "email": true
+      }
+    }
+  ]
+}
