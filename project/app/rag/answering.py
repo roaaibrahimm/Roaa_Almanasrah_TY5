@@ -9,6 +9,7 @@ from app.core import ServiceError
 from app.models import AskResponse, Citation
 from app.rag.retrieval import Retriever
 from app.rag.context import focus_tables, table_lookup
+from app.rag.extractive import extractive_lookup
 from app.text import normalize
 
 ANSWER_SCHEMA = {
@@ -92,6 +93,9 @@ class Answerer:
         lookup = table_lookup(question,chunks)
         if lookup is not None:
             return lookup
+        extractive = extractive_lookup(question,chunks)
+        if extractive is not None:
+            return extractive
         # Collapse PDF layout padding and bound evidence before the model context fills.
         # Keep the question last so backend context trimming cannot remove it first.
         evidence = []

@@ -7,6 +7,7 @@ from app.rag.answering import Answerer, validate_answer
 from app.rag.retrieval import Retriever, active_files, lexical_rank
 from app.rag.recency import effective_context
 from app.rag.context import focus_tables, table_lookup
+from app.rag.extractive import extractive_lookup
 
 
 def test_supersedes_differs_from_amends():
@@ -138,3 +139,25 @@ def test_table_lookup_distinguishes_additional_and_base_columns():
                "text":"Service code: ZX-987 | Base price: 12.000 | Each additional kg: 0.625 | Days: 4"}]
     result = table_lookup("What is the price per additional kilogram for ZX-987?",chunks)
     assert result and "0.625" in result.answer and "12.000" not in result.answer
+
+
+def test_extractive_facts_require_query_coverage_and_clear_margin():
+    chunks = [{"file":"rules.pdf","page":3,
+               "text":"Archive requests are acknowledged within 9 working days.\n\nParcels cost JOD 3.000."}]
+    result = extractive_lookup("Within how many working days are archive requests acknowledged?",chunks)
+    assert result and "9" in result.answer and result.citations[0].page == 3
+    assert extractive_lookup("What carbon emission applies per parcel?",chunks) is None
+
+
+def test_extractive_arabic_faq_returns_answer_not_question():
+    chunks = [{"file":"faq.pdf","page":1,"text":"س1: خلال كم يوم تحفظ سجلات الأرشيف؟\nج: تحفظ سجلات الأرشيف لمدة 90 يوما."}]
+    result = extractive_lookup("خلال كم يوم تحفظ سجلات الأرشيف؟",chunks)
+    assert result and "90" in result.answer and "س1" not in result.answer
+
+
+def test_table_label_lookup_requires_specific_source_label():
+    chunks = [{"file":"allowance.pdf","page":1,
+               "text":"Item: Annual training allowance | Value: 876.125 | Notes: Staff"}]
+    result = table_lookup("What is the annual training allowance?",chunks)
+    assert result and "876.125" in result.answer
+    assert table_lookup("What is the secret international expansion budget?",chunks) is None

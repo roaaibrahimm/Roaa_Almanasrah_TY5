@@ -71,9 +71,11 @@ def table_lookup(question: str, chunks: list[dict]) -> AskResponse | None:
         cells = [part.split(":",1) for part in line.split(" | ")]
         scores = [len(words(header) & query) for header,_ in cells]
         matching_code = any(re.sub(r"\W","",code).casefold() in re.sub(r"\W","",line).casefold() for code in codes)
-        if not matching_code and not any(scores[1:]):
+        specific = query - {"what","is","the","per","a","an","of","for","in","to"}
+        label_match = len(specific) >= 3 and len(words(cells[0][1]) & specific) / len(specific) >= .85
+        if not matching_code and not label_match and not any(scores[1:]):
             return None
-        if matching_code and not any(scores[1:]):
+        if (matching_code or label_match) and not any(scores[1:]):
             chosen = cells
         else:
             maximum = max(scores[1:],default=0)
