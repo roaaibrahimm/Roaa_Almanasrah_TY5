@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Receipt",
+  "description": "Fields of a shipping receipt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_no",
+    "receipt_date",
+    "branch",
+    "waybill_number",
+    "payment_method",
+    "currency",
+    "items",
+    "tax_amount",
+    "total_amount"
+  ],
+  "properties": {
+    "receipt_no": {
+      "description": "receipt number as printed",
+      "type": "string",
+      "pattern": "^SR-[0-9]{8}$"
+    },
+    "receipt_date": {
+      "description": "date printed on the receipt (YYYY-MM-DD)",
+      "type": "string",
+      "format": "date"
+    },
+    "branch": {
+      "description": "issuing branch or office as printed",
+      "type": "string",
+      "x-compare": "text"
+    },
+    "waybill_number": {
+      "description": "waybill number",
+      "type": "string",
+      "pattern": "^[A-Z]{3}[0-9]{9}JO$"
+    },
+    "payment_method": {
+      "description": "how the amount was paid",
+      "type": "string",
+      "enum": [
+        "cash",
+        "card",
+        "account"
+      ]
+    },
+    "currency": {
+      "description": "currency printed on the receipt",
+      "type": "string",
+      "enum": [
+        "JOD",
+        "USD"
+      ]
+    },
+    "items": {
+      "description": "line items: description and line total",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "amount"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "line text as printed"
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "line total"
+          }
+        }
+      }
+    },
+    "tax_amount": {
+      "description": "sales tax amount (0 if none)",
+      "type": "number",
+      "minimum": 0
+    },
+    "total_amount": {
+      "description": "total paid, in the receipt currency",
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

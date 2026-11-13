@@ -21,6 +21,9 @@ from starlette.exceptions import HTTPException   # also catches fastapi.HTTPExce
 
 from app.config import settings, summary
 from app.logging_setup import get_logger, setup_logging
+from app.core import ClientConfig, ServiceError
+from app.infrastructure.metrics import Metrics
+from app.infrastructure.ollama import Ollama
 from app.models import (ActionRecord, AgentRequest, AgentResponse, AskRequest, AskResponse,
                         DecisionRequest, DecisionResponse, ExtractResponse, Health, IngestAccepted,
                         IngestRequest, IngestStatus)
@@ -32,9 +35,10 @@ log = get_logger("app")
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     log.info("starting: %s", summary())
-    # TODO: load config/roles.json, config/documents.json, config/action.json and the schemas,
-    #       open the vector store, load the action store from settings.state_dir.
-    #       Keep start up fast: /health must answer within seconds (do not ingest here).
+    settings.state_dir.mkdir(parents=True, exist_ok=True)
+    _app.state.config = ClientConfig.load(settings)
+    _app.state.ollama = Ollama(settings)
+    _app.state.metrics = Metrics()
     yield
     log.info("stopping")
 
@@ -62,14 +66,19 @@ async def _http_error(_req: Request, exc: HTTPException) -> JSONResponse:
     return JSONResponse({"error": str(exc.detail)}, status_code=exc.status_code)
 
 
+@app.exception_handler(ServiceError)
+async def _service_error(_req: Request, exc: ServiceError) -> JSONResponse:
+    return JSONResponse({"error": str(exc)}, status_code=exc.status)
+
+
 @app.exception_handler(RequestValidationError)
 async def _validation_error(_req: Request, exc: RequestValidationError) -> JSONResponse:
-    return JSONResponse({"error": "invalid request", "detail": exc.errors()}, status_code=422)
+    return JSONResponse({"error": "invalid request"}, status_code=422)
 
 
 @app.exception_handler(Exception)
 async def _unexpected(req: Request, exc: Exception) -> JSONResponse:
-    log.exception("unhandled error on %s", req.url.path)
+    log.error("unhandled error: %s", type(exc).__name__)
     return JSONResponse({"error": f"internal error: {type(exc).__name__}"}, status_code=500)
 
 
@@ -79,7 +88,11 @@ async def _access_log(request: Request, call_next):
     rid = uuid.uuid4().hex[:8]
     t0 = time.perf_counter()
     response = await call_next(request)
-    log.info("%s %s %s -> %d in %.0f ms", rid, request.method, request.url.path,
+    endpoint = request.scope.get("route")
+    path = getattr(endpoint, "path", "unmatched")
+    if hasattr(request.app.state, "metrics"):
+        request.app.state.metrics.record(path, response.status_code, time.perf_counter() - t0)
+    log.info("%s %s %s -> %d in %.0f ms", rid, request.method, path,
              response.status_code, (time.perf_counter() - t0) * 1000)
     return response
 

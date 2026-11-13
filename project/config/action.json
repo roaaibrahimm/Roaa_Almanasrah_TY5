@@ -1,0 +1,52 @@
+{
+  "name": "create_compensation_payout",
+  "description": "Create a compensation payment for an approved claim. The payment is created only after a human approves it.",
+  "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "claim_id",
+      "waybill_number",
+      "amount_jod",
+      "payout_method"
+    ],
+    "properties": {
+      "claim_id": {
+        "type": "string",
+        "pattern": "^CLM-[0-9]{6}$"
+      },
+      "waybill_number": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}[0-9]{9}JO$"
+      },
+      "amount_jod": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 5000,
+        "description": "compensation in JOD (officers up to 250.000, larger amounts by supervisors)"
+      },
+      "payout_method": {
+        "type": "string",
+        "enum": [
+          "bank_transfer",
+          "cash_at_branch",
+          "account_credit"
+        ]
+      },
+      "note": {
+        "type": "string",
+        "maxLength": 200
+      }
+    }
+  },
+  "roles_allowed": [
+    "claims_officer",
+    "claims_supervisor",
+    "commercial_manager"
+  ],
+  "approval_required": true,
+  "result_example": {
+    "payout_id": "PAY-2026-02219",
+    "status": "scheduled"
+  }
+}

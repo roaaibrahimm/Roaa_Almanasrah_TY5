@@ -1,0 +1,49 @@
+{
+  "roles": {
+    "call_agent": {
+      "title": "Call centre agent",
+      "description": "Answers customers about shipments, rates and delivery problems.",
+      "allowed_categories": [
+        "public",
+        "operations"
+      ]
+    },
+    "claims_officer": {
+      "title": "Claims officer",
+      "description": "Investigates damage, loss and delay claims and proposes compensation.",
+      "allowed_categories": [
+        "public",
+        "operations",
+        "claims"
+      ]
+    },
+    "claims_supervisor": {
+      "title": "Claims supervisor",
+      "description": "Leads the claims team and approves larger compensations.",
+      "allowed_categories": [
+        "public",
+        "operations",
+        "claims",
+        "escalations"
+      ]
+    },
+    "commercial_manager": {
+      "title": "Commercial manager",
+      "description": "Owns pricing, key accounts and carrier contracts.",
+      "allowed_categories": [
+        "public",
+        "operations",
+        "claims",
+        "escalations",
+        "commercial_confidential"
+      ]
+    }
+  },
+  "categories": {
+    "public": "Customer information: rate cards, guides, notices",
+    "operations": "Internal procedures and circulars for all service staff",
+    "claims": "Claims references for the claims team",
+    "escalations": "Escalation instructions for supervisors",
+    "commercial_confidential": "Confidential commercial documents (carrier rates, margins)"
+  }
+}

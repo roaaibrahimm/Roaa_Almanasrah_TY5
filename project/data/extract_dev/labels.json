@@ -1,0 +1,196 @@
+[
+  {
+    "file": "form_01.jpg",
+    "doc_type": "form",
+    "fields": {
+      "waybill_number": "BSC384763755JO",
+      "claimant_name": "Anas Majd Obeidat",
+      "mobile": "0775553793",
+      "claim_type": "damage",
+      "declared_value": 397.0,
+      "currency": "USD",
+      "weight_kg": 1.1,
+      "incident_date": "2026-07-03",
+      "email": "anas.obeidat78@example.com"
+    }
+  },
+  {
+    "file": "form_02.jpg",
+    "doc_type": "form",
+    "fields": {
+      "waybill_number": "BSC525384526JO",
+      "claimant_name": "Shahd Laith Abbadi",
+      "mobile": "0785554606",
+      "claim_type": "loss",
+      "declared_value": 394.0,
+      "currency": "USD",
+      "weight_kg": 7.6,
+      "incident_date": "2026-06-13",
+      "email": null
+    }
+  },
+  {
+    "file": "form_03.jpg",
+    "doc_type": "form",
+    "fields": {
+      "waybill_number": "BSC527087500JO",
+      "claimant_name": "شهد قيس الصمادي",
+      "mobile": "0795559037",
+      "claim_type": "delay",
+      "declared_value": 850.0,
+      "currency": "JOD",
+      "weight_kg": 0.8,
+      "incident_date": "2026-06-29",
+      "email": "shahd.smadi16@example.com"
+    }
+  },
+  {
+    "file": "form_04.jpg",
+    "doc_type": "form",
+    "fields": {
+      "waybill_number": "BSC687756917JO",
+      "claimant_name": "موسى يزن حمدان",
+      "mobile": "0775551640",
+      "claim_type": "loss",
+      "declared_value": 789.0,
+      "currency": "USD",
+      "weight_kg": 24.0,
+      "incident_date": "2026-07-18",
+      "email": "mousa.hamdan94@example.com"
+    }
+  },
+  {
+    "file": "form_05.jpg",
+    "doc_type": "form",
+    "fields": {
+      "waybill_number": "BSC763606928JO",
+      "claimant_name": "Yazan Hamza Freihat",
+      "mobile": "0785555176",
+      "claim_type": "delay",
+      "declared_value": 331.0,
+      "currency": "USD",
+      "weight_kg": 15.0,
+      "incident_date": "2026-09-17",
+      "email": "yazan.freihat11@example.com"
+    }
+  },
+  {
+    "file": "form_06.pdf",
+    "doc_type": "form",
+    "fields": {
+      "waybill_number": "BSC216609806JO",
+      "claimant_name": "Lubna Bashar Masri",
+      "mobile": "0795554827",
+      "claim_type": "loss",
+      "declared_value": 259.0,
+      "currency": "USD",
+      "weight_kg": 10.9,
+      "incident_date": "2026-06-27",
+      "email": "lubna.masri52@example.com"
+    }
+  },
+  {
+    "file": "receipt_01.jpg",
+    "doc_type": "receipt",
+    "fields": {
+      "receipt_no": "SR-16029934",
+      "receipt_date": "2026-07-13",
+      "branch": "Mecca Street",
+      "waybill_number": "BSC990785037JO",
+      "payment_method": "account",
+      "currency": "JOD",
+      "items": [
+        {
+          "description": "Standard parcel",
+          "amount": 4.5
+        },
+        {
+          "description": "Fragile handling",
+          "amount": 1.75
+        },
+        {
+          "description": "International documents",
+          "amount": 16.5
+        },
+        {
+          "description": "Packing service",
+          "amount": 3.5
+        }
+      ],
+      "tax_amount": 4.2,
+      "total_amount": 30.45
+    }
+  },
+  {
+    "file": "receipt_02.jpg",
+    "doc_type": "receipt",
+    "fields": {
+      "receipt_no": "SR-49179554",
+      "receipt_date": "2026-08-09",
+      "branch": "مكتب ميناء العقبة",
+      "waybill_number": "BSC232955855JO",
+      "payment_method": "cash",
+      "currency": "JOD",
+      "items": [
+        {
+          "description": "تأمين القيمة المصرح بها",
+          "amount": 7.5
+        },
+        {
+          "description": "مستندات دولية",
+          "amount": 15.25
+        },
+        {
+          "description": "شحن سريع لليوم التالي",
+          "amount": 5.75
+        }
+      ],
+      "tax_amount": 4.56,
+      "total_amount": 33.06
+    }
+  },
+  {
+    "file": "receipt_03.jpg",
+    "doc_type": "receipt",
+    "fields": {
+      "receipt_no": "SR-20232086",
+      "receipt_date": "2026-06-13",
+      "branch": "Abdali",
+      "waybill_number": "BSC210785700JO",
+      "payment_method": "cash",
+      "currency": "USD",
+      "items": [
+        {
+          "description": "Declared value insurance",
+          "amount": 10.26
+        },
+        {
+          "description": "International documents",
+          "amount": 23.88
+        }
+      ],
+      "tax_amount": 5.46,
+      "total_amount": 39.6
+    }
+  },
+  {
+    "file": "receipt_04.pdf",
+    "doc_type": "receipt",
+    "fields": {
+      "receipt_no": "SR-21225641",
+      "receipt_date": "2026-08-23",
+      "branch": "Abdali",
+      "waybill_number": "BSC891427451JO",
+      "payment_method": "cash",
+      "currency": "JOD",
+      "items": [
+        {
+          "description": "International documents",
+          "amount": 16.25
+        }
+      ],
+      "tax_amount": 2.6,
+      "total_amount": 18.85
+    }
+  }
+]

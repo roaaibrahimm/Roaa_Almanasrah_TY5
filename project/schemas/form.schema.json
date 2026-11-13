@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Damage or Loss Claim Form",
+  "description": "Fields of the shipment claim form.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "waybill_number",
+    "claimant_name",
+    "mobile",
+    "claim_type",
+    "declared_value",
+    "currency",
+    "weight_kg",
+    "incident_date",
+    "email"
+  ],
+  "properties": {
+    "waybill_number": {
+      "description": "waybill number",
+      "type": "string",
+      "pattern": "^[A-Z]{3}[0-9]{9}JO$"
+    },
+    "claimant_name": {
+      "description": "claimant full name",
+      "type": "string",
+      "x-compare": "text"
+    },
+    "mobile": {
+      "description": "claimant mobile number",
+      "type": "string",
+      "pattern": "^07[789][0-9]{7}$"
+    },
+    "claim_type": {
+      "description": "ticked claim type",
+      "type": "string",
+      "enum": [
+        "damage",
+        "loss",
+        "delay",
+        "missing_items"
+      ]
+    },
+    "declared_value": {
+      "description": "declared value of the contents",
+      "type": "number",
+      "minimum": 0
+    },
+    "currency": {
+      "description": "currency of the declared value",
+      "type": "string",
+      "enum": [
+        "JOD",
+        "USD"
+      ]
+    },
+    "weight_kg": {
+      "description": "shipment weight in kg",
+      "type": "number",
+      "minimum": 0
+    },
+    "incident_date": {
+      "description": "date the problem was found",
+      "type": "string",
+      "format": "date"
+    },
+    "email": {
+      "description": "e-mail, null if empty",
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "email"
+    }
+  }
+}

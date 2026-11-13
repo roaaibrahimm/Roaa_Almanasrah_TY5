@@ -1,0 +1,164 @@
+{
+  "BSC-ANN-411_Internal_Notice_AR.pdf": {
+    "title": "إعلان داخلي",
+    "doc_code": "BSC-ANN-411",
+    "category": "operations",
+    "lang": "ar",
+    "issue_date": "2026-07-15",
+    "effective_date": "2026-07-15",
+    "supersedes": null
+  },
+  "BSC-CIR-134_Circular_134_2026.pdf": {
+    "title": "Circular 134/2026 Amendments to the Shipping and Claims Policy",
+    "doc_code": "BSC-CIR-134",
+    "category": "operations",
+    "lang": "en",
+    "issue_date": "2026-04-11",
+    "effective_date": "2026-05-01",
+    "supersedes": null,
+    "amends": [
+      "BSC-POL-002_Shipping_and_Claims_Policy.pdf"
+    ]
+  },
+  "BSC-COM-113_Carrier_Rates_and_Commercial_Margins.pdf": {
+    "title": "Carrier Rates and Commercial Margins",
+    "doc_code": "BSC-COM-113",
+    "category": "commercial_confidential",
+    "lang": "en",
+    "issue_date": "2026-02-01",
+    "effective_date": "2026-02-01",
+    "supersedes": null
+  },
+  "BSC-DIR-026_Branch_and_Hub_Directory.docx": {
+    "title": "Branch and Hub Directory",
+    "doc_code": "BSC-DIR-026",
+    "category": "operations",
+    "lang": "en",
+    "issue_date": "2026-08-01",
+    "effective_date": "2026-08-01",
+    "supersedes": null
+  },
+  "BSC-FAQ-041_Customer_Guide_to_Shipping.pdf": {
+    "title": "Customer Guide to Shipping",
+    "doc_code": "BSC-FAQ-041",
+    "category": "public",
+    "lang": "en",
+    "issue_date": "2026-02-01",
+    "effective_date": "2026-02-01",
+    "supersedes": null
+  },
+  "BSC-FAQ-072_Shipping_FAQ_AR.pdf": {
+    "title": "الأسئلة الشائعة لعملاء الشحن",
+    "doc_code": "BSC-FAQ-072",
+    "category": "public",
+    "lang": "ar",
+    "issue_date": "2026-02-10",
+    "effective_date": "2026-02-10",
+    "supersedes": null
+  },
+  "BSC-GDE-099_Branch_Services_Guide_AR.pdf": {
+    "title": "دليل خدمات الفروع",
+    "doc_code": "BSC-GDE-099",
+    "category": "public",
+    "lang": "ar",
+    "issue_date": "2026-03-03",
+    "effective_date": "2026-03-03",
+    "supersedes": null
+  },
+  "BSC-MEM-318_Memo_Claims_Supervisors.pdf": {
+    "title": "Internal Memo",
+    "doc_code": "BSC-MEM-318",
+    "category": "escalations",
+    "lang": "en",
+    "issue_date": "2026-07-12",
+    "effective_date": "2026-07-12",
+    "supersedes": null
+  },
+  "BSC-NTC-529_Customer_Notice_AR.jpg": {
+    "title": "إعلان لعملائنا الكرام",
+    "doc_code": "BSC-NTC-529",
+    "category": "public",
+    "lang": "ar",
+    "issue_date": "2026-07-20",
+    "effective_date": "2026-07-20",
+    "supersedes": null
+  },
+  "BSC-POL-002_Shipping_and_Claims_Policy.pdf": {
+    "title": "Shipping and Claims Policy",
+    "doc_code": "BSC-POL-002",
+    "category": "operations",
+    "lang": "en",
+    "issue_date": "2025-06-05",
+    "effective_date": "2025-07-01",
+    "supersedes": null
+  },
+  "BSC-RATE-2025_Domestic_Rate_Card_2025.pdf": {
+    "title": "Domestic Rate Card 2025",
+    "doc_code": "BSC-RATE-2025",
+    "category": "public",
+    "lang": "en",
+    "issue_date": "2024-12-12",
+    "effective_date": "2025-01-01",
+    "supersedes": null
+  },
+  "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf": {
+    "title": "Domestic Rate Card 2026",
+    "doc_code": "BSC-RATE-2026",
+    "category": "public",
+    "lang": "en",
+    "issue_date": "2026-03-09",
+    "effective_date": "2026-04-01",
+    "supersedes": [
+      "BSC-RATE-2025_Domestic_Rate_Card_2025.pdf"
+    ]
+  },
+  "BSC-REF-084_Delivery_Exception_Code_Reference.pdf": {
+    "title": "Delivery Exception Code Reference",
+    "doc_code": "BSC-REF-084",
+    "category": "operations",
+    "lang": "en",
+    "issue_date": "2026-05-01",
+    "effective_date": "2026-05-01",
+    "supersedes": null
+  },
+  "BSC-SOP-033_Claims_Handling_Procedure.pdf": {
+    "title": "Claims Handling Procedure",
+    "doc_code": "BSC-SOP-033",
+    "category": "claims",
+    "lang": "en",
+    "issue_date": "2025-09-01",
+    "effective_date": "2025-09-01",
+    "supersedes": null
+  },
+  "BSC-TAM-67_Taameem_67_2026_AR.pdf": {
+    "title": "تعميم رقم 67/2026",
+    "doc_code": "BSC-TAM-67",
+    "category": "operations",
+    "lang": "ar",
+    "issue_date": "2026-09-03",
+    "effective_date": "2026-09-15",
+    "supersedes": null,
+    "amends": [
+      "BSC-SOP-033_Claims_Handling_Procedure.pdf",
+      "BSC-FAQ-072_Shipping_FAQ_AR.pdf"
+    ]
+  },
+  "BSC-WIKI-01_Claims_Team_Quick_Reference.md": {
+    "title": "Claims Team Quick Reference",
+    "doc_code": "BSC-WIKI-01",
+    "category": "claims",
+    "lang": "en",
+    "issue_date": "2026-03-03",
+    "effective_date": "2026-03-03",
+    "supersedes": null
+  },
+  "BSC-ZONE-066_Delivery_Zones_List.pdf": {
+    "title": "Delivery Zones List",
+    "doc_code": "BSC-ZONE-066",
+    "category": "public",
+    "lang": "en",
+    "issue_date": "2026-03-01",
+    "effective_date": "2026-03-01",
+    "supersedes": null
+  }
+}
