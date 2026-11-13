@@ -24,11 +24,9 @@ def test_unknown_route_is_json(client):
 
 
 def test_ask_contract_shape(client):
-    """Replace the 501 branch once /ask works: then check the contract fields."""
+    """Unknown roles must abstain with the exact response shape."""
     r = client.post("/ask", json={"question": "How many leave days?", "role": "staff"})
-    if r.status_code == 501:
-        assert "not implemented" in r.json()["error"]
-        return
+    assert r.status_code == 200
     body = r.json()
     assert set(body) >= {"answer", "abstained", "citations"}
     assert isinstance(body["abstained"], bool)

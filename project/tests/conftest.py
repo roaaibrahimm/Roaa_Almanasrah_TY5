@@ -13,9 +13,10 @@ os.environ.setdefault("STATE_DIR", str(PROJECT / ".pytest_state"))
 
 
 @pytest.fixture()
-def client():
+def client(tmp_path, monkeypatch):
+    from dataclasses import replace
     from fastapi.testclient import TestClient
-
-    from app.main import app
-    with TestClient(app) as c:
+    from app import main
+    monkeypatch.setattr(main, "settings", replace(main.settings, state_dir=tmp_path, qdrant_url=":memory:"))
+    with TestClient(main.app) as c:
         yield c

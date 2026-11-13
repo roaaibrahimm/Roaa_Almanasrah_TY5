@@ -5,7 +5,6 @@ FROM ${PYTHON_IMAGE}
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
 # Tesseract 5 with Arabic and English for scanned documents (remove if you choose another engine)
@@ -15,7 +14,9 @@ RUN apt-get update \
 
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install --timeout 120 --retries 8 --upgrade pip==26.3 \
+ && pip install --timeout 120 --retries 8 --resume-retries 8 -r requirements.txt
 
 COPY app/ app/
 

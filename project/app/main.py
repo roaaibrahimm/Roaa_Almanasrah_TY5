@@ -1,13 +1,4 @@
-"""TY5 API: the web service around your assistant. Every endpoint of the contract is here.
-
-Run locally (from project/):   uvicorn app.main:app --port 8000          (docs: /docs)
-Run in Docker (from project/): docker compose up --build -d
-
-The endpoints below return 501 Not Implemented until you replace each TODO with your code.
-Keep this file thin: put the real work in your own modules (ingestion, retrieval, generation,
-extraction, agent, storage) and call them from here. The response models in app/models.py are
-the fixed contract; the error handlers below already turn every error into {"error": ...}.
-"""
+"""Fixed TY5 API; services own ingestion, RAG, extraction and approved actions."""
 from __future__ import annotations
 
 import time
@@ -52,30 +43,20 @@ async def lifespan(_app: FastAPI):
     _app.state.answerer = Answerer(Retriever(settings, _app.state.config, _app.state.store, _app.state.ollama))
     _app.state.agent = Agent(_app.state.config, _app.state.ollama, ActionStore(settings.state_dir))
     _app.state.extractor = Extractor(settings, _app.state.config, _app.state.ollama)
-    yield
-    _app.state.ingestion.close()
-    _app.state.store.close()
-    log.info("stopping")
+    try:
+        yield
+    finally:
+        _app.state.ingestion.close()
+        _app.state.store.close()
+        log.info("endpoint metrics: %s", _app.state.metrics.snapshot())
+        log.info("stopping")
 
 
 app = FastAPI(title="TY5 Document Intelligence Assistant", version="0.1.0",
               description="Contract: docs/API_CONTRACT.md", lifespan=lifespan)
 
 
-class NotImplementedYet(Exception):
-    """Raised by endpoints you have not built yet (answered as 501)."""
-
-    def __init__(self, what: str):
-        super().__init__(what)
-        self.what = what
-
-
 # ---------------------------------------------------------------- errors: always JSON
-@app.exception_handler(NotImplementedYet)
-async def _not_implemented(_req: Request, exc: NotImplementedYet) -> JSONResponse:
-    return JSONResponse({"error": f"not implemented yet: {exc.what}"}, status_code=501)
-
-
 @app.exception_handler(HTTPException)
 async def _http_error(_req: Request, exc: HTTPException) -> JSONResponse:
     return JSONResponse({"error": str(exc.detail)}, status_code=exc.status_code)
@@ -121,34 +102,22 @@ def health() -> Health:
 
 @app.post("/ingest", status_code=202, response_model=IngestAccepted)
 def ingest(body: IngestRequest | None = None) -> IngestAccepted:
-    # TODO R1: start ingestion of (body.path or settings.data_dir) in a BACKGROUND thread or task
-    #          and return a job id at once. Route every file (text layer vs scan), extract,
-    #          chunk, embed, index with metadata (file, page, category, lang, effective date ...).
-    #          Re-ingesting must not duplicate chunks.
     directory = Path(body.path) if body and body.path else settings.data_dir
     return IngestAccepted(job_id=app.state.ingestion.start(directory))
 
 
 @app.get("/ingest/status", response_model=IngestStatus)
 def ingest_status() -> IngestStatus:
-    # TODO R1: one entry per file: status processing|ready|failed|no_text,
-    #          route text|ocr|vlm|other, number of chunks. done=true when nothing is processing.
     return IngestStatus(**app.state.ingestion.status())
 
 
 @app.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest) -> AskResponse:
-    # TODO R2: answer req.question for req.role with citations (file + page).
-    #          Only documents this role may see; prefer the newest valid document;
-    #          abstain (abstained=true) when the documents do not contain the answer.
     return app.state.answerer.ask(req.question, req.role)
 
 
 @app.post("/extract", response_model=ExtractResponse)
 async def extract(file: UploadFile = File(...), doc_type: str = Form(...)) -> ExtractResponse:
-    # TODO R3: read the uploaded form or receipt (png, jpg, pdf), extract the fields of
-    #          schemas/<doc_type>.schema.json, validate them, set needs_review and
-    #          field_confidence. Reject an unknown doc_type with 422.
     try:
         content = await file.read(settings.max_upload_mb * 1024 * 1024 + 1)
         return await run_in_threadpool(app.state.extractor.extract, content, file.filename or "", doc_type)
@@ -158,21 +127,16 @@ async def extract(file: UploadFile = File(...), doc_type: str = Form(...)) -> Ex
 
 @app.post("/agent", response_model=AgentResponse)
 def agent(req: AgentRequest) -> AgentResponse:
-    # TODO R4: let the LLM decide (tool calling) whether the message needs the action in
-    #          config/action.json. If the role may request it, store a PENDING action and return
-    #          it; never execute here. Roles without permission get pending_action=null.
     return app.state.agent.propose(req.message, req.role)
 
 
 @app.post("/actions/{action_id}/decision", response_model=DecisionResponse)
 def decide(action_id: str, req: DecisionRequest) -> DecisionResponse:
-    # TODO R4: 404 for an unknown id, 409 if it is not pending; execute only when approve=true.
     return app.state.agent.decide(action_id, req.approve)
 
 
 @app.get("/actions", response_model=list[ActionRecord])
 def list_actions() -> list[ActionRecord]:
-    # TODO R4: every proposed action with its role and status.
     return app.state.agent.store.list()
 
 

@@ -5,7 +5,6 @@ uvicorn==0.46.0
 python-multipart==0.0.20      # multipart uploads for POST /extract
 python-dotenv==1.2.2
 requests==2.33.1
-openai==3.19.2                # OpenAI compatible client, pointed at Ollama /v1 by default
 qdrant-client==1.19.1         # Qdrant server (Docker) or local mode (QdrantClient(path=...))
 jsonschema==4.26.0            # validate extraction output against the pack schemas
 # documents
