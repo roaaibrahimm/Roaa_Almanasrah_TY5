@@ -32,6 +32,16 @@ def test_deskew_accepts_opencv_line_shapes(monkeypatch):
                 assert result.size == (100, 100)
 
 
+def test_clean_preprocessing_retains_content_and_upscales():
+    from PIL import ImageDraw
+    with Image.new("RGB", (400, 500), "white") as source:
+        draw = ImageDraw.Draw(source)
+        draw.text((50, 100), "Policy 180", fill="black")
+        with preprocess(source, clean=True) as result:
+            assert result.width == 1500
+            assert result.getextrema() == (0, 255)
+
+
 def test_chunks_preserve_pages_and_stable_ids():
     s = replace(Settings(), chunk_size=100, chunk_overlap=10)
     pages = [Page(1, "A" * 180, "text"), Page(2, "B" * 120, "ocr")]

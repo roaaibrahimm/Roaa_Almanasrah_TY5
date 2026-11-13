@@ -65,7 +65,7 @@ class Ingestion:
             if meta is None:
                 raise ValueError("Document has no permission metadata")
             fingerprint = hashlib.sha256(path.read_bytes() + json.dumps(meta, sort_keys=True).encode() +
-                f"{self.settings.ocr_langs}:{self.settings.ocr_dpi}:{self.settings.ocr_psm}:v1".encode()).hexdigest()
+                f"{self.settings.ocr_langs}:{self.settings.ocr_dpi}:{self.settings.ocr_psm}:{self.settings.ocr_preprocess}:v2".encode()).hexdigest()
             if self.store.fingerprint(file) == fingerprint:
                 return
             self.store.file_state(file, state)

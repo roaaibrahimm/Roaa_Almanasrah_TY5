@@ -57,6 +57,7 @@ class Settings:
     tesseract_cmd: str = field(default_factory=lambda: _env("TESSERACT_CMD", "tesseract"))
     ocr_dpi: int = field(default_factory=lambda: int(_env("OCR_DPI", "220")))
     ocr_psm: int = field(default_factory=lambda: int(_env("OCR_PSM", "6")))
+    ocr_preprocess: str = field(default_factory=lambda: _env("OCR_PREPROCESS", "basic"))
     chunk_size: int = field(default_factory=lambda: int(_env("CHUNK_SIZE", "1400")))
     chunk_overlap: int = field(default_factory=lambda: int(_env("CHUNK_OVERLAP", "160")))
     chunk_strategy: str = field(default_factory=lambda: _env("CHUNK_STRATEGY", "structure"))

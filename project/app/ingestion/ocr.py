@@ -19,9 +19,29 @@ class OCRResult:
     quality: float
 
 
-def preprocess(image: Image.Image) -> Image.Image:
+def preprocess(image: Image.Image, *, clean: bool = False) -> Image.Image:
     """Normalize orientation, illumination and modest skew; preserve source separately."""
     gray = np.array(ImageOps.grayscale(ImageOps.exif_transpose(image)))
+    if clean:
+        # Recover a photographed white sheet before deskewing text/table lines.
+        _, sheet = cv2.threshold(gray, 150, 255, cv2.THRESH_BINARY)
+        contours, _ = cv2.findContours(sheet, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        if contours:
+            contour = max(contours, key=cv2.contourArea)
+            area = cv2.contourArea(contour) / gray.size
+            polygon = cv2.approxPolyDP(contour, .02 * cv2.arcLength(contour, True), True)
+            if len(polygon) == 4 and .35 < area < .96:
+                points = polygon.reshape(4, 2).astype(np.float32)
+                sums, diffs = points.sum(axis=1), np.diff(points, axis=1).ravel()
+                ordered = np.array([points[np.argmin(sums)], points[np.argmin(diffs)],
+                                    points[np.argmax(sums)], points[np.argmax(diffs)]])
+                w = int(max(np.linalg.norm(ordered[1]-ordered[0]), np.linalg.norm(ordered[2]-ordered[3])))
+                h = int(max(np.linalg.norm(ordered[3]-ordered[0]), np.linalg.norm(ordered[2]-ordered[1])))
+                matrix = cv2.getPerspectiveTransform(ordered, np.array([[0,0],[w-1,0],[w-1,h-1],[0,h-1]], np.float32))
+                gray = cv2.warpPerspective(gray, matrix, (w,h), borderValue=255)
+        if gray.shape[1] < 1500:
+            scale = 1500 / gray.shape[1]
+            gray = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
     if max(gray.shape) > 3400:
         scale = 3400 / max(gray.shape)
         gray = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
@@ -41,6 +61,14 @@ def preprocess(image: Image.Image) -> Image.Image:
             h, w = gray.shape
             matrix = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1)
             gray = cv2.warpAffine(gray, matrix, (w, h), borderValue=255)
+    if clean:
+        # Remove isolated speckles while retaining punctuation and Arabic letter dots.
+        _, ink = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+        count, labels, stats, _ = cv2.connectedComponentsWithStats(ink, 8)
+        for i in range(1, count):
+            if stats[i, cv2.CC_STAT_AREA] < 7:
+                ink[labels == i] = 0
+        gray = 255 - ink
     return Image.fromarray(gray)
 
 
@@ -54,7 +82,7 @@ class OCR:
             available = set(pytesseract.get_languages(config=""))
             if not set(self.settings.ocr_langs.split("+")) <= available:
                 raise ServiceError("Required Tesseract languages are unavailable")
-            prepared = preprocess(image)
+            prepared = preprocess(image, clean=self.settings.ocr_preprocess == "clean")
             try:
                 data = pytesseract.image_to_data(
                     prepared, lang=self.settings.ocr_langs,
