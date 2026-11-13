@@ -162,7 +162,7 @@ def parse_rows(rows: list[ReceiptRow]) -> dict[str,Reading]:
             if total:
                 # Resolve only between values actually read from the TOTAL row.
                 # Never replace a printed total by the arithmetic sum of items.
-                observed = [(value,total_score)]
+                observed = [(value,total_score)] if full_numbers else []
                 for reading in (row.number,row.latin):
                     found = re.findall(r"(?<![\d.])\d+\.\d+(?![\d.])",digits(str(reading.value or "")))
                     parsed = amount(found[-1]) if found else number_reading(reading)

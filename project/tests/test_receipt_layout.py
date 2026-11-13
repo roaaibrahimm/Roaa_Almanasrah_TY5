@@ -57,3 +57,10 @@ def test_total_disagreement_uses_observed_values_and_reduces_confidence():
     result = parse_rows([source])
     assert result["total_amount"].value == 17.06
     assert result["total_amount"].score < source.latin.score
+
+
+def test_missing_total_text_does_not_count_numeric_crop_twice():
+    source = row("TOTAL JOD","17.060",latin="17.660")
+    result = parse_rows([source])
+    assert result["total_amount"].value == 17.66
+    assert result["total_amount"].score < source.latin.score
