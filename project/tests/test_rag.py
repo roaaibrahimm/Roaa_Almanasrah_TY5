@@ -90,3 +90,11 @@ def test_long_context_keeps_question_at_end_and_is_bounded():
         def retrieve(self, *args):
             return [{"text": "سياسة " * 250, "effective_date": "2026-01-01"} for _ in range(20)]
     assert Answerer(FakeRetriever()).ask("What is the deadline?", "call_agent").abstained
+
+
+def test_equivalent_amount_precision_and_phone_grouping_are_supported():
+    chunks = [{"text": "Fee JOD 12.750. Phone 03 555 0101.", "file": "x.pdf", "page": 1}]
+    result = validate_answer("Fee?", {"answer": "JOD 12.75", "abstained": False, "sources": [1]}, chunks)
+    assert not result.abstained
+    assert not validate_answer("Phone?", {"answer": "035550101", "abstained": False, "sources": [1]}, chunks).abstained
+    assert validate_answer("Fee?", {"answer": "JOD 12.76", "abstained": False, "sources": [1]}, chunks).abstained

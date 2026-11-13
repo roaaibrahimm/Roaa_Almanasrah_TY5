@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+from decimal import Decimal
 
 from app.core import ServiceError
 from app.models import AskResponse, Citation
@@ -57,9 +58,15 @@ def validate_answer(question: str, result: dict, chunks: list[dict]) -> AskRespo
         return refusal(question)
     # Reject unsupported numeric claims, allowing formatting and Arabic digit differences.
     def numbers(text: str) -> set[str]:
-        return {v.lstrip("0") or "0" for v in re.findall(r"\d+", normalize(text).replace(",", ""))}
-    if not numbers(answer) <= numbers("\n".join(c["text"] for c in used)):
-        return refusal(question)
+        raw = normalize(text).replace(",", "")
+        return {str(Decimal(v).normalize()) for v in re.findall(r"\d+(?:\.\d+)?", raw)}
+    source_text = "\n".join(c["text"] for c in used)
+    missing = numbers(answer) - numbers(source_text)
+    compact_source = re.sub(r"\D", "", normalize(source_text))
+    for value in missing:
+        # A phone/identifier may be printed with spaces but returned compactly.
+        if len(value) < 6 or not value.isdigit() or value not in compact_source:
+            return refusal(question)
     citations = []
     for chunk in used:
         citation = Citation(file=chunk["file"], page=chunk["page"])
