@@ -7,8 +7,8 @@ is not.*
 
 | Date | Tool (name, model) | What I asked (short) | What I used (files / functions) | What I changed or checked myself |
 |---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| 2026-11-13 | OpenAI Codex (GPT-6 agent; exact backend not exposed) | Implement and verify TY5-17 under the user's updated AI permission | Final project audit, core configuration, Ollama adapter, privacy-safe API errors and tests | Automated tests run by the agent; human review and personal explanation remain pending |
 
-Parts written without any AI help: TODO (for example retrieval, refusal rule, role filter).
+AI assistance applies to the final project only. No completed assignment was edited. The user explicitly reports that the instructor extended the deadline and permits AI-assisted development; historical timetable restrictions are not applied.
 
-Statement: I can explain and modify every file in `project/`. Signed: TODO (name, date)
+Human authorship attestation/signature is pending the owner's review. The agent cannot sign or claim the owner's understanding on their behalf.

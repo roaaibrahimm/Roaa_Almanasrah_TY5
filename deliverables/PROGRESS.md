@@ -1,0 +1,19 @@
+# Implementation evidence
+
+## Repository audit — 2026-11-13
+
+Starting commit: `962afce`. Pre-existing modified `project/README.md` is the installed client-pack README; preserve its content. Untracked assignment transcripts and root scratch files are unrelated and excluded from all staging. No applicable AGENTS.md was found. Assignments and official harness are read-only references. No push or submission tags are authorized.
+
+Read the root/project/data/config/schema/eval READMEs, API contract and OpenAPI, all application files and tests, client JSON configurations and schemas, Set A and extraction labels, Docker/environment/requirements/setup scripts, every deliverables template, and official harness runner/scorers/contract/tests. The brief was found at `C:/Users/JCC/Desktop/BRIEF_TY5-17.docx`; Phase5_Day1–4_Slides.pdf are beside it. Historical schedules/AI restrictions in starter templates are superseded by the user's current instructions. No Set B or live change request has been provided.
+
+The initial application has only liveness and JSON error handlers: seven other required endpoints return 501. Baseline deterministic tests: `.venv-1/Scripts/python.exe -m pytest project/tests -q` — 4 passed. All 17 original company documents and all 10 labelled extraction inputs exist. Two PDFs have no text layer (internal Arabic notice and supervisor memo); the customer JPG is also an OCR input. Inspected their rendered pages and the actual extraction images. Arabic PDF layout-mode extraction reverses reading order; ordinary pypdf extraction yields logical Arabic. Original documents, schemas, questions and labels are unchanged.
+
+Hardware (actual): Windows, Intel Core i7-12700H, 14 physical/20 logical cores, 34,071,896,064 bytes physical RAM. Intel Arc A370M and Iris Xe exist; application inference explicitly requests CPU (`num_gpu=0`). This is above the client 8 GB Tier B constraint; no claim of an 8 GB machine benchmark. Python available in the existing venv is 3.13.0; delivered Docker uses 3.11. Qdrant server 1.19.2 is available; Docker engine 29.9.2/Desktop 4.96.3. Native Tesseract was not found. Ollama needed a background `serve` process and now responds. All four candidate models are already downloaded. Package installation needed approved network access; `.venv-1` now contains the pinned starter dependencies.
+
+Milestones: foundation → loaders/OCR/index → grounded RAG/security/recency → complete baseline → extraction and durable human approval → controlled retrieval/model experiments → Compose and clean-checkout verification → evidence-based deliverables and final review. Risks: OCR digits/checkboxes, CPU latency, partial amendments, exact table/page citations, no authenticated human identity in the fixed contract, currency conflict (brief says JOD, source schemas/labels permit USD).
+
+## Foundation
+
+Implementation `b4b26e0`: environment limits, validated client config/schemas, deny unknown roles, safe local Ollama adapter with connection/read timeouts and CPU options, aggregate request/error/latency counters, privacy-safe validation errors and access logs, fast liveness independent of model services. Seeded the original client inputs unchanged for reproducible clean clones. Ollama endpoints follow the primary [chat](https://docs.ollama.com/api/chat) and [embedding](https://docs.ollama.com/api/embed) API documentation.
+
+Verification: `.venv-1/Scripts/python.exe -m pytest project/tests -q` — **10 passed**, including liveness with a dependency that fails if called, safe dependency failure, denied unknown roles, config bounds, metrics and validation privacy. No quality/performance improvement is claimed yet. Qdrant indexing, OCR and action persistence will be verified with their respective milestones. Health remains liveness; startup validates configuration but never loads models.
