@@ -7,7 +7,7 @@ from app.core import ClientConfig
 from app.infrastructure.store import Store
 from app.ingestion.chunking import chunk_pages, split_text
 from app.ingestion.loaders import Page, load, needs_ocr
-from app.ingestion.ocr import OCRResult
+from app.ingestion.ocr import OCRResult, preprocess
 from app.ingestion.pipeline import Ingestion
 from app.text import normalize
 
@@ -19,6 +19,17 @@ class FakeModels:
 
 def test_normalization_keeps_source_digits():
     assert normalize("إجــازَة ١٢۳") == "اجازه 123"
+
+
+def test_deskew_accepts_opencv_line_shapes(monkeypatch):
+    import cv2
+    import numpy as np
+    for shape in ((1, 4), (1, 1, 4)):
+        lines = np.array([0, 3, 80, 3], dtype=np.int32).reshape(shape)
+        monkeypatch.setattr(cv2, "HoughLinesP", lambda *a, **kw: lines)
+        with Image.new("RGB", (100, 100), "white") as source:
+            with preprocess(source) as result:
+                assert result.size == (100, 100)
 
 
 def test_chunks_preserve_pages_and_stable_ids():

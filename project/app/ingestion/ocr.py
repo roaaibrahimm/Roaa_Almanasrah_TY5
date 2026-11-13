@@ -31,7 +31,7 @@ def preprocess(image: Image.Image) -> Image.Image:
                             minLineLength=gray.shape[1] // 4, maxLineGap=30)
     angles = []
     if lines is not None:
-        for x1, y1, x2, y2 in lines[:, 0]:
+        for x1, y1, x2, y2 in lines.reshape(-1, 4):
             angle = np.degrees(np.arctan2(y2 - y1, x2 - x1))
             if abs(angle) < 12:
                 angles.append(angle)
