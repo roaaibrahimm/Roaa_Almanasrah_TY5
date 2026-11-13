@@ -51,3 +51,7 @@ Verification: `.venv-1/Scripts/python.exe -m pytest project/tests tools/harness/
 ## Baseline diagnosis and OCR repair
 
 The completed baseline is preserved in reports/set_a_baseline. Its poor results are recorded in EVALUATION.md without excluding failures. Actual per-file status is 14 ready/3 failed (17 finished was initially misread as 17 ready in a progress message and immediately corrected). Direct container traceback identifies the N×4 OpenCV line array shape. Fix `b2beb40`; targeted ingestion suite **7 passed**, including both old/new Hough shapes. Retained the fix. No quality recovery is claimed until the repaired runtime is evaluated. New OCR bug demonstrates why fake OCR tests alone cannot certify R1/R3.
+
+## Bounded generation repair
+
+Implementation `227b0d4`: direct model inspection showed a correct pickup answer accompanied by copied quotes from every context source; unused fabricated/truncated auxiliary quotes caused the whole response to be rejected. Limit sources to two and each quote to 240 characters, explicitly ask for the shortest supporting phrase. Discard invalid auxiliary references and require at least one independently verified source; all numeric answer tokens must still occur in the verified sources. No invalid citation is returned. Targeted RAG tests **7 passed**, including preservation of verified support despite an invalid extra citation. Full quality/latency comparison pending. OCR-only integration run uses the previous generation code to isolate the OCR repair's effect.
