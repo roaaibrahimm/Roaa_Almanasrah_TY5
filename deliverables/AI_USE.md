@@ -17,3 +17,9 @@ Completion work also used AI assistance for source-grounding repairs, geometric
 receipt parsing, conservative OCR fusion, isolated Windows test execution, and
 container-memory verification tooling. Every measured claim is linked to local
 reports; neither Set B outcomes nor human/client responses were generated.
+
+2026-11-14 Phase2: Codex audited the actual81abd44 state, reproduced a fresh full
+baseline, traced multilingual/OCR failures, added private diagnostic tools and
+synthetic grounding/security tests, rejected full-query translation after a full
+regression, and implemented d25cf22 bilingual printed-fact alignment. Measurements
+and remaining work are in PHASE2_PROGRESS.md. Human review remains pending.

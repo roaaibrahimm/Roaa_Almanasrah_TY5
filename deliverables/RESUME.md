@@ -1,5 +1,11 @@
 # Shutdown checkpoint / next session
 
+PHASE2 IS IN PROGRESS as of14 November2026. Read PHASE2_PROGRESS.md and current
+git status first; the older shutdown checkpoint below is historical. Local RAG
+code d25cf22 has139 passing tests and27/27 full development QA, while extraction
+review improvements and final full deployment/resource verification remain.
+Never push/tag. Preserve the existing untracked Arabic work reports/scratch files.
+
 All work is saved on disk and in local Git commits. NEVER push or create tags.
 Do not modify assignments, the official harness, client inputs, schemas or labels.
 Preserve the owner's unrelated untracked scratch files.

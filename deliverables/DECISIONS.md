@@ -1,5 +1,30 @@
 # Engineering decision log
 
+## Phase 2 D10 — bilingual numeric-fact alignment (2026-11-14)
+
+Implementation d25cf22, KEEP after all31 QA items:27/27 correct answer/citation,
+3/3 cross-language,4/4 refusals, zero leaks/errors; p9512.422s.139 tests pass.
+Fresh prior baseline81abd44 was24/27 (historical release25/27 is retained).
+Reports: phase2_baseline_20261114, phase2_alignment_20261114 (REJECT),
+phase2_grounding_20261114. Extraction/agent full remeasurement remains pending.
+
+Full-query translation by the1.5b model regressed QA/refusals (23/27,3/4), and
+semantic sentence ranking still confused collection with delivery. Reject that
+runtime feature; its source snapshots and failed full reports are preserved.
+Select a bounded bilingual domain vocabulary over verbatim numeric source units,
+with explicit service/condition matching, coverage0.72, ambiguity margin0.12,
+one printed value and explicit units. Location constraints must match the source;
+only a missing location name may be transliterated locally (40-token bound).
+No client values, names, filenames, question IDs or labels are production rules.
+
+The source scan reuses authorized_chunks: role categories, current metadata,
+effective dates, supersession/amendments and ready state are applied identically.
+Existing deterministic lookups stay first; unsupported/ambiguous requests retain
+the previous generation/refusal path. Default FACT_ALIGNMENT=bilingual; off is
+available for controlled comparison. No additional model, embedding index or
+dependency. Scope is Arabic/English shipping concepts, not general translation;
+development scores do not certify unseen SetB or arbitrary new entities.
+
 Additional resource decision: keep default host Ollama and offer the isolated CPU
 profile. Whole stack passed5.5 GiB limits, peak sum3.3206 GiB, no swap/OOM/restarts,
 23/27 grounded QA and78/90 fields. Exact image pinned in reports/cpu_envelope;

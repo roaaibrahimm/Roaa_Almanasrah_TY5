@@ -1,5 +1,24 @@
 # Set A development evaluation
 
+## Phase 2 fresh measurements — 14 November 2026, work ongoing
+
+Starting HEAD81abd44, local branch main. Fresh unchanged full baseline on isolated
+8003:24/27 answers/citations,0/3 cross-language,4/4 refusals,78/90 fields,
+6/6 agent, zero leaks/errors/contracts. Ask p9512.228s, extract p959.149s;
+131 tests passed. reports/phase2_baseline_20261114. This is distinct from the
+historical25/27 release recorded below; one generated answer varies.
+
+Rejected full-query translation/interleaved retrieval:23/27 QA,3/4 refusals,
+78/90 fields,6/6 agent, zero leaks; ask p9517.919s.
+reports/phase2_alignment_20261114 retains its raw report and experimental sources.
+
+Accepted d25cf22 bilingual printed numeric-fact alignment: full31-question QA-only
+run27/27 answers/citations,3/3 cross-language,4/4 refusals, zero leaks/errors/
+timeouts/contracts; p50/p95/max0.255/12.422/12.493s,67.9s total.
+reports/phase2_grounding_20261114.139 tests pass in9.44s.
+This report does not remeasure extraction or actions. Final complete clean-clone
+and CPU-envelope measurements follow; do not present this as completed Phase2.
+
 **CPU memory envelope completed:** the whole isolated stack passed5.5 GiB hard
 limits, no swap/OOM/restarts/GPU, kernel peak sum3.3206 GiB. Full capped run23/27
 grounded QA,78/90 fields,4/4 refusals,6/6 actions, zero errors/leaks; ask p95/max

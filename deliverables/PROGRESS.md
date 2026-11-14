@@ -1,5 +1,20 @@
 # Implementation evidence
 
+## Phase 2 current status — 2026-11-14
+
+Read PHASE2_PROGRESS.md first. Phase2 is ongoing; the shutdown checkpoint and
+earlier completion states below are historical. Fresh81abd44 baseline24/27 QA,
+78/90 fields,6/6 agent,131 tests. Preserved user untracked work and89 protected
+input hashes in reports/phase2_audit_20261114.
+
+Implementation d25cf22: private ranked RAG/extraction diagnostics and bounded
+bilingual numeric-fact grounding. Full QA27/27 answers/citations,3/3 cross-language,
+4/4 refusals, zero leaks/errors/contracts, p9512.422s;139 deterministic tests pass.
+Rejected full-query translation scored23/27 and3/4 refusal; source snapshots and
+full failed reports are preserved. No new model or remote processing is added.
+Extraction/review improvements and final full deployment/CPU verification remain.
+Only local commits; never push or tag. Existing services and volumes remain.
+
 Shutdown checkpoint: RESUME.md. All files/results are saved and committed locally
 before closing. CPU envelope completed: whole stack5.5 GiB hard limits, peak sum
 3.3206 GiB, no swap/OOM/restarts/GPU;23/27 grounded QA,78/90 fields,6/6 agent,
