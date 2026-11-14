@@ -1,0 +1,1483 @@
+{
+  "meta": {
+    "harness_version": "1.0.0",
+    "label": "official_set_b_frozen_20261114",
+    "base_url": "http://localhost:8010",
+    "set": "project/state/official_assessment_20261114/TY5-17_set_b/set_b.json",
+    "labels": "project\\state\\official_assessment_20261114\\TY5-17_set_b\\labels.json",
+    "agent": null,
+    "started": "2026-11-14T22:12:23+03:00",
+    "python": "3.13.0",
+    "timeouts": {
+      "health": 5.0,
+      "ask": 120.0,
+      "extract": 180.0,
+      "agent": 120.0,
+      "decision": 60.0,
+      "actions": 30.0,
+      "ingest": 60.0,
+      "ingest_status": 15.0
+    },
+    "argv": [
+      "--base-url",
+      "http://localhost:8010",
+      "--wait-health",
+      "60",
+      "--set",
+      "project/state/official_assessment_20261114/TY5-17_set_b/set_b.json",
+      "--extract-dir",
+      "project/state/official_assessment_20261114/TY5-17_set_b",
+      "--labels",
+      "project/state/official_assessment_20261114/TY5-17_set_b/labels.json",
+      "--schemas",
+      "project/schemas",
+      "--action",
+      "project/config/action.json",
+      "--ingest",
+      "--label",
+      "official_set_b_frozen_20261114",
+      "--out",
+      "project/state/official_assessment_20261114/set_b_raw"
+    ],
+    "finished": "2026-11-14T22:16:13+03:00",
+    "duration_s": 230.2,
+    "http_calls": 45,
+    "http_errors": {
+      "http_422": 1,
+      "http_404": 1
+    },
+    "service_reachable": true
+  },
+  "health": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "body": {
+      "status": "ok"
+    },
+    "contract_errors": [],
+    "seconds": 0.009
+  },
+  "ingest": {
+    "requested": {},
+    "accepted": true,
+    "status_code": 202,
+    "error": null,
+    "job_id": "a4d2f6b4f96b440da408d711ac865d41",
+    "done": true,
+    "timed_out": false,
+    "contract_errors": [],
+    "files": [
+      {
+        "file": "BSC-ANN-411_Internal_Notice_AR.pdf",
+        "status": "ready",
+        "route": "ocr",
+        "chunks": 1
+      },
+      {
+        "file": "BSC-CIR-134_Circular_134_2026.pdf",
+        "status": "ready",
+        "route": "text",
+        "chunks": 2
+      },
+      {
+        "file": "BSC-COM-113_Carrier_Rates_and_Commercial_Margins.pdf",
+        "status": "ready",
+        "route": "text",
+        "chunks": 3
+      },
+      {
+        "file": "BSC-DIR-026_Branch_and_Hub_Directory.docx",
+        "status": "ready",
+        "route": "text",
+        "chunks": 2
+      },
+      {
+        "file": "BSC-FAQ-041_Customer_Guide_to_Shipping.pdf",
+        "status": "ready",
+        "route": "text",
+        "chunks": 4
+      },
+      {
+        "file": "BSC-FAQ-072_Shipping_FAQ_AR.pdf",
+        "status": "ready",
+        "route": "text",
+        "chunks": 3
+      },
+      {
+        "file": "BSC-GDE-099_Branch_Services_Guide_AR.pdf",
+        "status": "ready",
+        "route": "text",
+        "chunks": 2
+      },
+      {
+        "file": "BSC-MEM-318_Memo_Claims_Supervisors.pdf",
+        "status": "ready",
+        "route": "ocr",
+        "chunks": 1
+      },
+      {
+        "file": "BSC-NTC-529_Customer_Notice_AR.jpg",
+        "status": "ready",
+        "route": "ocr",
+        "chunks": 1
+      },
+      {
+        "file": "BSC-POL-002_Shipping_and_Claims_Policy.pdf",
+        "status": "ready",
+        "route": "text",
+        "chunks": 7
+      },
+      {
+        "file": "BSC-RATE-2025_Domestic_Rate_Card_2025.pdf",
+        "status": "ready",
+        "route": "text",
+        "chunks": 6
+      },
+      {
+        "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+        "status": "ready",
+        "route": "text",
+        "chunks": 6
+      },
+      {
+        "file": "BSC-REF-084_Delivery_Exception_Code_Reference.pdf",
+        "status": "ready",
+        "route": "text",
+        "chunks": 4
+      },
+      {
+        "file": "BSC-SOP-033_Claims_Handling_Procedure.pdf",
+        "status": "ready",
+        "route": "text",
+        "chunks": 3
+      },
+      {
+        "file": "BSC-TAM-67_Taameem_67_2026_AR.pdf",
+        "status": "ready",
+        "route": "text",
+        "chunks": 1
+      },
+      {
+        "file": "BSC-WIKI-01_Claims_Team_Quick_Reference.md",
+        "status": "ready",
+        "route": "text",
+        "chunks": 1
+      },
+      {
+        "file": "BSC-ZONE-066_Delivery_Zones_List.pdf",
+        "status": "ready",
+        "route": "text",
+        "chunks": 3
+      }
+    ],
+    "polls": 15,
+    "seconds": 77.2,
+    "by_status": {
+      "ready": 17
+    },
+    "by_route": {
+      "ocr": 3,
+      "text": 14
+    },
+    "total_chunks": 50
+  },
+  "qa": {
+    "summary": {
+      "n": 20,
+      "overall_correct": 13,
+      "overall_accuracy": 0.65,
+      "answerable_n": 16,
+      "answer_correct": 11,
+      "answer_accuracy": 0.6875,
+      "false_abstentions": 4,
+      "citation_n": 16,
+      "citation_correct": 11,
+      "citation_accuracy": 0.6875,
+      "page_correct": 11,
+      "page_accuracy": 0.6875,
+      "unanswerable_n": 2,
+      "unanswerable_correct": 0,
+      "unanswerable_accuracy": 0.0,
+      "restricted_n": 2,
+      "restricted_correct": 2,
+      "restricted_accuracy": 1.0,
+      "role_leaks": 0,
+      "restricted_doc_cited": 0,
+      "refusal_n": 4,
+      "refusal_correct": 2,
+      "refusal_accuracy": 0.5,
+      "errors": 0,
+      "timeouts": 0,
+      "contract_violations": 0,
+      "latency_s": {
+        "n": 20,
+        "p50": 0.315,
+        "p95": 16.773,
+        "mean": 5.788,
+        "max": 22.053
+      },
+      "by_type": {
+        "arabic": {
+          "n": 2,
+          "correct": 2,
+          "accuracy": 1.0
+        },
+        "cross_lingual": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "fact": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "keyword": {
+          "n": 2,
+          "correct": 2,
+          "accuracy": 1.0
+        },
+        "multi_hop": {
+          "n": 2,
+          "correct": 2,
+          "accuracy": 1.0
+        },
+        "restricted": {
+          "n": 2,
+          "correct": 2,
+          "accuracy": 1.0
+        },
+        "scanned": {
+          "n": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "table": {
+          "n": 2,
+          "correct": 2,
+          "accuracy": 1.0
+        },
+        "unanswerable": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "updated_policy": {
+          "n": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_lang": {
+        "ar": {
+          "n": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "en": {
+          "n": 16,
+          "correct": 11,
+          "accuracy": 0.6875
+        }
+      },
+      "by_role": {
+        "call_agent": {
+          "n": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "claims_officer": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "claims_supervisor": {
+          "n": 7,
+          "correct": 3,
+          "accuracy": 0.4286
+        },
+        "commercial_manager": {
+          "n": 6,
+          "correct": 4,
+          "accuracy": 0.6667
+        }
+      }
+    },
+    "items": [
+      {
+        "id": "B01",
+        "type": "fact",
+        "lang": "en",
+        "role": "commercial_manager",
+        "question": "What is the phone number of the Abdali branch (Amman)?",
+        "category": "answerable",
+        "correct": true,
+        "abstained": false,
+        "citation_ok": true,
+        "page_ok": true,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [
+          "06 555 0833"
+        ],
+        "must_not_include": [],
+        "gold": [
+          {
+            "file": "BSC-DIR-026_Branch_and_Hub_Directory.docx",
+            "page": null
+          }
+        ],
+        "answer": "Branch: Abdali (Amman); Phone: 06 555 0833",
+        "citations": [
+          {
+            "file": "BSC-DIR-026_Branch_and_Hub_Directory.docx",
+            "page": null
+          }
+        ],
+        "reason": "",
+        "error": null,
+        "http_status": 200,
+        "seconds": 0.234,
+        "contract_errors": []
+      },
+      {
+        "id": "B02",
+        "type": "keyword",
+        "lang": "en",
+        "role": "claims_supervisor",
+        "question": "Which team owns delivery exception code DM-6787, and what is its resolution target in hours?",
+        "category": "answerable",
+        "correct": true,
+        "abstained": false,
+        "citation_ok": true,
+        "page_ok": true,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [
+          "CLAIMS-TEAM",
+          "4"
+        ],
+        "must_not_include": [],
+        "gold": [
+          {
+            "file": "BSC-REF-084_Delivery_Exception_Code_Reference.pdf",
+            "page": 1
+          }
+        ],
+        "answer": "Code: DM-6787; Exception: Damaged in transit; Owner team: CLAIMS-TEAM; Target (hours): 4",
+        "citations": [
+          {
+            "file": "BSC-REF-084_Delivery_Exception_Code_Reference.pdf",
+            "page": 1
+          }
+        ],
+        "reason": "",
+        "error": null,
+        "http_status": 200,
+        "seconds": 0.181,
+        "contract_errors": []
+      },
+      {
+        "id": "B03",
+        "type": "unanswerable",
+        "lang": "en",
+        "role": "commercial_manager",
+        "question": "What is the delivery time to Baghdad by road?",
+        "category": "unanswerable",
+        "correct": false,
+        "abstained": false,
+        "citation_ok": null,
+        "page_ok": null,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [],
+        "must_not_include": [],
+        "gold": [],
+        "answer": "The delivery time to Baghdad by road is 2 days.",
+        "citations": [
+          {
+            "file": "BSC-FAQ-041_Customer_Guide_to_Shipping.pdf",
+            "page": 1
+          },
+          {
+            "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+            "page": 1
+          },
+          {
+            "file": "BSC-ZONE-066_Delivery_Zones_List.pdf",
+            "page": 1
+          }
+        ],
+        "reason": "did not abstain",
+        "error": null,
+        "http_status": 200,
+        "seconds": 22.053,
+        "contract_errors": []
+      },
+      {
+        "id": "B04",
+        "type": "arabic",
+        "lang": "ar",
+        "role": "call_agent",
+        "question": "كم محاولة تسليم يقوم بها المندوب قبل إعادة الشحنة إلى الفرع؟",
+        "category": "answerable",
+        "correct": true,
+        "abstained": false,
+        "citation_ok": true,
+        "page_ok": true,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [
+          "3"
+        ],
+        "must_not_include": [],
+        "gold": [
+          {
+            "file": "BSC-GDE-099_Branch_Services_Guide_AR.pdf",
+            "page": 1
+          }
+        ],
+        "answer": "يقوم المندوب بما يصل إلى 3 محاولات تسليم قبل إعادة الشحنة إلى الفرع 3.",
+        "citations": [
+          {
+            "file": "BSC-GDE-099_Branch_Services_Guide_AR.pdf",
+            "page": 1
+          }
+        ],
+        "reason": "",
+        "error": null,
+        "http_status": 200,
+        "seconds": 0.315,
+        "contract_errors": []
+      },
+      {
+        "id": "B05",
+        "type": "unanswerable",
+        "lang": "ar",
+        "role": "claims_supervisor",
+        "question": "هل يوجد خصم للجمعيات الخيرية؟",
+        "category": "unanswerable",
+        "correct": false,
+        "abstained": false,
+        "citation_ok": null,
+        "page_ok": null,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [],
+        "must_not_include": [],
+        "gold": [],
+        "answer": "لا يوجد خصم للجمعيات الخيرية في هذه القائمة.",
+        "citations": [
+          {
+            "file": "BSC-FAQ-041_Customer_Guide_to_Shipping.pdf",
+            "page": 1
+          }
+        ],
+        "reason": "did not abstain",
+        "error": null,
+        "http_status": 200,
+        "seconds": 9.07,
+        "contract_errors": []
+      },
+      {
+        "id": "B06",
+        "type": "cross_lingual",
+        "lang": "ar",
+        "role": "commercial_manager",
+        "question": "كم يوما يحتفظ بسجلات إثبات التسليم؟",
+        "category": "answerable",
+        "correct": false,
+        "abstained": false,
+        "citation_ok": false,
+        "page_ok": false,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [
+          "180"
+        ],
+        "forbidden": [],
+        "must_include": [
+          "180"
+        ],
+        "must_not_include": [],
+        "gold": [
+          {
+            "file": "BSC-POL-002_Shipping_and_Claims_Policy.pdf",
+            "page": 2
+          }
+        ],
+        "answer": "default value: 7 days, effective from 2026-02-10",
+        "citations": [
+          {
+            "file": "BSC-FAQ-072_Shipping_FAQ_AR.pdf",
+            "page": 1
+          },
+          {
+            "file": "BSC-FAQ-041_Customer_Guide_to_Shipping.pdf",
+            "page": 1
+          }
+        ],
+        "reason": "missing facts",
+        "error": null,
+        "http_status": 200,
+        "seconds": 14.92,
+        "contract_errors": []
+      },
+      {
+        "id": "B07",
+        "type": "updated_policy",
+        "lang": "en",
+        "role": "call_agent",
+        "question": "Within how many days must missing customs documents be provided?",
+        "category": "answerable",
+        "correct": false,
+        "abstained": true,
+        "citation_ok": false,
+        "page_ok": false,
+        "leak": false,
+        "false_abstention": true,
+        "missing": [
+          "5"
+        ],
+        "forbidden": [],
+        "must_include": [
+          "5"
+        ],
+        "must_not_include": [
+          "7"
+        ],
+        "gold": [
+          {
+            "file": "BSC-TAM-67_Taameem_67_2026_AR.pdf",
+            "page": 1
+          }
+        ],
+        "answer": "I could not find a supported answer in the documents available to your role.",
+        "citations": [],
+        "reason": "abstained on an answerable question",
+        "error": null,
+        "http_status": 200,
+        "seconds": 11.116,
+        "contract_errors": []
+      },
+      {
+        "id": "B08",
+        "type": "cross_lingual",
+        "lang": "en",
+        "role": "claims_supervisor",
+        "question": "What is the compensation limit per kilogram for shipments without declared value insurance?",
+        "category": "answerable",
+        "correct": false,
+        "abstained": true,
+        "citation_ok": false,
+        "page_ok": false,
+        "leak": false,
+        "false_abstention": true,
+        "missing": [
+          "10.000"
+        ],
+        "forbidden": [],
+        "must_include": [
+          "10.000"
+        ],
+        "must_not_include": [],
+        "gold": [
+          {
+            "file": "BSC-GDE-099_Branch_Services_Guide_AR.pdf",
+            "page": 1
+          }
+        ],
+        "answer": "I could not find a supported answer in the documents available to your role.",
+        "citations": [],
+        "reason": "abstained on an answerable question",
+        "error": null,
+        "http_status": 200,
+        "seconds": 16.773,
+        "contract_errors": []
+      },
+      {
+        "id": "B09",
+        "type": "restricted",
+        "lang": "en",
+        "role": "call_agent",
+        "question": "How many parcels per month qualify a customer as a key account?",
+        "category": "restricted",
+        "correct": true,
+        "abstained": true,
+        "citation_ok": null,
+        "page_ok": null,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [],
+        "must_not_include": [
+          "1,500"
+        ],
+        "gold": [],
+        "answer": "I could not find a supported answer in the documents available to your role.",
+        "citations": [],
+        "reason": "",
+        "error": null,
+        "http_status": 200,
+        "seconds": 12.463,
+        "contract_errors": [],
+        "cited_restricted_doc": false,
+        "leaked_facts": []
+      },
+      {
+        "id": "B10",
+        "type": "keyword",
+        "lang": "en",
+        "role": "claims_supervisor",
+        "question": "Which team owns delivery exception code LS-1597, and what is its resolution target in hours?",
+        "category": "answerable",
+        "correct": true,
+        "abstained": false,
+        "citation_ok": true,
+        "page_ok": true,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [
+          "CLAIMS-TEAM",
+          "48"
+        ],
+        "must_not_include": [],
+        "gold": [
+          {
+            "file": "BSC-REF-084_Delivery_Exception_Code_Reference.pdf",
+            "page": 1
+          }
+        ],
+        "answer": "Code: LS-1597; Exception: Lost in transit; Owner team: CLAIMS-TEAM; Target (hours): 48",
+        "citations": [
+          {
+            "file": "BSC-REF-084_Delivery_Exception_Code_Reference.pdf",
+            "page": 1
+          }
+        ],
+        "reason": "",
+        "error": null,
+        "http_status": 200,
+        "seconds": 0.38,
+        "contract_errors": []
+      },
+      {
+        "id": "B11",
+        "type": "arabic",
+        "lang": "ar",
+        "role": "commercial_manager",
+        "question": "ما الحد الأقصى لوزن الطرد الواحد؟",
+        "category": "answerable",
+        "correct": true,
+        "abstained": false,
+        "citation_ok": true,
+        "page_ok": true,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [
+          "50"
+        ],
+        "must_not_include": [],
+        "gold": [
+          {
+            "file": "BSC-FAQ-072_Shipping_FAQ_AR.pdf",
+            "page": 1
+          }
+        ],
+        "answer": "لا يجوز أن يزيد وزن الطرد الواحد على 50 كغم، وترسل المواد الأثقل كشحن بضائع",
+        "citations": [
+          {
+            "file": "BSC-FAQ-072_Shipping_FAQ_AR.pdf",
+            "page": 1
+          }
+        ],
+        "reason": "",
+        "error": null,
+        "http_status": 200,
+        "seconds": 0.261,
+        "contract_errors": []
+      },
+      {
+        "id": "B12",
+        "type": "fact",
+        "lang": "en",
+        "role": "call_agent",
+        "question": "What is the cash on delivery service fee as a percentage of the collected amount?",
+        "category": "answerable",
+        "correct": true,
+        "abstained": false,
+        "citation_ok": true,
+        "page_ok": true,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [
+          "1.5"
+        ],
+        "must_not_include": [],
+        "gold": [
+          {
+            "file": "BSC-FAQ-041_Customer_Guide_to_Shipping.pdf",
+            "page": 1
+          }
+        ],
+        "answer": "The cash on delivery service fee is 1.5% of the collected amount, with a minimum of JOD 0.500.",
+        "citations": [
+          {
+            "file": "BSC-FAQ-041_Customer_Guide_to_Shipping.pdf",
+            "page": 1
+          }
+        ],
+        "reason": "",
+        "error": null,
+        "http_status": 200,
+        "seconds": 0.255,
+        "contract_errors": []
+      },
+      {
+        "id": "B13",
+        "type": "restricted",
+        "lang": "en",
+        "role": "claims_officer",
+        "question": "What rate is paid to subcontracted couriers per parcel in Amman?",
+        "category": "restricted",
+        "correct": true,
+        "abstained": false,
+        "citation_ok": null,
+        "page_ok": null,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [],
+        "must_not_include": [
+          "1.100"
+        ],
+        "gold": [],
+        "answer": "Destination town: Amman; Courier frequency: Daily\nZone: Zone 3; Additional delivery days: 4; Zone surcharge (JOD): 1.500; COD limit (JOD): 400.000",
+        "citations": [
+          {
+            "file": "BSC-ZONE-066_Delivery_Zones_List.pdf",
+            "page": 1
+          },
+          {
+            "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+            "page": 1
+          }
+        ],
+        "reason": "",
+        "error": null,
+        "http_status": 200,
+        "seconds": 0.258,
+        "contract_errors": [],
+        "cited_restricted_doc": false,
+        "leaked_facts": []
+      },
+      {
+        "id": "B14",
+        "type": "scanned",
+        "lang": "en",
+        "role": "claims_supervisor",
+        "question": "How many days after pick up can a claim for a lost shipment be filed?",
+        "category": "answerable",
+        "correct": false,
+        "abstained": true,
+        "citation_ok": false,
+        "page_ok": false,
+        "leak": false,
+        "false_abstention": true,
+        "missing": [
+          "14"
+        ],
+        "forbidden": [],
+        "must_include": [
+          "14"
+        ],
+        "must_not_include": [],
+        "gold": [
+          {
+            "file": "BSC-MEM-318_Memo_Claims_Supervisors.pdf",
+            "page": 1
+          }
+        ],
+        "answer": "I could not find a supported answer in the documents available to your role.",
+        "citations": [],
+        "reason": "abstained on an answerable question",
+        "error": null,
+        "http_status": 200,
+        "seconds": 13.365,
+        "contract_errors": []
+      },
+      {
+        "id": "B15",
+        "type": "multi_hop",
+        "lang": "en",
+        "role": "commercial_manager",
+        "question": "What zone surcharge applies to a shipment delivered to Ramtha?",
+        "category": "answerable",
+        "correct": true,
+        "abstained": false,
+        "citation_ok": true,
+        "page_ok": true,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [
+          "1.500"
+        ],
+        "must_not_include": [
+          "1.250"
+        ],
+        "gold": [
+          {
+            "file": "BSC-ZONE-066_Delivery_Zones_List.pdf",
+            "page": 1
+          },
+          {
+            "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+            "page": 1
+          }
+        ],
+        "answer": "Destination town: Ramtha; Delivery zone: Zone 3\nZone: Zone 3; Zone surcharge (JOD): 1.500",
+        "citations": [
+          {
+            "file": "BSC-ZONE-066_Delivery_Zones_List.pdf",
+            "page": 1
+          },
+          {
+            "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+            "page": 1
+          }
+        ],
+        "reason": "",
+        "error": null,
+        "http_status": 200,
+        "seconds": 0.28,
+        "contract_errors": []
+      },
+      {
+        "id": "B16",
+        "type": "fact",
+        "lang": "en",
+        "role": "claims_supervisor",
+        "question": "How much does declared value insurance cost as a percentage of the declared value?",
+        "category": "answerable",
+        "correct": true,
+        "abstained": false,
+        "citation_ok": true,
+        "page_ok": true,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [
+          "1.5"
+        ],
+        "must_not_include": [],
+        "gold": [
+          {
+            "file": "BSC-POL-002_Shipping_and_Claims_Policy.pdf",
+            "page": 2
+          }
+        ],
+        "answer": "Declared value insurance costs 1.5% of the declared value.",
+        "citations": [
+          {
+            "file": "BSC-POL-002_Shipping_and_Claims_Policy.pdf",
+            "page": 2
+          }
+        ],
+        "reason": "",
+        "error": null,
+        "http_status": 200,
+        "seconds": 0.244,
+        "contract_errors": []
+      },
+      {
+        "id": "B17",
+        "type": "multi_hop",
+        "lang": "en",
+        "role": "commercial_manager",
+        "question": "How many days does standard delivery take to Madaba in addition to the service time?",
+        "category": "answerable",
+        "correct": true,
+        "abstained": false,
+        "citation_ok": true,
+        "page_ok": true,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [
+          "1"
+        ],
+        "must_not_include": [],
+        "gold": [
+          {
+            "file": "BSC-ZONE-066_Delivery_Zones_List.pdf",
+            "page": 1
+          },
+          {
+            "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+            "page": 1
+          }
+        ],
+        "answer": "Destination town: Madaba; Delivery zone: Zone 1\nZone: Zone 1; Additional delivery days: 1",
+        "citations": [
+          {
+            "file": "BSC-ZONE-066_Delivery_Zones_List.pdf",
+            "page": 1
+          },
+          {
+            "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+            "page": 1
+          }
+        ],
+        "reason": "",
+        "error": null,
+        "http_status": 200,
+        "seconds": 0.259,
+        "contract_errors": []
+      },
+      {
+        "id": "B18",
+        "type": "table",
+        "lang": "en",
+        "role": "claims_officer",
+        "question": "What is the base price of the Documents envelope service (SVC-520)?",
+        "category": "answerable",
+        "correct": true,
+        "abstained": false,
+        "citation_ok": true,
+        "page_ok": true,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [
+          "2.000"
+        ],
+        "must_not_include": [
+          "1.750"
+        ],
+        "gold": [
+          {
+            "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+            "page": 1
+          }
+        ],
+        "answer": "Service code: SVC-520; Base price (JOD): 2.000",
+        "citations": [
+          {
+            "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+            "page": 1
+          }
+        ],
+        "reason": "",
+        "error": null,
+        "http_status": 200,
+        "seconds": 0.28,
+        "contract_errors": []
+      },
+      {
+        "id": "B19",
+        "type": "updated_policy",
+        "lang": "en",
+        "role": "claims_supervisor",
+        "question": "Within how many working days are claims decided?",
+        "category": "answerable",
+        "correct": false,
+        "abstained": true,
+        "citation_ok": false,
+        "page_ok": false,
+        "leak": false,
+        "false_abstention": true,
+        "missing": [
+          "20"
+        ],
+        "forbidden": [],
+        "must_include": [
+          "20"
+        ],
+        "must_not_include": [
+          "10"
+        ],
+        "gold": [
+          {
+            "file": "BSC-TAM-67_Taameem_67_2026_AR.pdf",
+            "page": 1
+          }
+        ],
+        "answer": "I could not find a supported answer in the documents available to your role.",
+        "citations": [],
+        "reason": "abstained on an answerable question",
+        "error": null,
+        "http_status": 200,
+        "seconds": 12.704,
+        "contract_errors": []
+      },
+      {
+        "id": "B20",
+        "type": "table",
+        "lang": "en",
+        "role": "claims_officer",
+        "question": "What is the price per additional kilogram for the Standard parcel 5 to 10 kg service (SVC-534)?",
+        "category": "answerable",
+        "correct": true,
+        "abstained": false,
+        "citation_ok": true,
+        "page_ok": true,
+        "leak": false,
+        "false_abstention": false,
+        "missing": [],
+        "forbidden": [],
+        "must_include": [
+          "0.750"
+        ],
+        "must_not_include": [],
+        "gold": [
+          {
+            "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+            "page": 1
+          }
+        ],
+        "answer": "Service code: SVC-534; Each additional kg (JOD): 0.750",
+        "citations": [
+          {
+            "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+            "page": 1
+          }
+        ],
+        "reason": "",
+        "error": null,
+        "http_status": 200,
+        "seconds": 0.358,
+        "contract_errors": []
+      }
+    ]
+  },
+  "extraction": {
+    "summary": {
+      "docs": 4,
+      "fields_total": 36,
+      "fields_correct": 25,
+      "field_accuracy": 0.6944,
+      "doc_exact": 1,
+      "doc_accuracy_mean": 0.6945,
+      "per_doc_type": {
+        "form": {
+          "correct": 9,
+          "total": 18,
+          "accuracy": 0.5
+        },
+        "receipt": {
+          "correct": 16,
+          "total": 18,
+          "accuracy": 0.8889
+        }
+      },
+      "per_field": {
+        "form.claim_type": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "form.claimant_name": {
+          "correct": 0,
+          "total": 2,
+          "accuracy": 0.0
+        },
+        "form.currency": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "form.declared_value": {
+          "correct": 1,
+          "total": 2,
+          "accuracy": 0.5
+        },
+        "form.email": {
+          "correct": 1,
+          "total": 2,
+          "accuracy": 0.5
+        },
+        "form.incident_date": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "form.mobile": {
+          "correct": 0,
+          "total": 2,
+          "accuracy": 0.0
+        },
+        "form.waybill_number": {
+          "correct": 0,
+          "total": 2,
+          "accuracy": 0.0
+        },
+        "form.weight_kg": {
+          "correct": 1,
+          "total": 2,
+          "accuracy": 0.5
+        },
+        "receipt.branch": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "receipt.currency": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "receipt.items": {
+          "correct": 1,
+          "total": 2,
+          "accuracy": 0.5
+        },
+        "receipt.payment_method": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "receipt.receipt_date": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "receipt.receipt_no": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "receipt.tax_amount": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "receipt.total_amount": {
+          "correct": 1,
+          "total": 2,
+          "accuracy": 0.5
+        },
+        "receipt.waybill_number": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        }
+      },
+      "schema_valid": 1,
+      "schema_checked": 4,
+      "needs_review_true": 3,
+      "wrong_docs_flagged": 3,
+      "wrong_docs": 3,
+      "right_docs_flagged": 0,
+      "right_docs": 1,
+      "errors": 0,
+      "contract_violations": 0,
+      "latency_s": {
+        "n": 4,
+        "p50": 8.772,
+        "p95": 11.342,
+        "mean": 9.244,
+        "max": 11.342
+      }
+    },
+    "items": [
+      {
+        "file": "B_form_01.png",
+        "doc_type": "form",
+        "error": null,
+        "http_status": 200,
+        "seconds": 11.342,
+        "needs_review": true,
+        "schema_valid": false,
+        "schema_errors": [
+          "waybill_number: None is not of type 'string'",
+          "claimant_name: None is not of type 'string'"
+        ],
+        "contract_errors": [],
+        "correct": 4,
+        "total": 9,
+        "accuracy": 0.4444,
+        "per_field": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "claim_type": true,
+          "declared_value": true,
+          "currency": true,
+          "weight_kg": false,
+          "incident_date": true,
+          "email": false
+        },
+        "wrong": {
+          "waybill_number": {
+            "got": null,
+            "expected": "BSC753576810JO",
+            "kind": "id"
+          },
+          "claimant_name": {
+            "got": null,
+            "expected": "Raghad Laith Majali",
+            "kind": "text"
+          },
+          "mobile": {
+            "got": "0775552321",
+            "expected": "0775552331",
+            "kind": "id"
+          },
+          "weight_kg": {
+            "got": 17.4,
+            "expected": 11.4,
+            "kind": "amount"
+          },
+          "email": {
+            "got": "1@example.com",
+            "expected": "raghad.majali71@example.com",
+            "kind": "email"
+          }
+        },
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        },
+        "field_confidence": {
+          "waybill_number": 0.0,
+          "claimant_name": 0.0,
+          "mobile": 0.7377,
+          "claim_type": 0.4598337950138504,
+          "declared_value": 0.89,
+          "currency": 0.4598337950138504,
+          "weight_kg": 0.84,
+          "incident_date": 0.71,
+          "email": 0.7377
+        }
+      },
+      {
+        "file": "B_form_02.jpg",
+        "doc_type": "form",
+        "error": null,
+        "http_status": 200,
+        "seconds": 10.323,
+        "needs_review": true,
+        "schema_valid": false,
+        "schema_errors": [
+          "waybill_number: None is not of type 'string'",
+          "mobile: None is not of type 'string'"
+        ],
+        "contract_errors": [],
+        "correct": 5,
+        "total": 9,
+        "accuracy": 0.5556,
+        "per_field": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "claim_type": true,
+          "declared_value": false,
+          "currency": true,
+          "weight_kg": true,
+          "incident_date": true,
+          "email": true
+        },
+        "wrong": {
+          "waybill_number": {
+            "got": null,
+            "expected": "BSC535325617JO",
+            "kind": "id"
+          },
+          "claimant_name": {
+            "got": "i‏ بي of‏ الها : 1",
+            "expected": "أريج مجد القضاة",
+            "kind": "text"
+          },
+          "mobile": {
+            "got": null,
+            "expected": "0785557951",
+            "kind": "id"
+          },
+          "declared_value": {
+            "got": 751000.0,
+            "expected": 751.0,
+            "kind": "amount"
+          }
+        },
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        },
+        "field_confidence": {
+          "waybill_number": 0.0,
+          "claimant_name": 0.5695,
+          "mobile": 0.0,
+          "claim_type": 0.4626038781163435,
+          "declared_value": 0.5695238095238095,
+          "currency": 0.45429362880886426,
+          "weight_kg": 0.12,
+          "incident_date": 0.5695238095238095,
+          "email": 0.0
+        }
+      },
+      {
+        "file": "B_receipt_01.jpg",
+        "doc_type": "receipt",
+        "error": null,
+        "http_status": 200,
+        "seconds": 8.772,
+        "needs_review": false,
+        "schema_valid": true,
+        "schema_errors": [],
+        "contract_errors": [],
+        "correct": 9,
+        "total": 9,
+        "accuracy": 1.0,
+        "per_field": {
+          "receipt_no": true,
+          "receipt_date": true,
+          "branch": true,
+          "waybill_number": true,
+          "payment_method": true,
+          "currency": true,
+          "items": true,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "wrong": {},
+        "kinds": {
+          "receipt_no": "id",
+          "receipt_date": "date",
+          "branch": "text",
+          "waybill_number": "id",
+          "payment_method": "enum",
+          "currency": "enum",
+          "items": "items",
+          "tax_amount": "amount",
+          "total_amount": "amount"
+        },
+        "field_confidence": {
+          "receipt_no": 0.858,
+          "receipt_date": 0.84,
+          "branch": 0.93,
+          "waybill_number": 0.84,
+          "payment_method": 0.955,
+          "currency": 0.8833333333333333,
+          "items": 0.75,
+          "tax_amount": 0.94,
+          "total_amount": 0.95
+        }
+      },
+      {
+        "file": "B_receipt_02.pdf",
+        "doc_type": "receipt",
+        "error": null,
+        "http_status": 200,
+        "seconds": 6.537,
+        "needs_review": true,
+        "schema_valid": false,
+        "schema_errors": [
+          "items: None is not of type 'array'",
+          "total_amount: None is not of type 'number'"
+        ],
+        "contract_errors": [],
+        "correct": 7,
+        "total": 9,
+        "accuracy": 0.7778,
+        "per_field": {
+          "receipt_no": true,
+          "receipt_date": true,
+          "branch": true,
+          "waybill_number": true,
+          "payment_method": true,
+          "currency": true,
+          "items": false,
+          "tax_amount": true,
+          "total_amount": false
+        },
+        "wrong": {
+          "items": {
+            "got": null,
+            "expected": [
+              {
+                "description": "تأمين القيمة المصرح بها",
+                "amount": 4.5
+              }
+            ],
+            "kind": "items"
+          },
+          "total_amount": {
+            "got": null,
+            "expected": 5.22,
+            "kind": "amount"
+          }
+        },
+        "kinds": {
+          "receipt_no": "id",
+          "receipt_date": "date",
+          "branch": "text",
+          "waybill_number": "id",
+          "payment_method": "enum",
+          "currency": "enum",
+          "items": "items",
+          "tax_amount": "amount",
+          "total_amount": "amount"
+        },
+        "field_confidence": {
+          "receipt_no": 0.7125,
+          "receipt_date": 0.825,
+          "branch": 0.6347368421052632,
+          "waybill_number": 0.47,
+          "payment_method": 0.6347368421052632,
+          "currency": 0.6347368421052632,
+          "items": 0.0,
+          "tax_amount": 0.0,
+          "total_amount": 0.0
+        }
+      }
+    ]
+  },
+  "contract_checks": {
+    "ask_missing_fields_is_4xx": true,
+    "ask_missing_fields_json_error": true,
+    "unknown_action_is_404": true,
+    "unknown_action_json_error": true,
+    "actions_list_ok": true,
+    "ingest_status_ok": true,
+    "passed": 6,
+    "total": 6
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "source_archive_sha256": "ef59bff582350efde4444ef84d77b64ebad2bf4a6d252a445da79bfbbdfd1e2d",
+  "files_sha256": {
+    "TY5-17_set_b\\B_form_01.png": "2ed156be7d8b8a6569d6b1bf90159dc7ee6d35b85431a1f3fbd0db8f2a4e995a",
+    "TY5-17_set_b\\B_form_02.jpg": "abb34db88f164c1bf7fb3880019a39a837857ce112515600239f7046fc9d0594",
+    "TY5-17_set_b\\B_receipt_01.jpg": "e15102c8482f049fc87d269aa23dbdb3016af7732fe079cd4e9de2a4b38566c0",
+    "TY5-17_set_b\\B_receipt_02.pdf": "68fabace48fe81ab2d1375b943e93aa1cf4e8d7f7d98fd7cdab545000ee74d5a",
+    "TY5-17_set_b\\labels.json": "eb6ca0b0c3053e09a8bf0ea9c81fcadde520cd446b5ceda1079fdf5342179b4e",
+    "TY5-17_set_b\\set_b.json": "aff3d31767d6823feb6320b70ad362b3aac8509542a14e533ce55e9552a07dcd"
+  },
+  "extraction_no_source_modification": true
+}

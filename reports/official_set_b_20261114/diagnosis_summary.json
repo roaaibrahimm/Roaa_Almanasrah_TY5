@@ -1,0 +1,355 @@
+{
+  "replay_not_original_prompt": true,
+  "qa": [
+    {
+      "id": "B03",
+      "gold_page_raw_ranks": [],
+      "gold_selected_positions": [],
+      "gold_in_model_context_replay": false,
+      "support_excerpts": [],
+      "direct_lookups_all_none": true
+    },
+    {
+      "id": "B05",
+      "gold_page_raw_ranks": [],
+      "gold_selected_positions": [],
+      "gold_in_model_context_replay": false,
+      "support_excerpts": [],
+      "direct_lookups_all_none": true
+    },
+    {
+      "id": "B06",
+      "gold_page_raw_ranks": [
+        10,
+        29,
+        50
+      ],
+      "gold_selected_positions": [],
+      "gold_in_model_context_replay": false,
+      "support_excerpts": [
+        "ent.\n6.2 Proof of delivery records (signature and photo) are kept for 180 days.\n6.3 Changing the delivery address after pick up costs JOD 1.000 within the same city.\n\n7. Cash on deliv"
+      ],
+      "direct_lookups_all_none": true
+    },
+    {
+      "id": "B07",
+      "gold_page_raw_ranks": [
+        2
+      ],
+      "gold_selected_positions": [
+        2
+      ],
+      "gold_in_model_context_replay": true,
+      "support_excerpts": [
+        "لشحنات الدولية ليصبح كما يلي: يجب تقديم\nالوثائق الجمركية الناقصة خلال 5 أيام وإلا تعاد الشحنة\nتبقى جميع الأحكام الأخرى سارية دون تغيير. وللاستفسار يرجى التواصل مع دائرة خدمة العملاء"
+      ],
+      "direct_lookups_all_none": true
+    },
+    {
+      "id": "B08",
+      "gold_page_raw_ranks": [
+        18
+      ],
+      "gold_selected_positions": [],
+      "gold_in_model_context_replay": false,
+      "support_excerpts": [
+        ".\nفي حال عدم التأمين على القيمة المصرح بها، يكون التعويض محدودا بمبلغ 10.000 دينار عن كل كيلوغرام من الشحنة\nإذا تأخر تسليم الشحنة السريعة بسبب خطأ من الشركة، يعاد 25 من رسوم الشحن%\n4. ال"
+      ],
+      "direct_lookups_all_none": true
+    },
+    {
+      "id": "B14",
+      "gold_page_raw_ranks": [
+        1
+      ],
+      "gold_selected_positions": [
+        1
+      ],
+      "gold_in_model_context_replay": true,
+      "support_excerpts": [
+        "ivided by 5000. ‘ 5\n2. م‎ claim.for a lost shipment may be filed from 14 days after the pick up date.\n3. Complaints are resolved within 7 working days. * | : :\nPlease brief your team"
+      ],
+      "direct_lookups_all_none": true
+    },
+    {
+      "id": "B19",
+      "gold_page_raw_ranks": [
+        7
+      ],
+      "gold_selected_positions": [
+        7
+      ],
+      "gold_in_model_context_replay": false,
+      "support_excerpts": [
+        "دل البند4.3 من الإجراءBSC-SOP-033 ليصبح كما يلي: يبت في المطالبات خلال20 يوم عمل من استلام الملف\nالمكتمل.\n2 )يعدل الجواب الوارد في دليل الأسئلة الشائعةBSC-FAQ-072 بخصوص الشحنات الدول"
+      ],
+      "direct_lookups_all_none": true
+    }
+  ],
+  "extraction_replay": {
+    "B_form_01.png": {
+      "kind": "separate private diagnostic repeat; original scored response remains report.json",
+      "page_ocr": "j Bareed Al-Shamal Couriers p ١ 5\nDamage or Loss Claim Form\n. Form BSC-FRM-CL5 Please write clearly in block letters | :\n1. Waybill number: ٠ 2 9 85C253576810]0 5 ا‎ ٠.\n2. Claimant name: Raghad CLaith Majali 8\n3. Mobile 3 0775552321.\n4. Claim type: 1 | Damage Oo Loss oO Delay DoMissing items\n5. Declared value: ٠ 870.000 5 .\n6. Currency: 05 JOD o USD 1\n7. Weight (kg): 11.4\n8. Date of incident: 13, /01 /2.026 1\n9, E-mail:. : raghad.majali? 1 @example.com :\n١ confirm that the Information above ls correct and completa:\nSignature: ل د‎ . ٠\n3 Fictional organisation, for training only.",
+      "layout": {
+        "claim_type": {
+          "value": "damage",
+          "score": 0.4598337950138504,
+          "confirmations": 1
+        },
+        "currency": {
+          "value": "JOD",
+          "score": 0.4598337950138504,
+          "confirmations": 1
+        },
+        "waybill_number": {
+          "value": "BSCH53576870J0",
+          "score": 0.0,
+          "confirmations": 1
+        },
+        "claimant_name": {
+          "value": "Raghad Laith Majali ae",
+          "score": 0.6,
+          "confirmations": 1
+        },
+        "mobile": {
+          "value": "0775552337",
+          "score": 0.52,
+          "confirmations": 1
+        },
+        "declared_value": {
+          "value": "870.000",
+          "score": 0.89,
+          "confirmations": 1
+        },
+        "weight_kg": {
+          "value": "17.4",
+          "score": 0.84,
+          "confirmations": 1
+        },
+        "incident_date": {
+          "value": "13/09/2026",
+          "score": 0.71,
+          "confirmations": 1
+        },
+        "email": {
+          "value": "raghad.majali?1@example.com",
+          "score": 0.715,
+          "confirmations": 1
+        }
+      },
+      "result_fields": {
+        "waybill_number": null,
+        "claimant_name": null,
+        "mobile": "0775552321",
+        "claim_type": "damage",
+        "declared_value": 870.0,
+        "currency": "JOD",
+        "weight_kg": 17.4,
+        "incident_date": "2026-09-13",
+        "email": "1@example.com"
+      },
+      "review_reasons": {
+        "missing_required": [
+          "claimant_name",
+          "waybill_number"
+        ],
+        "invalid_schema": [
+          "claimant_name",
+          "waybill_number"
+        ],
+        "inconsistent_arithmetic": [],
+        "weak_evidence": [
+          "claim_type",
+          "claimant_name",
+          "currency",
+          "waybill_number"
+        ],
+        "currency_policy": [],
+        "conflicting_candidates": [
+          "email",
+          "weight_kg"
+        ]
+      },
+      "receipt_numeric_views": []
+    },
+    "B_form_02.jpg": {
+      "kind": "separate private diagnostic repeat; original scored response remains report.json",
+      "page_ocr": "بريد الشمال للتوصيل 0 1\n.. 'تموذج مطالبة تلف أو فقدان ; :\nرقم بوايصة BSCS535325617I0 se‏\n2. اسم المطالب: i‏ بي of‏ الها : 1\nGoll .3‏ المتنقل: 5795١‏ 0 1 :\n4 نوع المطالبة: oO wk‏ 210 ل]نمص محتويات .\n5. القيمة المصرح the‏ 751,000\n6. العملة: ; ges al‏ 00 دولار : :\nee \"3 8S) 0590.7‏\n8. تاريخ aah!‏ 23/06/2026 ; :\nol Zt‏ المعلومات الواردة أعلاه tinge‏ وكاملة. : : ا :\n|\nجهة خيالية لأغراض التدريب فقط. ١‏",
+      "layout": {
+        "claim_type": {
+          "value": "damage",
+          "score": 0.4626038781163435,
+          "confirmations": 1
+        },
+        "currency": {
+          "value": "USD",
+          "score": 0.45429362880886426,
+          "confirmations": 1
+        },
+        "waybill_number": {
+          "value": "BSCS35325617I0",
+          "score": 0.59,
+          "confirmations": 1
+        },
+        "claimant_name": {
+          "value": "أرع هر اريّضاةٌ",
+          "score": 0.284,
+          "confirmations": 1
+        },
+        "mobile": {
+          "value": "0735557981",
+          "score": 0.0,
+          "confirmations": 1
+        },
+        "declared_value": {
+          "value": "751.000",
+          "score": 0.79,
+          "confirmations": 2
+        },
+        "weight_kg": {
+          "value": "6.9",
+          "score": 0.12,
+          "confirmations": 2
+        },
+        "incident_date": {
+          "value": "23/06/2026",
+          "score": 0.535,
+          "confirmations": 1
+        },
+        "email": {
+          "value": null,
+          "score": 0.0,
+          "confirmations": 1
+        }
+      },
+      "result_fields": {
+        "waybill_number": null,
+        "claimant_name": "i‏ بي of‏ الها : 1",
+        "mobile": null,
+        "claim_type": "damage",
+        "declared_value": 751000.0,
+        "currency": "USD",
+        "weight_kg": 6.9,
+        "incident_date": "2026-06-23",
+        "email": null
+      },
+      "review_reasons": {
+        "missing_required": [
+          "mobile",
+          "waybill_number"
+        ],
+        "invalid_schema": [
+          "mobile",
+          "waybill_number"
+        ],
+        "inconsistent_arithmetic": [],
+        "weak_evidence": [
+          "claim_type",
+          "claimant_name",
+          "currency",
+          "declared_value",
+          "incident_date",
+          "mobile",
+          "waybill_number",
+          "weight_kg"
+        ],
+        "currency_policy": [
+          "USD requires policy review"
+        ],
+        "conflicting_candidates": []
+      },
+      "receipt_numeric_views": []
+    },
+    "B_receipt_02.pdf": {
+      "kind": "separate private diagnostic repeat; original scored response remains report.json",
+      "page_ocr": ": 2 ,لف الشمال للتوصيل 1\nshee :‏ ,\nرك الإبصال SR-75828578 ts‏\n٠ Ail‏ 15:45 28/09/2026\nقم البوليصبة BSC826945208I0 i es‏\nطريقة الدفع . ee‏ 9 على الحساب\nال : plied!‏\nEp‏ الفرعي : 4,500\n٠‏ ضريبة المبيعات 9616 ١‏ 0.720 *\n: محل Se‏ لأغراض التدريب فقط 1",
+      "layout": {},
+      "result_fields": {
+        "receipt_no": "SR-75828578",
+        "receipt_date": "2026-09-28",
+        "branch": "إربد",
+        "waybill_number": "BSC826945208JO",
+        "payment_method": "account",
+        "currency": "JOD",
+        "items": null,
+        "tax_amount": 0.72,
+        "total_amount": null
+      },
+      "review_reasons": {
+        "missing_required": [
+          "items",
+          "total_amount"
+        ],
+        "invalid_schema": [
+          "items",
+          "total_amount"
+        ],
+        "inconsistent_arithmetic": [],
+        "weak_evidence": [
+          "branch",
+          "currency",
+          "items",
+          "payment_method",
+          "tax_amount",
+          "total_amount",
+          "waybill_number"
+        ],
+        "currency_policy": [],
+        "conflicting_candidates": []
+      },
+      "receipt_numeric_views": [
+        {
+          "latin": {
+            "value": "4.500 | ane",
+            "score": 0.48333333333333334,
+            "confirmations": 1
+          },
+          "number": {
+            "value": "4.500",
+            "score": 0.95,
+            "confirmations": 1
+          },
+          "description": {
+            "value": null,
+            "score": 0.0,
+            "confirmations": 1
+          }
+        },
+        {
+          "latin": {
+            "value": "0.720 .",
+            "score": 0.095,
+            "confirmations": 1
+          },
+          "number": {
+            "value": "0.720",
+            "score": 0.0,
+            "confirmations": 1
+          },
+          "description": {
+            "value": "9616 ضريية المبيعات‎ ٠",
+            "score": 0.83,
+            "confirmations": 1
+          }
+        },
+        {
+          "latin": {
+            "value": "5.220 :",
+            "score": 0.61,
+            "confirmations": 1
+          },
+          "number": {
+            "value": null,
+            "score": 0.0,
+            "confirmations": 1
+          },
+          "description": {
+            "value": null,
+            "score": 0.0,
+            "confirmations": 1
+          }
+        }
+      ]
+    }
+  }
+}
