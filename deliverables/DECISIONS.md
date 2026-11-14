@@ -1,5 +1,32 @@
 # Engineering decision log
 
+## Phase 2 D12 — accept final source; retain measured limits
+
+KEEP d25cf22/48b106c/f91c9f3 after final clean-source full evaluation:
+27/27 QA/citations, 81/90 fields, 6/6 actions/19 checks, 4/4 refusals, zero
+leaks/errors/contracts. 146 tests and 26/26 API/restart checks. Presentation
+5151c2e reads these verified reports. Exact reports: phase2_release_final_20261114
+and phase2_verification_20261114; final status is summarized in EVALUATION.md.
+
+CPU KEEP as an optional constrained profile: first full 26/27, warm full QA
+27/27; 81/90 extraction and 6/6 actions. A21 generation varies with evidence
+available. Native/Linux versions and OMP differ; do not infer RAM-only effects.
+5.5 GiB enforced limits, individual peak sum 3.9381 GiB, no swap/OOM/unexpected
+restarts/GPU. Post-restart state and both models verified. No physical 8 GB claim.
+
+Review outcome is explainable but **not operationally improved**: all 10 flags
+remain, catching 4/4 erroneous inputs and flagging 6/6 correct inputs. Preserve
+USD policy and 0.65 threshold; calibration requires independent labelled data.
+Confidence is evidence support, not correctness probability. Four correct USD
+and two correct JOD inputs still need review. Do not guess handwriting/PII to
+improve a score. Nine wrong fields and bounded unseen vocabulary remain.
+
+Preserve all rejected reports, including the standby-affected run. Logs and
+host events diagnose its 418.996 s client wait; it is not model latency. Main
+index/actions and Phase 4 preserved; only owned test containers stopped. Real
+Set B, official change request and owner attestation remain pending.
+
+
 ## Phase 2 D11 — complete printed fields and explainable review
 
 KEEP48b106c after full regression:27/27 QA/citations,81/90 fields (46/54 forms,
@@ -32,7 +59,7 @@ Implementation d25cf22, KEEP after all31 QA items:27/27 correct answer/citation,
 3/3 cross-language,4/4 refusals, zero leaks/errors; p9512.422s.139 tests pass.
 Fresh prior baseline81abd44 was24/27 (historical release25/27 is retained).
 Reports: phase2_baseline_20261114, phase2_alignment_20261114 (REJECT),
-phase2_grounding_20261114. Extraction/agent full remeasurement remains pending.
+phase2_grounding_20261114. Final full remeasurement subsequently confirmed 81/90 and 6/6; see D12.
 
 Full-query translation by the1.5b model regressed QA/refusals (23/27,3/4), and
 semantic sentence ranking still confused collection with delivery. Reject that
@@ -51,7 +78,7 @@ available for controlled comparison. No additional model, embedding index or
 dependency. Scope is Arabic/English shipping concepts, not general translation;
 development scores do not certify unseen SetB or arbitrary new entities.
 
-Additional resource decision: keep default host Ollama and offer the isolated CPU
+Historical Phase 1 resource decision: keep default host Ollama and offer the isolated CPU
 profile. Whole stack passed5.5 GiB limits, peak sum3.3206 GiB, no swap/OOM/restarts,
 23/27 grounded QA and78/90 fields. Exact image pinned in reports/cpu_envelope;
 existing weights mounted read-only. This is distinct from a physical8 GB laptop
@@ -59,8 +86,8 @@ test and adds no required model. OS/backend differences prevent a RAM-only claim
 
 All measurements are from this repository/client pack. No Set B data exists.
 Reports are raw official API runs unless explicitly labelled component/retrieval-only.
-Both development accuracy targets are now met: clean-checkout release25/27 grounded
-answers and78/90 extraction fields. Physical8 GB verification remains distinct from
+Historical Phase 1 development targets were met at25/27 grounded
+answers and78/90 extraction fields; Phase 2 final27/27 and81/90 are in D12. Physical8 GB verification remains distinct from
 container resource tests. Historical milestones and commit hashes are in PROGRESS.md.
 
 ## D1. Routing and OCR

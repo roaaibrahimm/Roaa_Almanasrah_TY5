@@ -1,0 +1,30 @@
+{
+  "running_containers": [
+    "ty5-app-1 Up 24 minutes (healthy)",
+    "ty5-qdrant-1 Up 5 hours (healthy)",
+    "phase4-pgvector Up 5 hours (healthy)",
+    "phase4-qdrant Up 5 hours (healthy)"
+  ],
+  "main_health": {
+    "status": "ok"
+  },
+  "temporary_power_assertion": {
+    "kind": "temporary process-only system-required assertion; no persistent power settings",
+    "started_utc": "2026-11-14T10:25:14.711596+00:00",
+    "active": false,
+    "released": true,
+    "finished_utc": "2026-11-14T11:25:15.446733+00:00"
+  },
+  "test_containers_stopped": [
+    "ty5-p2-cpu-app-1 Exited (0) 2 minutes ago",
+    "ty5-p2-cpu-qdrant-1 Exited (143) 2 minutes ago",
+    "ty5-p2-cpu-ollama-1 Exited (0) 2 minutes ago",
+    "ty5-p2-final-app-1 Exited (0) 2 minutes ago",
+    "ty5-p2-alignment-app-1 Exited (0) 2 minutes ago",
+    "ty5-p2-final-qdrant-1 Exited (143) 2 minutes ago",
+    "ty5-p2-alignment-qdrant-1 Exited (143) 2 minutes ago",
+    "ty5-p2-baseline-app-1 Exited (0) 2 minutes ago",
+    "ty5-p2-baseline-qdrant-1 Exited (143) 2 minutes ago"
+  ],
+  "volumes_or_models_deleted": false
+}

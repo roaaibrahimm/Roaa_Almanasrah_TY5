@@ -1,0 +1,20 @@
+{
+  "main_health_index_actions_unchanged": true,
+  "state": {
+    "health": {
+      "status_code": 200,
+      "sha256": "08e2c358ce13cb67f94ebb35b0f67c8763190a857c0db68da6eb196dfe9da46a",
+      "count": 0
+    },
+    "ingest": {
+      "status_code": 200,
+      "sha256": "911f384b90290b3a367d88b0ce8c1357099d5f16e3d79b2ce2c4ef98411276fe",
+      "count": 17
+    },
+    "actions": {
+      "status_code": 200,
+      "sha256": "5393f470cad0475e8e5527e6752c00829d4f9423726b18b2ebb56db350e40199",
+      "count": 6
+    }
+  }
+}

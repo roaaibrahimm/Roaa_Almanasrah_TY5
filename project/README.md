@@ -68,5 +68,6 @@ Then ingest via `POST /ingest` and wait for `GET /ingest/status` to finish.
 See [setup](../deliverables/SETUP.md), [measured evaluation](../deliverables/EVALUATION.md),
 [decisions](../deliverables/DECISIONS.md) and [slides](../deliverables/slides.pdf).
 `BRIEF_TY5-17.docx` is the unchanged supplied brief, outside the indexed documents directory.
-Known limits include handwritten extraction, cross-language paraphrases, untested8 GB RAM,
+Phase2 development QA is27/27 (3/3 bilingual), extraction81/90. Known limits include
+handwriting, unseen cross-language wording, all10 review flags and untested physical8 GB RAM,
 and missing real Set B. The API is a local training interface; payouts are local records.

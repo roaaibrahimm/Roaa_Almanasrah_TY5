@@ -1,8 +1,10 @@
 # TY5-17 Document Intelligence Assistant — Techno Youth 2026
 
-Continue after shutdown from [RESUME.md](deliverables/RESUME.md). The full service
-stack passed5.5 GiB limits (kernel peak sum3.32 GiB), without swap/OOM. This excludes
-host OS/VM overhead; [resource evidence](reports/cpu_envelope/README.md).
+Phase 2 verified: **27/27 QA/citations, 81/90 fields, 146 tests**. Read
+[the Arabic final review](deliverables/PHASE2_FINAL_REVIEW_AR.md) and
+[RESUME.md](deliverables/RESUME.md). The isolated 5.5 GiB capped stack recorded
+3.9381 GiB individual peak sum without swap/OOM; physical 8 GB remains unverified.
+[Resource evidence](reports/phase2_cpu_20261114/README.md).
 
 Implemented project: [run locally](deliverables/SETUP.md),
 [measured results](deliverables/EVALUATION.md), [project summary](#8-your-project-summary).
@@ -174,13 +176,14 @@ models. Follow [SETUP.md](deliverables/SETUP.md) for the exact commands. Default
 qwen2.5:1.5b and qwen3-embedding:0.6b (1.625 GB downloads). Tested on32 GB RAM;
 the8 GB client target remains unverified.
 
-Clean-checkout Set A: **17/17 documents ready, 25/27 correct answers with matching
-citations (92.6%), 4/4 refusals, zero role leaks, 78/90 extraction fields (86.7%),
-and 6/6 agent scenarios**. All 131 automated tests and 26 deployment/restart checks
-pass. Development accuracy targets are met; handwriting, cross-language paraphrases
-and conservative review flags remain limitations. Exact settings and raw reports are in
-[EVALUATION.md](deliverables/EVALUATION.md); architecture decisions and limits are in
-[DECISIONS.md](deliverables/DECISIONS.md). The six-slide deck is [slides.pdf](deliverables/slides.pdf).
+Final clean-source Set A: **17/17 ready, 50 chunks, 27/27 correct answers with
+matching citations, 3/3 cross-language, 4/4 refusals, zero role leaks, 81/90 fields
+(90%), 6/10 exact documents, and 6/6 agent scenarios**. All 146 tests and 26
+deployment/restart checks pass. CPU first full 26/27 QA, warm full QA 27/27; both
+retained. All 10 extraction documents still require review; nine fields remain
+wrong. Unseen wording, handwriting and generation variability remain limits.
+Exact settings/reports: [EVALUATION.md](deliverables/EVALUATION.md),
+[DECISIONS.md](deliverables/DECISIONS.md). Six slides: [slides.pdf](deliverables/slides.pdf).
 
 Sections1–7 retain the official starter reference. The user's updated permission allows
 AI-assisted final-project development and extends the timetable; disclosure is in

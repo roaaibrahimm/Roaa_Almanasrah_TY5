@@ -1,0 +1,3 @@
+﻿{"BlockIO":"0B / 1.73MB","CPUPerc":"42.62%","Container":"e5233687bee40e32c678d736f5881d33e80cf507841a5728742d58787b58007f","ID":"e5233687bee4","MemPerc":"15.18%","MemUsage":"155.5MiB / 1GiB","Name":"ty5-p2-cpu-app-1","NetIO":"577kB / 842kB","PIDs":"60"}
+{"BlockIO":"8.19kB / 1.54MB","CPUPerc":"6.38%","Container":"27ba4a023b220dc933bd8f71fea5d9079c1f9aa06ffde5760873cca478b26454","ID":"27ba4a023b22","MemPerc":"19.91%","MemUsage":"101.9MiB / 512MiB","Name":"ty5-p2-cpu-qdrant-1","NetIO":"756kB / 19.8kB","PIDs":"72"}
+{"BlockIO":"775MB / 8.19kB","CPUPerc":"778.59%","Container":"15f8fa3ef189b8706d82fe08122b781c932cd2b0e4eb02ab8b4be49adc46a7b0","ID":"15f8fa3ef189","MemPerc":"36.09%","MemUsage":"1.444GiB / 4GiB","Name":"ty5-p2-cpu-ollama-1","NetIO":"78.7kB / 551kB","PIDs":"46"}

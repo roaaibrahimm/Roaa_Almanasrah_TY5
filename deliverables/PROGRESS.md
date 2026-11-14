@@ -1,58 +1,28 @@
-# Implementation evidence
+# Engineering progress
 
-## Phase 2 current status — 2026-11-14
+## Final Phase 2 status — 14 November 2026
 
-Current RAG f91c9f3: metric-completeness guard,146 tests and27/27 full QA. Clean
-8ffb6eb application48b106c had27/27,81/90,6/6 agent. Host Modern Standby caused
-one418.996s client timing vs10070ms API request; logs/events preserved. Temporary
-process-only sleep assertion enabled for active benchmarks, no persistent power
-settings changed. Awake full repeat confirms27/27,81/90 and normal request times.
+Available implementation and verification complete: 27/27 grounded QA, 3/3
+cross-language, 81/90 fields, 6/6 agent/19 checks, 4/4 refusals, zero leaks;
+146 tests and 26/26 real API/restart checks. CPU first full 26/27, warm QA 27/27,
+same extraction/actions; capped peak sum 3.9381 GiB, no swap/OOM/GPU. Physical
+8 GB, real Set B/change request and human attestation remain external pending.
 
-Accepted48b106c extraction/review. Combined full candidate27/27 QA/citations,
-81/90 fields,6/6 agent, zero leaks/errors/contracts,145 tests pass. All10 inputs
-still reviewed, no threshold/USD-policy relaxation. First79/90 regression,
-refined81/90, full component comparisons and private traces preserved. Remaining:
-clean checkout/restart/CPU and final Arabic report. Main8000 not updated yet.
+Code/docs pairs: d25cf22/1df565b, 48b106c/8ffb6eb, f91c9f3/e281042.
+Presentation 5151c2e; final docs in the following local documentation commit.
+All 10 extraction documents still require review; no review-rate gain claimed.
+Main 8000 updated and healthy with unchanged index/actions. Phase 4 preserved;
+nine owned Phase 2 test containers stopped without deleting any volume/model.
+No active benchmark/download or temporary power assertion.
 
-Read PHASE2_PROGRESS.md first. Phase2 is ongoing; the shutdown checkpoint and
-earlier completion states below are historical. Fresh81abd44 baseline24/27 QA,
-78/90 fields,6/6 agent,131 tests. Preserved user untracked work and89 protected
-input hashes in reports/phase2_audit_20261114.
+Read [PHASE2_PROGRESS.md](PHASE2_PROGRESS.md) for the completed sequence,
+[EVALUATION.md](EVALUATION.md) for raw comparisons and
+[PHASE2_FINAL_REVIEW_AR.md](PHASE2_FINAL_REVIEW_AR.md) for the Arabic report.
+All pre-existing untracked work and 89 protected files preserved. No push/tags.
 
-Implementation d25cf22: private ranked RAG/extraction diagnostics and bounded
-bilingual numeric-fact grounding. Full QA27/27 answers/citations,3/3 cross-language,
-4/4 refusals, zero leaks/errors/contracts, p9512.422s;139 deterministic tests pass.
-Rejected full-query translation scored23/27 and3/4 refusal; source snapshots and
-full failed reports are preserved. No new model or remote processing is added.
-Extraction/review improvements and final full deployment/CPU verification remain.
-Only local commits; never push or tag. Existing services and volumes remain.
+## Historical Phase 1 milestones
 
-Shutdown checkpoint: RESUME.md. All files/results are saved and committed locally
-before closing. CPU envelope completed: whole stack5.5 GiB hard limits, peak sum
-3.3206 GiB, no swap/OOM/restarts/GPU;23/27 grounded QA,78/90 fields,6/6 agent,
-max ask19.076 s. Named volumes/model files are preserved; no active evaluation or
-download jobs. No push/tags. Earlier checkpoints below are historical snapshots.
-
-## Current completion status
-
-Both development accuracy targets are met. Clean-checkout release at3689657:
-25/27 grounded answers/citations,78/90 extraction fields,4/4 refusals, zero leaks,
-errors/timeouts/contracts,6/6 agent scenarios and19/19 action checks. Ask p95
-12.832 s; extraction p95 8.942 s. The prior complete run24/27 is also retained;
-one generated cross-language answer varied. Final deterministic suite131 passes;
-26 real API/restart checks pass on the updated clean checkout. Reports:
-set_a_release, set_a_completion and release_verification.
-
-Code milestones: dafd3cf source grounding,5ec65b0 receipt rows/conservative OCR
-fusion,437dcab independent TOTAL readings,3689657 isolated CPU memory profile,
-6bea5ac updated presentation builder. Local commits only; no tags/push. Source
-documents, labels, schemas, roles, completed assignments and official harness are
-unchanged. Original unrelated scratch files are preserved untracked.
-
-The capped CPU stack is being measured separately. Real Set B, a formal change
-request and the owner's human review remain outside the available inputs. The
-records below are historical snapshots; earlier pending/failed states are retained
-for audit and do not describe the current completion metrics above.
+The records below describe their own checkpoints, not current pending work.
 
 ## Repository audit — 2026-11-13
 
@@ -161,4 +131,3 @@ Clean clone24b073a built and ran with default models and no.env on isolated port
 Measured ff1f473/2e51de8 with3b:22/27 QA,23/27 citations,22/27 joint; measured60ebf67 with1.5b:22/27 QA,21/27 citations/joint,65/90 extraction,6/6 agent. Both4/4 refusal, zero leaks/errors/contracts. Complete raw reports retained. Keep1.5b default for storage/latency;3b optional. PSM3/11 × three languages did not outperform prior PSM6 English literal recovery; no global language/PSM change adopted.
 
 Implementation4596ed5 fixes sibling-row leakage in source-key joins and isolates quoted replacement facts; evaluation wrappers now wait60s for health. Full suite118 passing (57 project +61 official harness); protected harness and assignments unchanged. Clean-checkout verification, final slides and optional local vision measurement remain in progress. No remote publication or tags.
-

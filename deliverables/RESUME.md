@@ -1,55 +1,59 @@
-# Shutdown checkpoint / next session
+# Phase 2 verified handover — 14 November 2026
 
-PHASE2 IS IN PROGRESS as of14 November2026. Read PHASE2_PROGRESS.md and current
-git status first; the older shutdown checkpoint below is historical. Local RAG
-code d25cf22 has139 passing tests and27/27 full development QA, while extraction
-review improvements and final full deployment/resource verification remain.
-Never push/tag. Preserve the existing untracked Arabic work reports/scratch files.
-
-All work is saved on disk and in local Git commits. NEVER push or create tags.
-Do not modify assignments, the official harness, client inputs, schemas or labels.
-Preserve the owner's unrelated untracked scratch files.
+Phase 2 implementation and available verification are complete. Start with
+[the Arabic final review](PHASE2_FINAL_REVIEW_AR.md), [evaluation](EVALUATION.md)
+and `git status`. All commits are local. Never push, tag, rewrite history or
+erase action/index volumes. Preserve the owner's unrelated untracked files and
+the earlier Arabic work reports.
 
 ## Verified state
 
-- All8 API endpoints implemented;17 documents/50 chunks,14 text/3 OCR.
-- Latest clean-checkout default run:25/27 grounded answers/citations (92.6%),
-  78/90 extraction fields (86.7%),4/4 refusals, zero leaks/errors/contracts,
-  6/6 real agent scenarios and19/19 checks. Reports/set_a_release.
-- Earlier complete run24/27 retained in reports/set_a_completion. One generated
-  answer varied; do not claim exact model repeatability.
--131 automated tests and26 updated clean-checkout API/restart checks pass.
-- Whole API/Qdrant/Ollama stack passed5.5 GiB hard limits without swap/OOM/restarts.
-  Sum of kernel lifetime peaks3.3206 GiB. Complete capped run23/27 grounded QA,
-  78/90 fields,6/6 agent, max ask19.076 s. Reports/cpu_envelope and
-  reports/set_a_cpu_envelope. This is not a physical8 GB laptop test.
-- Required weights1.625 GB; vision2b rejected. Source commits: dafd3cf RAG,
-  5ec65b0 receipt/OCR fusion,437dcab TOTAL votes,3689657 CPU profile,
-  6bea5ac updated six-slide presentation builder. Final docs follow locally.
+- Application commits: `d25cf22`, `48b106c`, `f91c9f3`; presentation `5151c2e`.
+- Final clean-source default run: **27/27 answers and citations, 3/3 bilingual,
+  81/90 extraction fields, 6/10 exact, 8/10 schema-valid, 6/6 agent scenarios
+  and 19/19 checks, 4/4 refusals, zero leaks/errors/timeouts/contracts**.
+- 17/17 documents, 50 chunks, 14 text/3 OCR; re-ingestion has no duplicates.
+- **146 tests** (85 application + 61 unchanged official harness) pass; latest
+  clean-checkout JUnit and **26/26 API/restart checks** are in
+  `reports/phase2_verification_20261114/`.
+- Capped CPU full run: 26/27 QA, 81/90 fields, 6/6 actions; immediate complete
+  warm QA repeat: 27/27. One scanned-question generation varies; both retained.
+- Limits app 1 GiB + Qdrant 0.5 GiB + Ollama 4 GiB = 5.5 GiB. Sum of individual
+  kernel memory peaks 3.9381 GiB, no swap/OOM/unexpected restarts/GPU.
+  This excludes host OS/VM overhead; physical 8 GB hardware remains unverified.
+- All 10 extraction inputs still reviewed, including all 4 incorrect and all
+  6 correct documents. No false-review reduction or confidence calibration.
 
-## Resume
+## Runtime and restart
 
-1. Open C:/Users/JCC/Desktop/TY5_starter_repo in VS Code; read this file and git status.
-2. Start Docker Desktop and host Ollama. If Ollama is not running, use ollama serve
-   in another terminal. Existing models and named data volumes remain on disk.
-3. From project/: docker compose up --build -d, then check localhost:8000/health.
-4. From project/: ..\.venv-1\Scripts\python.exe ..\scripts\run_tests.py.
-   Use the explicit interpreter: the existing activated.venv is incomplete.
-5. Review final documentation links and slides; perform any remaining polish.
-   Verification stacks ty5-release/ty5-cpu8 can be removed without -v if still
-   present. Do not erase action/index volumes or host model files.
+Main `ty5` on port 8000 has the final application and remains healthy. Its
+17-file index and six action records were unchanged by the rebuild. Phase 4
+services remain running. Only the nine Phase 2 test containers were stopped;
+their volumes, all model files and the clean local clone remain intact.
+No benchmark/download job or temporary power assertion remains active.
+Evidence: `reports/phase2_verification_20261114/runtime_final.json`.
 
-## Limits / missing external inputs
+Start Docker Desktop and host Ollama, then from repository root:
 
-- Available host32 GB; physical8 GB laptop verification remains distinct from
-  the successful capped-stack test. Host OS/VM overhead is excluded from cgroups.
-- Real Set B and a formal client/instructor change request were not supplied;
-  FAILURE_ANALYSIS.md and CHANGE_REQUEST.md record this honestly.
-- Handwriting/email/ID and cross-language failures remain. Aggregate development
-  accuracy targets are met; this is not100% field accuracy or unseen-set proof.
-- All5 fully correct documents reviewed:4 USD policy,1 weak OCR evidence.
-- Owner must review AI_USE.md and be able to explain/modify the code personally.
+```powershell
+Set-Location project
+docker compose up --build -d
+curl.exe http://localhost:8000/health
+Set-Location ..
+.\.venv-1\Scripts\python.exe scripts/run_tests.py -q
+```
 
-No model-download/evaluation job remains active. Closing VS Code/the app or normal
-laptop shutdown does not delete source, reports, commits, models or Docker volumes.
-Next session: ask to continue from deliverables/RESUME.md.
+Use the explicit complete interpreter above; the older activated `.venv` in this
+workspace is incomplete. [SETUP.md](SETUP.md) includes ingestion, isolated full
+evaluation, restart and CPU reproduction commands. Use new report paths and
+isolated state/fresh fictional claim IDs for action evaluation.
+
+## Remaining external work and limits
+
+Real Set B, the official live change request, physical 8 GB testing and the
+owner's personal review/attestation remain pending. No values/results are
+invented for them. Remaining nine extraction errors concern handwriting,
+identifiers/email and one receipt item list. Bilingual vocabulary is bounded;
+unseen wording and generative responses can still fail. The fixed API lacks
+authenticated approver identities and an external authoritative claims registry.
+Payouts are local training records, not external transfers.

@@ -1,0 +1,6 @@
+{
+  "initial_probe": "connection refused because API listener was not ready after manual restart",
+  "waited_for_health": true,
+  "attempts_in_wait": 1,
+  "wait_seconds": 0.004657000070437789
+}

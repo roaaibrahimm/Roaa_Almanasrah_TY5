@@ -1,0 +1,139 @@
+{
+  "kind": "container memory envelope, not a physical8 GB machine",
+  "at_utc": "2026-11-14T11:22:34.559522+00:00",
+  "project": "ty5-p2-cpu",
+  "containers": [
+    {
+      "name": "ty5-p2-cpu-app-1",
+      "service": "app",
+      "image": "ty5-p2-cpu-app",
+      "image_id": "sha256:97545516ddf8488f02fb7611d6df7bac95acd9bfee547639921a7406f0ea8a70",
+      "limit_bytes": 1073741824,
+      "cgroup_limit_bytes": 1073741824,
+      "nano_cpus": 0,
+      "memory_swap_limit_bytes": 1073741824,
+      "peak_bytes": 291794944,
+      "current_bytes": 208322560,
+      "swap_current_bytes": 0,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "oom_killed": false,
+      "restart_count": 0,
+      "gpu_device_requests": []
+    },
+    {
+      "name": "ty5-p2-cpu-qdrant-1",
+      "service": "qdrant",
+      "image": "qdrant/qdrant:v1.19.2",
+      "image_id": "sha256:b7b0444c4c351c970b98e90a6f89c2ee4287c65b44e52b4cb503fa5b2aa927ad",
+      "limit_bytes": 536870912,
+      "cgroup_limit_bytes": 536870912,
+      "nano_cpus": 0,
+      "memory_swap_limit_bytes": 536870912,
+      "peak_bytes": 139636736,
+      "current_bytes": 133566464,
+      "swap_current_bytes": 0,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "oom_killed": false,
+      "restart_count": 0,
+      "gpu_device_requests": []
+    },
+    {
+      "name": "ty5-p2-cpu-ollama-1",
+      "service": "ollama",
+      "image": "ollama/ollama@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592",
+      "image_id": "sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592",
+      "limit_bytes": 4294967296,
+      "cgroup_limit_bytes": 4294967296,
+      "nano_cpus": 8000000000,
+      "memory_swap_limit_bytes": 4294967296,
+      "peak_bytes": 3797102592,
+      "current_bytes": 3326316544,
+      "swap_current_bytes": 0,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "oom_killed": false,
+      "restart_count": 0,
+      "gpu_device_requests": []
+    }
+  ],
+  "total_limit_bytes": 5905580032,
+  "sum_of_individual_peaks_bytes": 4228534272,
+  "checks": {
+    "all_three_services": true,
+    "limits_at_most_5_5_gib": true,
+    "all_limits_enforced": true,
+    "no_oom": true,
+    "no_swap": true,
+    "no_restarts": true,
+    "no_gpu_devices": true
+  },
+  "ollama_runtime": {
+    "/api/version": {
+      "version": "0.40.16"
+    },
+    "/api/ps": {
+      "models": [
+        {
+          "name": "qwen2.5:1.5b",
+          "model": "qwen2.5:1.5b",
+          "size": 1173136342,
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "1.5B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-11-14T11:27:34.125078461Z",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "qwen3-embedding:0.6b",
+          "model": "qwen3-embedding:0.6b",
+          "size": 1237875425,
+          "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "595.78M",
+            "quantization_level": "Q8_0"
+          },
+          "expires_at": "2026-11-14T11:27:14.907300348Z",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ]
+    }
+  }
+}

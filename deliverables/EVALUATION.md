@@ -1,50 +1,93 @@
 # Set A development evaluation
 
-## Phase 2 fresh measurements — 14 November 2026, work ongoing
+## Final Phase 2 measurements — 14 November 2026
 
-Current RAG code f91c9f3:146 tests pass, full QA27/27 with4/4 refusal and zero
-leaks, report phase2_metric_guard_20261114. Clean source48b106c had27/27 and81/90;
-its first native full run includes an observed host Modern Standby delay418.996s
-(server request10070ms). Raw logs/power events retained; awake full confirmation
-phase2_release_confirmed_20261114 keeps27/27,81/90,6/6 agent, ask p9513.032s,
-extract p9510.712s. Current-source final deployment/resource tests still follow.
+Application: `d25cf22` + `48b106c` + `f91c9f3`. Tested clean-source HEAD
+`e281042`; later `5151c2e` only refreshes the presentation. All figures below
+are recorded measurements on the unchanged development inputs/scoring rules.
+No unseen generalization or physical 8 GB certification is claimed.
 
-Combined48b106c, reports/phase2_candidate_full_20261114: all31 questions,
-10 uploads/6 scenarios,27/27 answers/citations,3/3 cross-language,4/4 refusals,
-81/90 fields,8/10 schema-valid,6/10 exact,6/6 agent/19 checks, zero leaks/errors/
-timeouts/contracts. Ask p50/p95/max0.214/8.447/11.073s; extraction7.941/8.761/
-8.761s.145 tests passed in9.40s. Clean checkout/restart/resource tests follow.
+| Metric | Historical release | Fresh unchanged baseline | Final default | CPU first full | CPU warm QA only |
+|---|---:|---:|---:|---:|---:|
+| Answers and gold citations | 25/27 | 24/27 | **27/27** | 26/27 | 27/27 |
+| Cross-language answers | 1/3 | 0/3 | **3/3** | 3/3 | 3/3 |
+| Refusals / leaks | 4/4 / 0 | 4/4 / 0 | 4/4 / 0 | 4/4 / 0 | 4/4 / 0 |
+| Extraction fields | 78/90 | 78/90 | **81/90 (90%)** | 81/90 | not run |
+| Exact / schema-valid documents | 5/10 / 7/10 | 5/10 / 7/10 | 6/10 / 8/10 | 6/10 / 8/10 | not run |
+| Wrong / right documents flagged | 5/5 / 5/5 | 5/5 / 5/5 | 4/4 / 6/6 | 4/4 / 6/6 | not run |
+| Agent scenarios / checks | 6/6 / 19/19 | 6/6 / 19/19 | 6/6 / 19/19 | 6/6 / 19/19 | not run |
+| Ask p50 / p95 / max, seconds | .260 / 12.832 / 14.550 | .248 / 12.228 / 13.326 | .266 / 12.187 / 16.680 | .497 / 13.400 / 19.946 | .445 / 10.372 / 11.054 |
+| Extraction p50 / p95, seconds | 7.794 / 8.942 | 7.939 / 9.149 | 8.909 / 11.248 | 8.339 / 10.293 | not run |
 
-First extraction trial79/90 exposed two amount regressions; refined81/90 is
-retained. Both ten-upload reports are in phase2_extraction_20261114 and
-phase2_extraction_refined_20261114. All4 wrong and6 exact documents reviewed;
-4 correct USD policy and2 correct JOD weak OCR. No false-review reduction.
+Final reports: [default](../reports/phase2_release_final_20261114/README.md),
+[CPU](../reports/phase2_cpu_20261114/README.md),
+[warm QA](../reports/phase2_cpu_warm_20261114/README.md),
+[fresh baseline](../reports/phase2_baseline_20261114/README.md).
+The default and first CPU runs each include all 31 QA, 10 uploads and 6 actions.
+No API errors/timeouts/contract violations or unauthorized proposals in those
+runs. Expected negative-contract 404/422 probes are not endpoint failures.
+CPU warm is 31 QA only; it does not remeasure extraction or actions.
 
-Starting HEAD81abd44, local branch main. Fresh unchanged full baseline on isolated
-8003:24/27 answers/citations,0/3 cross-language,4/4 refusals,78/90 fields,
-6/6 agent, zero leaks/errors/contracts. Ask p9512.228s, extract p959.149s;
-131 tests passed. reports/phase2_baseline_20261114. This is distinct from the
-historical25/27 release recorded below; one generated answer varies.
+Final default: 169.9 s including cached re-ingestion 5.1 s, 17 ready/50 chunks,
+14 text/3 OCR. CPU first run: 265.5 s including fresh-volume ingestion 85.4 s.
+Models were downloaded already; process-cold is not disk-cache-cold. CPU warm
+QA: 40.0 s on the unchanged index; A21 first falsely abstained, then answered
+correctly. Native/Linux versions 0.40.13/0.40.16 and OMP differ. Preserve both
+scores; no RAM-only causality or exact generation repeatability is established.
 
-Rejected full-query translation/interleaved retrieval:23/27 QA,3/4 refusals,
-78/90 fields,6/6 agent, zero leaks; ask p9517.919s.
-reports/phase2_alignment_20261114 retains its raw report and experimental sources.
+**Verification:** 146 tests (85 app + 61 official), 26/26 real API/restart checks,
+89 protected files unchanged and clean clone matches all 33 app source files.
+[Raw verification](../reports/phase2_verification_20261114/README.md).
+Main 8000 rebuilt with identical index/actions; existing Phase 4 preserved.
 
-Accepted d25cf22 bilingual printed numeric-fact alignment: full31-question QA-only
-run27/27 answers/citations,3/3 cross-language,4/4 refusals, zero leaks/errors/
-timeouts/contracts; p50/p95/max0.255/12.422/12.493s,67.9s total.
-reports/phase2_grounding_20261114.139 tests pass in9.44s.
-This report does not remeasure extraction or actions. Final complete clean-clone
-and CPU-envelope measurements follow; do not present this as completed Phase2.
+**Resources:** app 1 GiB, Qdrant 0.5 GiB, Ollama 4 GiB, hard total 5.5 GiB.
+Sum of individual kernel lifetime peaks 4,228,534,272 bytes = 3.9381 GiB
+(not a simultaneous sample), no swap/OOM/unexpected restarts/GPU. CPU sample
+Ollama 778.59% of one core under eight-core cap; not peak CPU. Both model
+endpoints and persisted actions/index work after a deliberate restart.
+Physical host has 32 GB; host OS/VM overhead is excluded.
 
-**CPU memory envelope completed:** the whole isolated stack passed5.5 GiB hard
-limits, no swap/OOM/restarts/GPU, kernel peak sum3.3206 GiB. Full capped run23/27
-grounded QA,78/90 fields,4/4 refusals,6/6 actions, zero errors/leaks; ask p95/max
-14.260/19.076 s, extract p95 9.842 s. See [resource evidence](../reports/cpu_envelope/README.md).
-OS/backend/version also differ from native release; no pure RAM-only causal claim
-or physical8 GB laptop certification is made.
+**Extraction/review limits:** forms 46/54, receipts 35/36. Improved declared
+value 5/6→6/6, branch 3/4→4/4, printed total 3/4→4/4. Email 3/6, mobile 4/6,
+identifier 4/6, claimant name 5/6, receipt items 3/4 remain. All 10 reviewed:
+error detection 4/4, correct-document flag rate 6/6; flags that identify actual
+field errors 4/10. Policy-required USD reviews are not automatically mistakes.
+Four fully correct USD inputs and two correct JOD inputs still reviewed.
+The 0.65 support score is not a calibrated probability; no threshold relaxation.
+[Internal reasons](../reports/phase2_review_reasons_20261114/reasons.json).
 
-## Current clean-checkout release
+## Phase 2 experiments and decisions
+
+| Experiment | Scope / result | Decision / evidence |
+|---|---|---|
+| Full-question translation + interleaving | Full 23/27 QA, 3/4 refusals, 78/90 extraction, p95 ask 17.919 s | REJECT; phase2_alignment_20261114 includes rejected source snapshots |
+| Bilingual printed-fact alignment | Full QA 27/27, 3/3 bilingual, 4/4 refusals, p95 12.422 s | KEEP d25cf22; phase2_grounding_20261114 |
+| Strict complete-numeric parser | All 10 uploads, 79/90; two decimal regressions exposed | REVISE; phase2_extraction_20261114 |
+| Refined numeric/layout parsing | All 10 uploads, 81/90 | KEEP with literal personal-data guard 48b106c; refined and full candidate reports retained |
+| OCR PSM alternatives | 30 form crops: PSM6 15, PSM7 11, PSM8/13 14 correct; 36 receipt fields: PSM7/6 29, PSM13 3 | REJECT blanket switch; phase2_ocr_components_20261114; component, not API accuracy |
+| Require all requested metrics | 146 tests, full QA 27/27, 4/4 refusals, p95 9.850 s | KEEP f91c9f3; phase2_metric_guard_20261114 |
+| Lower review threshold | No calibrated evidence; USD policy unresolved | REJECT safety relaxation; preserve review and explain reasons |
+
+Full combined candidate at 48b106c also scored 27/27, 81/90, 6/6; its ask/extract
+p95 8.447/8.761 s are separate runs, not a promise of final latency. Rejected
+translation, initial parser regressions, crop diagnostics and historical VLM
+63/90 with p95 107.408 s remain on disk. No new heavy model/dependency selected.
+
+An earlier clean-source full run had a **418.996 s client extraction** while
+the API logged **10,070 ms**. Windows entered Modern Standby during the request.
+The complete report is retained in phase2_release_20261114; server log/power
+events are in phase2_verification_20261114. Awake full confirmation scored
+27/27, 81/90, 6/6; p95 ask/extract 13.032/10.712 s. Final-source full run above
+is separate. Temporary system-required assertion was released; no persistent
+power setting changed. Never use the standby delay as normal service latency.
+
+## Historical Phase 1 evidence (superseded metrics, retained for audit)
+
+The following experiments describe earlier code and its limitations at that
+time. Statements of then-pending work/targets are historical; the final status
+is the Phase 2 measurement table above. Original raw reports were not overwritten.
+
+## Historical clean-checkout release
 
 [Release report](../reports/set_a_release/report.md), application tree at3689657
 (RAG dafd3cf, extraction5ec65b0/437dcab), default1.5b/Qwen3/dense k5:
