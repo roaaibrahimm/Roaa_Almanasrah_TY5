@@ -26,6 +26,7 @@ def font(size: int, bold=False):
 
 def main():
     source = next(ROOT / name for name in (
+        "reports/submission_release_20261114/report.json",
         "reports/phase2_release_final_20261114/report.json",
         "reports/phase2_release_confirmed_20261114/report.json",
         "reports/phase2_release_20261114/report.json", "reports/phase2_candidate_full_20261114/report.json",
@@ -34,7 +35,10 @@ def main():
         if (ROOT / name).exists())
     report = json.loads(source.read_text(encoding="utf-8"))
     qa, ext, agent = (report[k]["summary"] for k in ("qa", "extraction", "agent"))
-    junit = ROOT / "reports/phase2_verification_20261114/tests_final.xml"
+    junit = next((ROOT / name for name in (
+        "reports/submission_release_20261114/tests.xml",
+        "reports/phase2_verification_20261114/tests_final.xml",
+    ) if (ROOT / name).exists()), ROOT / "reports/phase2_verification_20261114/tests_final.xml")
     test_count = None
     if junit.exists():
         root = ET.parse(junit).getroot()
@@ -118,7 +122,7 @@ def main():
 
     im, d = page("Decisions backed by complete runs", "Engineering evidence")
     card(d, 100, 275, f"{qa['answer_correct']}/27", "Answer correctness", f"Citations {qa['citation_correct']}/27; refusals {qa['refusal_correct']}/4")
-    card(d, 700, 275, f"{qa['latency_s']['p95']:.1f}s", "Ask p95 on this CPU", "Source lookup avoids generation when safe")
+    card(d, 700, 275, f"{qa['latency_s']['p95']:.1f}s", "Measured ask p95", "Source lookup avoids generation when safe")
     card(d, 1300, 275, f"{ext['fields_correct']}/90", "Extraction fields correct",
          "85% development target reached" if ext['field_accuracy'] >= .85 else "85% target remains unmet")
     paragraph(d, "Bilingual facts: align source concepts and printed numeric values. Distinguish collection from delivery; verify locations in the source. Full-question translation was rejected after a regression.", 100, 585, size=35)
@@ -143,7 +147,7 @@ def main():
         y = 280 + i * 158
         d.text((100, y), title, font=font(36, True), fill=TEAL)
         paragraph(d, text, 100, y + 58, size=32)
-    paragraph(d, "Reproduce: deliverables/SETUP.md  |  Reports: deliverables/EVALUATION.md  |  Local commits only", 100, 935, size=27, color=MUTED)
+    paragraph(d, "Reproduce: deliverables/SETUP.md  |  Reports: deliverables/EVALUATION.md  |  Local inference", 100, 935, size=27, color=MUTED)
 
     target = ROOT / "deliverables/slides.pdf"
     slides[0].save(target, "PDF", save_all=True, append_images=slides[1:], resolution=144.0,
