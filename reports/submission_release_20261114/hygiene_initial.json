@@ -1,0 +1,85 @@
+{
+  "kind": "heuristic release hygiene audit, not a guarantee of absence of all secrets",
+  "head": "3b7462b8160ad4076ccf0a5aafc0ee56e055dd62",
+  "tracked_files": 328,
+  "tracked_bytes": 6796496,
+  "largest_files": [
+    {
+      "file": "deliverables/slides.pdf",
+      "bytes": 824755
+    },
+    {
+      "file": "reports/retrieval/benchmark.json",
+      "bytes": 717344
+    },
+    {
+      "file": "project/BRIEF_TY5-17.docx",
+      "bytes": 531086
+    },
+    {
+      "file": "project/data/docs/BSC-MEM-318_Memo_Claims_Supervisors.pdf",
+      "bytes": 188442
+    },
+    {
+      "file": "project/data/extract_dev/form_05.jpg",
+      "bytes": 181292
+    },
+    {
+      "file": "project/data/extract_dev/form_04.jpg",
+      "bytes": 152663
+    },
+    {
+      "file": "project/data/extract_dev/form_01.jpg",
+      "bytes": 110847
+    },
+    {
+      "file": "project/data/extract_dev/form_03.jpg",
+      "bytes": 108299
+    },
+    {
+      "file": "project/data/docs/BSC-ANN-411_Internal_Notice_AR.pdf",
+      "bytes": 100593
+    },
+    {
+      "file": "project/data/extract_dev/form_02.jpg",
+      "bytes": 95757
+    },
+    {
+      "file": "project/data/extract_dev/form_06.pdf",
+      "bytes": 92895
+    },
+    {
+      "file": "project/data/docs/BSC-NTC-529_Customer_Notice_AR.jpg",
+      "bytes": 91056
+    },
+    {
+      "file": "project/data/docs/BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+      "bytes": 74279
+    },
+    {
+      "file": "project/data/docs/BSC-RATE-2025_Domestic_Rate_Card_2025.pdf",
+      "bytes": 73932
+    },
+    {
+      "file": "reports/set_a_baseline/report.json",
+      "bytes": 73460
+    }
+  ],
+  "forbidden_tracked_paths": [],
+  "nested_gitlinks": [],
+  "history_blobs_scanned": 524,
+  "history_bytes_scanned": 10541541,
+  "secret_pattern_categories": [
+    "github_token",
+    "openai_key",
+    "aws_access_key",
+    "google_api_key",
+    "private_key",
+    "credential_url"
+  ],
+  "high_signal_findings": [],
+  "protected_file_count": 89,
+  "protected_changes": [],
+  "unrelated_user_files_staged": false,
+  "env_virtualenv_state_models_caches_are_ignored": true
+}

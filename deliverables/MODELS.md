@@ -1,5 +1,14 @@
 # Local models and hardware
 
+
+Latest submission remeasurement uses the same required tags/digests below:
+27/27 QA/citations,81/90 fields,ask p95 10.247s,extract p95 9.047s.
+Fresh metadata `reports/submission_release_20261114/environment.json` confirms
+native Ollama0.40.13,both models onCPU/VRAM0;resources.json records app/Qdrant
+peaks. Earlier capped profile/code unchanged;its metrics remain historical
+equivalent-source evidence,not a new physical8GB test. Details:EVALUATION.md.
+
+
 Final Phase 2 default: **27/27 correct answers/citations, 81/90 fields**; ask
 p95 12.187 s, extraction p95 11.248 s. Native host Ollama **0.40.13**; final
 metadata `reports/phase2_verification_20261114/environment_final.json`.

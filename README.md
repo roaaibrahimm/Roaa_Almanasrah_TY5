@@ -1,7 +1,7 @@
 # TY5-17 Document Intelligence Assistant — Techno Youth 2026
 
-Phase 2 verified: **27/27 QA/citations, 81/90 fields, 146 tests**. Read
-[the Arabic final review](deliverables/PHASE2_FINAL_REVIEW_AR.md) and
+Final submission reverified: **27/27 QA/citations, 81/90 fields, 146 tests**. Read
+[the final submission audit](deliverables/FINAL_SUBMISSION_AUDIT_AR.md) and
 [RESUME.md](deliverables/RESUME.md). The isolated 5.5 GiB capped stack recorded
 3.9381 GiB individual peak sum without swap/OOM; physical 8 GB remains unverified.
 [Resource evidence](reports/phase2_cpu_20261114/README.md).
@@ -188,5 +188,7 @@ Exact settings/reports: [EVALUATION.md](deliverables/EVALUATION.md),
 Sections1–7 retain the official starter reference. The user's updated permission allows
 AI-assisted final-project development and extends the timetable; disclosure is in
 [AI_USE.md](deliverables/AI_USE.md). Completed assignments and the official harness are
-unchanged. Set B and a live change request have not been supplied. All commits remain local;
-no push or submission tag is performed.
+unchanged. Set B and a live change request have not been supplied. The user authorized
+final publication to the verified private origin/main after release checks. Existing
+historical tags are preserved; no fabricated freeze/change-request reference is created.
+[Requirements audit](deliverables/REQUIREMENTS_AUDIT.md) records verified and partial items.

@@ -1,0 +1,62 @@
+{
+  "pages": 6,
+  "sha256": "22a9b5fcbc7ca8db04b0ef7b84e781155e205829304e3ea13ff7aa7ca2ed2583",
+  "source": "reports/submission_release_20261114/report.json",
+  "implementation_commit": "1c74859",
+  "all_pages_decoded": [
+    {
+      "page": 1,
+      "image_size": [
+        1920,
+        1080
+      ],
+      "decoded": true
+    },
+    {
+      "page": 2,
+      "image_size": [
+        1920,
+        1080
+      ],
+      "decoded": true
+    },
+    {
+      "page": 3,
+      "image_size": [
+        1920,
+        1080
+      ],
+      "decoded": true
+    },
+    {
+      "page": 4,
+      "image_size": [
+        1920,
+        1080
+      ],
+      "decoded": true
+    },
+    {
+      "page": 5,
+      "image_size": [
+        1920,
+        1080
+      ],
+      "decoded": true
+    },
+    {
+      "page": 6,
+      "image_size": [
+        1920,
+        1080
+      ],
+      "decoded": true
+    }
+  ],
+  "initial_six_page_contact_sheet_inspected": true,
+  "changed_pages_4_and_6_visually_inspected": true,
+  "p95_ask_s_raw": 10.247,
+  "p95_ask_s_display": "10.2",
+  "set_b_unavailable_statement": true,
+  "local_only_footer_removed": true
+}

@@ -1,0 +1,44 @@
+{
+  "imports_pass": true,
+  "contract_endpoint_count": 8,
+  "routes": [
+    [
+      "GET",
+      "/actions"
+    ],
+    [
+      "GET",
+      "/health"
+    ],
+    [
+      "GET",
+      "/ingest/status"
+    ],
+    [
+      "POST",
+      "/actions/{action_id}/decision"
+    ],
+    [
+      "POST",
+      "/agent"
+    ],
+    [
+      "POST",
+      "/ask"
+    ],
+    [
+      "POST",
+      "/extract"
+    ],
+    [
+      "POST",
+      "/ingest"
+    ]
+  ],
+  "first_probe": {
+    "passed": false,
+    "error": "AttributeError: module app has no attribute routes",
+    "cause": "manual probe reused app name; import app.agent.actions rebound local app from FastAPI instance to package",
+    "resolution": "renamed FastAPI binding application; all imports and eight routes passed; no application source change"
+  }
+}

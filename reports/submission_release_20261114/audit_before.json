@@ -1,0 +1,9 @@
+{
+  "starting_head": "3b7462b8160ad4076ccf0a5aafc0ee56e055dd62",
+  "branch": "main",
+  "status_before": "?? \".py --no-llm \\357\\200\\276 after1.txt\"\n?? after1.txt\n?? assignments/A1_debug/after1.txt\n?? assignments/A1_debug/after2.txt\n?? assignments/A1_debug/after3.txt\n?? assignments/A1_debug/after4.txt\n?? assignments/A1_debug/after5.txt\n?? assignments/A1_debug/after6.txt\n?? assignments/A1_debug/after7.txt\n?? assignments/A1_debug/before.txt\n?? deliverables/PROJECT_WORK_REPORT_AR_2026-11-14.docx\n?? deliverables/PROJECT_WORK_REPORT_AR_2026-11-14.md\n?? siststore.py\n",
+  "remote": "https://github.com/roaaibrahimm/Roaa_Almanasrah_TY5.git",
+  "local_tags": [
+    "962afcebe3405ebb3e0e7543fbb3cff85d5681cf refs/tags/a-submit"
+  ]
+}

@@ -1,5 +1,26 @@
 # Engineering decision log
 
+
+## D13 — release the unchanged verified application
+
+No release-blocking application defect found. Fresh clean3b7462b deployment
+passes27/27 QA/citations,81/90 fields,6/6 actions,146 tests,26/26 API/restart.
+Keep behavior d25cf22/48b106c/f91c9f3. No further optimization,threshold change,
+new dependency,model,API or schema change. Known limits remain explicit.
+Refresh only submission documentation/short setup and slides (`1c74859`),whose
+old local-only footer became obsolete under the user's final push authorization.
+
+Verified GitHub owner/admin and private origin/main;remote962afce is ancestor.
+Existing a-submit962afce already remote;preserve target. No new freeze tag or
+fictional change-request branch. Ahmad-Cyborg has write access;EmranAI7 and
+tahircyborg invitations remain pending. Official email-to-login identity could
+not be proved through public email search;owner must confirm/coordinate access.
+No collaborator access or invitation was changed. Publish only after final
+committed-tree review,fast-forward check and dry-run,then verify remoteSHA,
+private visibility and required artifact blobs. Never infer publication from
+a local commit. Evidence:reports/submission_release_20261114.
+
+
 ## Phase 2 D12 — accept final source; retain measured limits
 
 KEEP d25cf22/48b106c/f91c9f3 after final clean-source full evaluation:

@@ -1,0 +1,34 @@
+{
+  "kind": "fresh default deployment memory snapshot; host Ollama allocations are not RSS peaks",
+  "containers": [
+    {
+      "name": "ty5-submission-final-app-1",
+      "image_id": "sha256:dfe13366cda61977b8e093cf0b1acc564cb9721e6e0a3444052d0d590c8b18cd",
+      "restart_count": 0,
+      "oom_killed": false,
+      "cgroups": {
+        "memory.peak": "539328512",
+        "memory.current": "484618240",
+        "memory.max": "3221225472",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    {
+      "name": "ty5-submission-final-qdrant-1",
+      "image_id": "sha256:b7b0444c4c351c970b98e90a6f89c2ee4287c65b44e52b4cb503fa5b2aa927ad",
+      "restart_count": 0,
+      "oom_killed": false,
+      "cgroups": {
+        "memory.peak": "176619520",
+        "memory.current": "175546368",
+        "memory.max": "max",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    }
+  ],
+  "prior_capped_evidence": "reports/phase2_cpu_20261114/metrics.json",
+  "prior_capped_app_tree_matches_current": true,
+  "prior_capped_profile_matches_current": true
+}

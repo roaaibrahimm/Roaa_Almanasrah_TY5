@@ -1,0 +1,17 @@
+{
+  "running_containers": [
+    "ty5-app-1 Up 4 hours (healthy)",
+    "ty5-qdrant-1 Up 9 hours (healthy)",
+    "phase4-pgvector Up 9 hours (healthy)",
+    "phase4-qdrant Up 9 hours (healthy)"
+  ],
+  "owned_test_containers_stopped": true,
+  "volumes_models_or_user_data_deleted": false,
+  "power_assertion": {
+    "kind": "temporary process-only assertion; no persistent power settings",
+    "active": false,
+    "released": true,
+    "started_utc": "2026-11-14T15:52:51.519537+00:00",
+    "finished_utc": "2026-11-14T16:00:26.867090+00:00"
+  }
+}

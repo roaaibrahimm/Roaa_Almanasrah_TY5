@@ -27,3 +27,12 @@ six pages rendered; updated evidence/limitations pages visually inspected.
 Original JPEG logos and SHA256 provenance are in [assets/PROVENANCE.md](assets/PROVENANCE.md).
 All six pages were rendered locally for review; title/architecture/evidence pages inspected.
 Slide5 explicitly states that Set B is unavailable and describes actual Set A limitations.
+
+
+Final submission refresh1c74859:builder now prefers
+reports/submission_release_20261114/report.json and tests.xml,then historical
+Phase2 fallbacks. Six slides:27/27 QA,81/90 fields,ask p95 10.2s (10.247 raw),
+146 tests,SetB unavailable,all10 reviewed,physical8GB unverified. Removed obsolete
+local-commits-only footer after final publication authorization. Allsix raster
+pages decoded and inspected;updated pages4/6 individually reviewed. Original
+logos/layout retained. No visual GitHub-site inspection is claimed.

@@ -1,5 +1,44 @@
 # Set A development evaluation
 
+
+## Final submission remeasurement — 14 November 2026
+
+Fresh clean committed source `3b7462b`, same application behavior `f91c9f3`;
+isolated `ty5-submission-final` on8007 with fresh volumes. All31 QA,10 uploads,
+6 action scenarios, unchanged official evaluator/inputs. No production code
+changed in this release. Later presentation commit `1c74859` uses these results.
+
+| Measure | Fresh submission result |
+|---|---:|
+| Answers / gold file+page citations | 27/27 /27/27 |
+| Cross-language / refusals / role leaks | 3/3 /4/4 /0 |
+| Extraction / exact / schema-valid | 81/90 /6/10 /8/10 |
+| Review:wrong flagged / right flagged | 4/4 /6/6;all10 reviewed |
+| Agent scenarios / checks | 6/6 /19/19 |
+| Tests / real API+restart checks | 146 (85app+61harness) /26/26 |
+| Ask p50 /p95 /max | 0.242 /10.247 /11.219s |
+| Extraction p50 /p95 /max | 7.551 /9.047 /9.047s |
+| Fresh-volume ingestion /total full run | 66.3 /208.8s |
+
+17 ready,50 chunks,14 text/3 OCR;no duplicate re-ingestion. Zero observed
+API errors/timeouts/contract violations or unauthorized proposals; intentional
+404/422 negative-contract probes are expected.146 tests passed in15.522s.
+Logs and raw argv:[submission_release_20261114](../reports/submission_release_20261114/README.md).
+
+Fresh default-container peak snapshot:app539,328,512bytes,Qdrant176,619,520bytes;
+no swap/OOM/unexpected restart before deliberate restart. Native Ollama0.40.13,
+both required models loaded with VRAM0. This is not total system peak RSS.
+The previous5.5GiB capped experiment remains equivalent app/profile source
+evidence (3.9381GiB independent peak sum,CPU first26/27/warm27/27);not rerun.
+Physical8GB not certified. Build/model caches existed;no fresh-OS claim.
+
+One manual imports probe incorrectly rebound the name `app` to its package;
+corrected command verifies all imports/eight routes. No product repair needed.
+First/corrected probe are retained in imports.json. Main8000 index/actions and
+Phase4 preserved;owned test containers stopped without deleting data/models.
+The following Phase2/Phase1 results remain historical measurements,not reruns.
+
+
 ## Final Phase 2 measurements — 14 November 2026
 
 Application: `d25cf22` + `48b106c` + `f91c9f3`. Tested clean-source HEAD

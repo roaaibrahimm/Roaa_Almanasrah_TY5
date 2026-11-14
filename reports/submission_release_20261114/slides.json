@@ -1,0 +1,56 @@
+{
+  "pages": 6,
+  "encrypted": false,
+  "sha256": "c46671e27ede50bc4fd5b135f7fb43e2a785888d95825bc125e4a0c51e4f07b0",
+  "page_images_decoded": [
+    {
+      "page": 1,
+      "raster_size": [
+        1920,
+        1080
+      ],
+      "image_count": 1
+    },
+    {
+      "page": 2,
+      "raster_size": [
+        1920,
+        1080
+      ],
+      "image_count": 1
+    },
+    {
+      "page": 3,
+      "raster_size": [
+        1920,
+        1080
+      ],
+      "image_count": 1
+    },
+    {
+      "page": 4,
+      "raster_size": [
+        1920,
+        1080
+      ],
+      "image_count": 1
+    },
+    {
+      "page": 5,
+      "raster_size": [
+        1920,
+        1080
+      ],
+      "image_count": 1
+    },
+    {
+      "page": 6,
+      "raster_size": [
+        1920,
+        1080
+      ],
+      "image_count": 1
+    }
+  ],
+  "rebuild_required": false
+}

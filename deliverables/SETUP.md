@@ -1,11 +1,13 @@
-# Run and verify TY5-17
+# Start and verify TY5-17
 
-After shutdown, continue from [RESUME.md](RESUME.md). Sources, reports, commits,
-models and named data volumes persist. Full stack also passed a5.5 GiB capped CPU
-test without swap/OOM; see [resource evidence](../reports/phase2_cpu_20261114/README.md).
-This excludes host OS/VM overhead and is not a physical8 GB laptop test.
+**Prerequisites:** Git, Docker/Compose v2.24+, host Ollama, and Python 3.11+
+for host tests. Docker includes Python and Tesseract Arabic/English. Download
+dependencies/models once before offline use. Required weights total 1.625 GB;
+no cloud inference. Tested host: i7-12700H/32 GB, CPU only. Physical 8 GB is unverified.
 
-Use a clean checkout of this private repository. Docker Desktop/Engine with Compose v2.24+ and host Ollama are required. Development used an i7-12700H/32 GB, CPU inference; the 8 GB client target is not yet runtime-verified. Exact model sizes and measurements: [MODELS.md](MODELS.md), [EVALUATION.md](EVALUATION.md).
+## Start (from a clean clone)
+
+Start Docker Desktop/Engine and host Ollama (`ollama serve` if needed), then:
 
 ```bash
 ollama pull qwen2.5:1.5b
@@ -13,103 +15,40 @@ ollama pull qwen3-embedding:0.6b
 cd project
 docker compose up --build -d
 curl http://localhost:8000/health
-curl -X POST http://localhost:8000/ingest -H "Content-Type: application/json" -d '{}'
+curl -X POST http://localhost:8000/ingest -H 'Content-Type: application/json' -d '{}'
 curl http://localhost:8000/ingest/status
 ```
 
-Wait for `done=true` and all17 files ready (50 chunks;14 text/3 OCR).
-Final clean local checkout at `e281042` matches all33 application sources; no
-local `.env` or user state copied. Fresh-volume deployment was initially tested
-at `8ffb6eb`, then locally fast-forwarded/rebuilt for `f91c9f3` without erasing
-its index. Final full report:27/27 QA,81/90 fields,6/6 agent;146 tests and26/26
-API/restart checks. See reports/phase2_release_final_20261114 and
-phase2_verification_20261114. Final native cached ingestion5.1s; CPU fresh
-ingestion85.4s. Host model files/Docker caches already existed; not a fresh OS.
-Health is liveness, not dependency readiness. On Linux expose host Ollama using
-OLLAMA_HOST=0.0.0.0. Docker includes Tesseract ara+eng. No cloud AI backend.
+PowerShell: use `curl.exe`. Wait for `done=true`, 17 files ready, 50 chunks
+(14 text/3 OCR). `/health` is liveness, not model readiness. Linux host Ollama
+must listen with `OLLAMA_HOST=0.0.0.0`; Docker reaches `host.docker.internal`.
+No `.env` is required. Optional overrides use `project/.env.example`; never
+commit `.env`. Source/config/schema mounts are read-only; action/index state
+persists in named volumes. `docker compose stop` preserves them.
 
-From repository root, install host test/harness dependencies and verify:
-
-```bash
-bash scripts/setup_venv.sh
-.venv/bin/python scripts/run_tests.py
-.venv/bin/python tools/harness/run_eval.py --wait-health 60 --set project/eval/set_a_dev.json --extract-dir project/data/extract_dev --labels project/data/extract_dev/labels.json --schemas project/schemas --action project/config/action.json --agent project/eval/agent_scenarios.json --ingest --label verify --out reports/verify
-```
-
-Windows: use scripts/setup_venv.ps1 and .venv/Scripts/python.exe. This development session uses the existing .venv-1/Scripts/python.exe. Use curl.exe in PowerShell. Native fallback: scripts/run_local.ps1 or run_local.sh; install Tesseract ara+eng and set TESSERACT_CMD if outside PATH.
-
-Windows tests with this checkout's complete environment, from repository root:
-`.\.venv-1\Scripts\python.exe scripts\run_tests.py`.
-From inside `project/`, use:
+## Tests (PowerShell, repository root)
 
 ```powershell
-..\.venv-1\Scripts\python.exe ..\scripts\run_tests.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r project/requirements.txt -r project/requirements-dev.txt -r tools/harness/requirements.txt
+.\.venv\Scripts\python.exe scripts/run_tests.py -q
 ```
 
-The runner gives each invocation separate temporary files and cache. This avoids
-WinError5 when a sandbox and the user share TEMP/USERNAME but old pytest folders
-belong to the sandbox account. Existing temp folders/ACLs are not changed. Use the
-Python environment containing the dependencies; the currently activated `.venv`
-in this development checkout is incomplete. Pytest arguments and exit status are
-preserved. No Docker or model service is needed for these tests.
+In the existing development workspace use its complete `.venv-1` interpreter
+instead of the older incomplete `.venv`; do not recreate environments merely
+to rerun tests. Linux: use `bash scripts/setup_venv.sh`, then
+`.venv/bin/python scripts/run_tests.py -q`. No model service needed for unit tests.
 
-Copy project/.env.example to project/.env only to override defaults (never commit .env). Paths are relative to project/. State persists in app_state and qdrant_data volumes; native state in project/state. Ingest again after source/config/model changes. Unregistered files fail closed until configured with a category. Repeat action evaluation needs fresh claim IDs or isolated state: an already paid claim intentionally cannot execute again.
+Fresh release: 146 tests (85 app + 61 harness), 27/27 Set A answers/citations,
+81/90 fields, 6/6 agent and 26/26 API/restart checks. All 10 extraction documents
+still reviewed. Set B/live change request unavailable; confidence is not calibrated.
 
-Troubleshooting: inspect docker compose logs app; missing/down Ollama or Qdrant produces JSON 503 where used. Check Ollama tags and host reachability; PDF/OCR failures appear per file. API is a local training interface without authenticated identities; decisions create local payout records. Development targets are met in the release report; handwriting, unseen wording and all development extraction inputs still need review. Use measured report values, not just passing tests.
+Full Set A/action/restart and CPU commands: [VERIFICATION.md](VERIFICATION.md).
+Use an isolated Compose name, unique output directory and fresh fictional
+claim IDs; action evaluation creates local records and rejects repeat payouts.
+Models/settings: [MODELS.md](MODELS.md). Results: [EVALUATION.md](EVALUATION.md).
 
-The optional measured3b chat uses the same Qwen3 embedding: run
-`scripts/pull_models.ps1 -Tier A` (or `bash scripts/pull_models.sh A`) and set
-CHAT_MODEL=qwen2.5:3b in project/.env. BGE is an experiment, not a required runtime
-download. Windows setup/download scripts fail on native-command errors; evaluation
-returns the official harness exit code. Optional VLM downloads are for the separate
-component experiment until a complete measured result justifies runtime integration.
-
-
-## Reproduce in isolated state (PowerShell, repository root)
-
-Use a new Compose name and output path on each independent run. These commands
-create fictional local action records; never run action smoke tests on real
-customer state. Keep the laptop awake during measurements. Existing host weights
-must be present; no user data/model/volume deletion is required.
-
-```powershell
-$env:API_PORT = '8005'
-docker compose -p ty5-review -f project/docker-compose.yml up --build -d
-.\.venv-1\Scripts\python.exe scripts/run_tests.py -q
-.\.venv-1\Scripts\python.exe tools/harness/run_eval.py --base-url http://localhost:8005 --wait-health 60 --set project/eval/set_a_dev.json --extract-dir project/data/extract_dev --labels project/data/extract_dev/labels.json --schemas project/schemas --action project/config/action.json --agent project/eval/agent_scenarios.json --ingest --label review --out reports/review_new
-.\.venv-1\Scripts\python.exe scripts/verify_deployment.py --base-url http://localhost:8005 --out reports/review_api_new.json --stage initial
-docker compose -p ty5-review -f project/docker-compose.yml restart app
-# Wait until /health returns status=ok before the restarted stage.
-.\.venv-1\Scripts\python.exe scripts/verify_deployment.py --base-url http://localhost:8005 --out reports/review_api_new.json --stage restarted
-docker compose -p ty5-review -f project/docker-compose.yml stop
-Remove-Item Env:API_PORT
-```
-
-On a reused isolated action database, use a scenario COPY with new fictional
-claim IDs, as retained in reports/phase2_release_final_20261114/agent_scenarios.json.
-Do not change the official scenarios, clear payouts or overwrite saved reports.
-The API smoke verifier requires unique output paths; its restarted stage updates
-the report created by its initial stage.
-
-## Isolated CPU envelope
-
-The tested profile uses a separate Linux Ollama service and read-only existing
-weights. Native host Ollama may remain running; its memory is outside this test.
-Use a new name/report path for a new independent measurement.
-
-```powershell
-$env:API_PORT = '8006'
-$env:OLLAMA_MODELS_HOST = 'C:/Users/JCC/.ollama/models'
-$env:CPU_OLLAMA_IMAGE = 'ollama/ollama@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592'
-docker compose -p ty5-review-cpu -f project/docker-compose.yml -f project/docker-compose.cpu-test.yml up --build -d
-.\.venv-1\Scripts\python.exe tools/harness/run_eval.py --base-url http://localhost:8006 --wait-health 60 --set project/eval/set_a_dev.json --extract-dir project/data/extract_dev --labels project/data/extract_dev/labels.json --schemas project/schemas --action project/config/action.json --agent project/eval/agent_scenarios.json --ingest --label review_cpu --out reports/review_cpu_new
-.\.venv-1\Scripts\python.exe scripts/capture_cpu_envelope.py --project ty5-review-cpu --out reports/review_cpu_new/metrics.json
-.\.venv-1\Scripts\python.exe tools/harness/run_eval.py --base-url http://localhost:8006 --wait-health 60 --set project/eval/set_a_dev.json --schemas project/schemas --action project/config/action.json --skip-extract --label review_cpu_warm --out reports/review_cpu_warm_new
-docker compose -p ty5-review-cpu -f project/docker-compose.yml -f project/docker-compose.cpu-test.yml stop
-Remove-Item Env:API_PORT,Env:OLLAMA_MODELS_HOST,Env:CPU_OLLAMA_IMAGE
-```
-
-Record cgroup peaks before any restart (restart resets lifetime counters).
-The 5.5 GiB limit excludes Windows/Linux VM/OS overhead; an actual8 GB host has
-not been tested. Compare both first and warm QA, not just the best score.
-After any restart, wait for API and Ollama readiness before probing model calls.
+Troubleshooting: `docker compose logs app`; check host Ollama tags/reachability
+and per-file ingest status. Dependency failures return JSON 503. Native fallback:
+`scripts/run_local.ps1`/`.sh` requires local Tesseract ara+eng. The API is a
+training interface without authenticated approvers or external money transfers.

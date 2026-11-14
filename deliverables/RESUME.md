@@ -1,21 +1,26 @@
-# Phase 2 verified handover — 14 November 2026
+# Final submission checkpoint — 14 November 2026
 
-Phase 2 implementation and available verification are complete. Start with
-[the Arabic final review](PHASE2_FINAL_REVIEW_AR.md), [evaluation](EVALUATION.md)
-and `git status`. All commits are local. Never push, tag, rewrite history or
-erase action/index volumes. Preserve the owner's unrelated untracked files and
-the earlier Arabic work reports.
+## Final submission verification — 14 November 2026
+
+The user explicitly authorized final publication to the verified private
+`roaaibrahimm/Roaa_Almanasrah_TY5`, branch `main`. This supersedes the earlier
+Phase2 no-push restriction only for this final submission. No force push,
+history rewrite, new historical tag or fabricated change-request branch.
+Read [FINAL_SUBMISSION_AUDIT_AR.md](FINAL_SUBMISSION_AUDIT_AR.md) and
+[REQUIREMENTS_AUDIT.md](REQUIREMENTS_AUDIT.md). Publication is a separate gate:
+local commits alone are not proof that GitHub received them.
+Preserve original untracked files, historical reports and all persistent state.
 
 ## Verified state
 
-- Application commits: `d25cf22`, `48b106c`, `f91c9f3`; presentation `5151c2e`.
-- Final clean-source default run: **27/27 answers and citations, 3/3 bilingual,
+- Application commits: `d25cf22`, `48b106c`, `f91c9f3`; latest presentation `1c74859`.
+- Fresh final submission run (same application, clean3b7462b checkout): **27/27 answers and citations, 3/3 bilingual,
   81/90 extraction fields, 6/10 exact, 8/10 schema-valid, 6/6 agent scenarios
   and 19/19 checks, 4/4 refusals, zero leaks/errors/timeouts/contracts**.
 - 17/17 documents, 50 chunks, 14 text/3 OCR; re-ingestion has no duplicates.
 - **146 tests** (85 application + 61 unchanged official harness) pass; latest
-  clean-checkout JUnit and **26/26 API/restart checks** are in
-  `reports/phase2_verification_20261114/`.
+  release JUnit and **26/26 API/restart checks** are in
+  `reports/submission_release_20261114/`.
 - Capped CPU full run: 26/27 QA, 81/90 fields, 6/6 actions; immediate complete
   warm QA repeat: 27/27. One scanned-question generation varies; both retained.
 - Limits app 1 GiB + Qdrant 0.5 GiB + Ollama 4 GiB = 5.5 GiB. Sum of individual
@@ -28,10 +33,10 @@ the earlier Arabic work reports.
 
 Main `ty5` on port 8000 has the final application and remains healthy. Its
 17-file index and six action records were unchanged by the rebuild. Phase 4
-services remain running. Only the nine Phase 2 test containers were stopped;
+services remain running. The nine earlier Phase2 and two new submission test containers were stopped;
 their volumes, all model files and the clean local clone remain intact.
 No benchmark/download job or temporary power assertion remains active.
-Evidence: `reports/phase2_verification_20261114/runtime_final.json`.
+Evidence: `reports/submission_release_20261114/runtime_final.json`.
 
 Start Docker Desktop and host Ollama, then from repository root:
 
@@ -44,8 +49,8 @@ Set-Location ..
 ```
 
 Use the explicit complete interpreter above; the older activated `.venv` in this
-workspace is incomplete. [SETUP.md](SETUP.md) includes ingestion, isolated full
-evaluation, restart and CPU reproduction commands. Use new report paths and
+workspace is incomplete. [SETUP.md](SETUP.md) is the short startup guide; [VERIFICATION.md](VERIFICATION.md)
+contains isolated full evaluation, restart and CPU reproduction commands. Use new report paths and
 isolated state/fresh fictional claim IDs for action evaluation.
 
 ## Remaining external work and limits

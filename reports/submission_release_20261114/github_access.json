@@ -1,0 +1,90 @@
+{
+  "stage": "access",
+  "repository": "roaaibrahimm/Roaa_Almanasrah_TY5",
+  "html_url": "https://github.com/roaaibrahimm/Roaa_Almanasrah_TY5",
+  "private": true,
+  "visibility": "private",
+  "default_branch": "main",
+  "authenticated_login": "roaaibrahimm",
+  "authenticated_is_owner": true,
+  "permissions": {
+    "admin": true,
+    "maintain": true,
+    "push": true,
+    "triage": true,
+    "pull": true
+  },
+  "archived": false,
+  "remote_main_sha": "962afcebe3405ebb3e0e7543fbb3cff85d5681cf",
+  "branch_protected": false,
+  "tags": [
+    {
+      "name": "a-submit",
+      "sha": "962afcebe3405ebb3e0e7543fbb3cff85d5681cf"
+    }
+  ],
+  "collaborators": [
+    {
+      "login": "Ahmad-Cyborg",
+      "role_name": "write",
+      "permissions": {
+        "admin": false,
+        "maintain": false,
+        "push": true,
+        "triage": true,
+        "pull": true
+      }
+    },
+    {
+      "login": "roaaibrahimm",
+      "role_name": "admin",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      }
+    }
+  ],
+  "pending_invitation_count": 2,
+  "pending_invitees": [
+    {
+      "login": "tahircyborg",
+      "permissions": "write"
+    },
+    {
+      "login": "EmranAI7",
+      "permissions": "write"
+    }
+  ],
+  "instructor_access_checks": [
+    {
+      "instructor_email_from_official_readme": "Ahmad.Salman@cyborg-automation.com",
+      "public_email_search_http": 200,
+      "public_email_matches": [],
+      "matching_collaborators": [],
+      "exact_email_pending_invitation": false,
+      "access_verifiable_by_exact_identity": false
+    },
+    {
+      "instructor_email_from_official_readme": "Emran.Abed.Aljawad@cyborg-automation.com",
+      "public_email_search_http": 200,
+      "public_email_matches": [],
+      "matching_collaborators": [],
+      "exact_email_pending_invitation": false,
+      "access_verifiable_by_exact_identity": false
+    },
+    {
+      "instructor_email_from_official_readme": "Tahir.Iftikhar@cyborg-automation.com",
+      "public_email_search_http": 200,
+      "public_email_matches": [],
+      "matching_collaborators": [],
+      "exact_email_pending_invitation": false,
+      "access_verifiable_by_exact_identity": false
+    }
+  ],
+  "access_changed": false,
+  "github_cli_available": false,
+  "auth_method": "existing Git Credential Manager; secret stays in memory"
+}

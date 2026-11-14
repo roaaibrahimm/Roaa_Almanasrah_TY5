@@ -1,6 +1,6 @@
 # TY5-17 handover
 
-Start with [the final Arabic Phase 2 report](PHASE2_FINAL_REVIEW_AR.md) and
+Start with [the final submission audit](FINAL_SUBMISSION_AUDIT_AR.md) and
 [RESUME.md](RESUME.md). Default full evaluation:27/27 answers/citations,
 81/90 fields,6/6 agent,4/4 refusals,zero leaks;146 automated tests and26/26
 API/restart checks. CPU first full26/27,warm full QA27/27. All10 extraction
@@ -8,6 +8,8 @@ documents still reviewed. Physical8 GB and real SetB/change request remain pendi
 
 | File | Content |
 |---|---|
+| FINAL_SUBMISSION_AUDIT_AR.md / REQUIREMENTS_AUDIT.md | Release gates, R1–R8 and publication verification |
+| VERIFICATION.md | Detailed isolated deployment and CPU commands |
 | PHASE2_FINAL_REVIEW_AR.md | Detailed Arabic review, before/after, commits, limits and commands |
 | SETUP.md / RESUME.md | Startup, isolated evaluation, restart and shutdown checkpoint |
 | MODELS.md | Exact model tags/sizes, CPU settings and resource measurements |
@@ -19,6 +21,7 @@ documents still reviewed. Physical8 GB and real SetB/change request remain pendi
 | slides.pdf / SLIDES_README.md | Six verified slides and reproducible builder |
 
 Previous Arabic work reports remain preserved under their original filenames.
-All commits remain local. No push, tag, assignment/harness/client-input change
+Final push to the verified private origin/main is authorized after release gates.
+No history rewrite,new historical tag,assignment/harness/client-input change
 or external payout. Main8000 and Phase4 healthy; owned test stacks stopped with
 their data/models intact.
