@@ -18,7 +18,7 @@ from app.config import Settings
 from app.core import ClientConfig
 from app.infrastructure.ollama import Ollama
 from app.extraction.pipeline import Extractor
-from app.extraction.validation import validate_fields
+from app.extraction.validation import assess_review
 import app.extraction.pipeline as pipeline
 import app.extraction.receipt_layout as receipts
 from app.ingestion.ocr import OCR
@@ -39,6 +39,7 @@ def main():
     original_ocr = OCR.read
     original_form = pipeline.read_form
     original_receipt = receipts.receipt_rows
+    original_review = pipeline.assess_review
 
     def read_ocr(reader, image, **kwargs):
         result = original_ocr(reader, image, **kwargs)
@@ -62,21 +63,18 @@ def main():
             trace["model"].append(result)
             return result
 
+    def review(*args, **kwargs):
+        reasons = original_review(*args, **kwargs)
+        trace["review_reasons"] = asdict(reasons)
+        return reasons
+
     source = Path(args.file)
     started = time.perf_counter()
     with patch.object(OCR, "read", read_ocr), patch.object(pipeline, "read_form", read_form), \
-            patch.object(receipts, "receipt_rows", receipt_rows):
+            patch.object(receipts, "receipt_rows", receipt_rows), patch.object(pipeline, "assess_review", review):
         result = Extractor(settings, config, Model(settings)).extract(source.read_bytes(), source.name, args.doc_type)
     trace["result"] = result.model_dump()
     trace["seconds"] = time.perf_counter() - started
-    invalid = validate_fields(result.fields, config.schemas[args.doc_type])
-    trace["review_reasons"] = {
-        "invalid_or_inconsistent": sorted(invalid),
-        "missing_required": [key for key, value in result.fields.items() if value is None and key in invalid],
-        "weak_evidence": [key for key, score in result.field_confidence.items() if score < .65
-            and not (key == "email" and result.fields[key] is None and key not in invalid)],
-        "currency_policy": result.fields.get("currency") == "USD",
-    }
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(trace, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Private extraction trace saved", flush=True)

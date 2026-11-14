@@ -28,6 +28,7 @@ class Page:
     route: str
     quality: float = 1.0
     original_text: str | None = None
+    words: list[dict] | None = None
 
 
 class HTMLText(HTMLParser):
@@ -104,7 +105,8 @@ def load(path: Path, settings: Settings, ocr: OCR) -> list[Page]:
                 recovered = result.text
                 if text.strip() and len(text.strip()) > 30 and text.strip() not in recovered:
                     recovered = text + "\n" + recovered
-                pages.append(Page(i + 1, recovered, "ocr", result.quality, original_text=text or recovered))
+                pages.append(Page(i + 1, recovered, "ocr", result.quality,
+                                  original_text=text or recovered, words=result.words))
             else:
                 pages.append(Page(i + 1, linearize_tables(text), "text", original_text=text))
         return pages
@@ -117,7 +119,7 @@ def load(path: Path, settings: Settings, ocr: OCR) -> list[Page]:
                 result = ocr.read(upright)
             finally:
                 upright.close()
-        return [Page(None, result.text, "ocr", result.quality)]
+        return [Page(None, result.text, "ocr", result.quality, words=result.words)]
     if suffix == ".docx":
         document = Document(path)
         parts = []

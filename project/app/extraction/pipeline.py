@@ -13,10 +13,11 @@ from pypdf.errors import PdfReadError
 
 from app.config import Settings
 from app.core import ClientConfig, ServiceError
-from app.extraction.validation import evidence_score, normalize_value, validate_fields
+from app.extraction.validation import (assess_review, evidence_score, normalize_value,
+                                       personal_value_supported, validate_fields)
 from app.extraction.form_layout import Reading, read_form
 from app.extraction.labelled import labelled_values
-from app.extraction.receipt_layout import read_receipt
+from app.extraction.receipt_layout import branch_from_words, read_receipt
 from jsonschema import Draft202012Validator, FormatChecker
 from app.infrastructure.ollama import Ollama
 from app.ingestion.loaders import load, pdf_image
@@ -64,6 +65,9 @@ class Extractor:
                             layout = read_form(image, self.settings, pages[0].text)
                         else:
                             layout, regional_text = read_receipt(image, pages[0].text)
+                            printed_branch = branch_from_words(pages[0].words or [])
+                            if printed_branch and printed_branch.score >= .65:
+                                layout["branch"] = printed_branch
                         if self.settings.ocr_langs != "eng":
                             latin_text = OCR(replace(self.settings,ocr_langs="eng")).read(image).text
                         if kind == "receipt" and re.search(r"[\u0600-\u06ff]",pages[0].text):
@@ -99,6 +103,9 @@ class Extractor:
         for key, value in fields.items():
             if value is not None and evidence_score(value, evidence_text, quality) == 0:
                 fields[key] = None
+            if (fields[key] is not None and key in {"claimant_name", "email", "mobile", "waybill_number"}
+                    and not personal_value_supported(key, fields[key], evidence_text)):
+                fields[key] = None
         fields.update(labelled_values(text, kind))
         # A dedicated Latin pass can recover identifiers without replacing valid
         # Arabic names or choosing between contradictory valid identifiers.
@@ -107,13 +114,25 @@ class Extractor:
                     schema["properties"][key],format_checker=FormatChecker()).iter_errors(fields[key])):
                 fields[key] = value
         selected_layout = {}
+        conflicts = set()
         for key, reading in layout.items():
             candidate = normalize_value(reading.value, schema["properties"][key])
             validator = Draft202012Validator(schema["properties"][key],format_checker=FormatChecker())
             valid = not list(validator.iter_errors(candidate))
+            if (valid and candidate != fields[key] and fields[key] is not None
+                    and reading.score >= .65
+                    and evidence_score(fields[key], evidence_text, quality) >= .65):
+                conflicts.add(key)
             use = key in {"claim_type", "currency"} or (fields[key] is None and valid)
             if kind == "form" and key == "claimant_name" and candidate and reading.score > .3:
                 use = True
+            if kind == "form" and key in {"claimant_name", "email", "mobile", "waybill_number"}:
+                # Weak OCR may not replace a literal personal value or fill an
+                # unknown one with a model-like spelling guess.
+                if fields[key] is not None and personal_value_supported(key, fields[key], evidence_text):
+                    use = False
+                elif reading.score < .65:
+                    use = False
             if kind == "form" and key in {"declared_value","weight_kg"} and valid:
                 use = use or reading.score >= .8
             if kind == "receipt" and valid:
@@ -128,8 +147,6 @@ class Extractor:
                       for k, v in fields.items()}
         for key, reading in selected_layout.items():
             confidence[key] = reading.score if key not in invalid else 0.
-        # Null email is schema-permitted, but absence itself is not calibrated evidence.
-        uncertain = any(score < .65 for k, score in confidence.items()
-                        if not (k == "email" and fields[k] is None and k not in invalid))
-        review = bool(invalid or uncertain or fields.get("currency") == "USD")
-        return ExtractResponse(doc_type=kind, fields=fields, needs_review=review, field_confidence=confidence)
+        reasons = assess_review(fields, schema, confidence, conflicts)
+        return ExtractResponse(doc_type=kind, fields=fields, needs_review=reasons.needs_review,
+                               field_confidence=confidence)

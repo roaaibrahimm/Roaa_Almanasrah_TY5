@@ -29,6 +29,40 @@ class ReceiptRow:
     description: Reading
 
 
+def branch_from_words(words: list[dict]) -> Reading | None:
+    """Read a spatially adjacent printed Branch value, excluding distant dust.
+
+    A real short final word (e.g. a terminal letter) is retained. No branch
+    directory, known place spelling or customer value is used to correct text.
+    """
+    readings = []
+    for label in words:
+        if str(label["text"]).strip(" .:;|‘’").casefold() != "branch":
+            continue
+        height = max(1, label["height"])
+        line = sorted((word for word in words
+            if word["left"] >= label["left"] + label["width"]
+            and abs(word["top"] + word["height"] / 2 - label["top"] - height / 2) <= height),
+            key=lambda word: word["left"])
+        selected = []
+        edge = label["left"] + label["width"]
+        for word in line:
+            text = str(word["text"]).strip(" .,:;|‘’")
+            reference = max(height, selected[0]["height"]) if selected else height
+            if word["left"] - edge > 2 * reference:
+                break
+            if not text or word["height"] < .4 * reference:
+                continue
+            selected.append({**word, "text": text})
+            edge = word["left"] + word["width"]
+        if 1 <= len(selected) <= 6:
+            readings.append(Reading(" ".join(word["text"] for word in selected),
+                                    min(max(0, float(word["conf"])) for word in selected) / 100))
+    if len({reading.value for reading in readings}) != 1:
+        return None
+    return max(readings, key=lambda reading: reading.score)
+
+
 def receipt_canvas(image: Image.Image) -> np.ndarray:
     """Flatten illumination after finding a photographed sheet, retaining gray ink."""
     gray = np.array(ImageOps.grayscale(ImageOps.exif_transpose(image)))

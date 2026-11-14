@@ -1,5 +1,5 @@
 from app.extraction.form_layout import Reading
-from app.extraction.receipt_layout import ReceiptRow,number_reading,parse_rows
+from app.extraction.receipt_layout import ReceiptRow,branch_from_words,number_reading,parse_rows
 
 
 def row(text,number="",description=None,latin=""):
@@ -64,3 +64,20 @@ def test_missing_total_text_does_not_count_numeric_crop_twice():
     result = parse_rows([source])
     assert result["total_amount"].value == 17.66
     assert result["total_amount"].score < source.latin.score
+
+
+def test_branch_word_geometry_excludes_distant_specks_but_keeps_a_real_terminal_letter():
+    def word(text, x, width, height=20, conf=90):
+        return {"text": text, "left": x, "top": 10, "width": width, "height": height, "conf": conf}
+    words = [word("Branch:", 10, 60), word("North", 82, 52), word("Gate", 143, 43),
+             word("A", 196, 15), word("i", 340, 3, 5, 70)]
+    reading = branch_from_words(words)
+    assert reading and reading.value == "North Gate A" and reading.score == .9
+    assert branch_from_words([word("Department:", 10, 60), word("North", 82, 52)]) is None
+
+
+def test_conflicting_printed_branch_headers_are_not_resolved_by_a_directory_guess():
+    def row(text, y):
+        return [{"text": "Branch:", "left": 10, "top": y, "width": 60, "height": 20, "conf": 90},
+                {"text": text, "left": 82, "top": y, "width": 70, "height": 20, "conf": 90}]
+    assert branch_from_words(row("North", 10) + row("South", 100)) is None

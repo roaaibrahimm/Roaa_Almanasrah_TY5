@@ -5,6 +5,7 @@ import math
 import re
 import unicodedata
 from datetime import datetime
+from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
 
@@ -72,7 +73,20 @@ def normalize_value(value: Any, spec: dict) -> Any:
     return value
 
 
-def validate_fields(fields: dict, schema: dict) -> set[str]:
+def personal_value_supported(key: str, value: str, text: str) -> bool:
+    """Do not authorize a full name from a token inside an email or an ID fragment.
+
+    Only whitespace/Unicode/digit normalization is allowed here. This never
+    repairs guessed letters/digits or transliterates a customer's identity.
+    Schema-fixed identifier glyph recovery remains in labelled_values.
+    """
+    source, target = normalize(digits(text)), normalize(digits(str(value)))
+    if key != "claimant_name":
+        source, target = re.sub(r"\s+", "", source), re.sub(r"\s+", "", target)
+    return bool(target) and target in source
+
+
+def schema_invalid(fields: dict, schema: dict) -> set[str]:
     invalid = set()
     for err in Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(fields):
         invalid.add(str(next(iter(err.path), "*")))
@@ -82,6 +96,11 @@ def validate_fields(fields: dict, schema: dict) -> set[str]:
             invalid.add(key)
         if isinstance(value, str) and not value.strip():
             invalid.add(key)
+    return invalid
+
+
+def arithmetic_invalid(fields: dict) -> set[str]:
+    invalid = set()
     if "items" in fields and isinstance(fields["items"], list):
         try:
             total = sum(Decimal(str(i["amount"])) for i in fields["items"])
@@ -91,6 +110,43 @@ def validate_fields(fields: dict, schema: dict) -> set[str]:
         except (TypeError, KeyError, ValueError, ArithmeticError):
             invalid.update({"items", "tax_amount", "total_amount"})
     return invalid
+
+
+def validate_fields(fields: dict, schema: dict) -> set[str]:
+    return schema_invalid(fields, schema) | arithmetic_invalid(fields)
+
+
+@dataclass(frozen=True)
+class ReviewReasons:
+    missing_required: tuple[str, ...]
+    invalid_schema: tuple[str, ...]
+    inconsistent_arithmetic: tuple[str, ...]
+    weak_evidence: tuple[str, ...]
+    currency_policy: tuple[str, ...]
+    conflicting_candidates: tuple[str, ...]
+
+    @property
+    def needs_review(self) -> bool:
+        return any((self.missing_required, self.invalid_schema, self.inconsistent_arithmetic,
+                    self.weak_evidence, self.currency_policy, self.conflicting_candidates))
+
+
+def assess_review(fields: dict, schema: dict, confidence: dict,
+                  conflicts=()) -> ReviewReasons:
+    """Explain existing conservative gates; scores remain uncalibrated support.
+
+    This internal structure is available to explicit private diagnostics, never
+    added to the fixed public response or ordinary logs. USD policy is unchanged.
+    """
+    invalid = schema_invalid(fields, schema)
+    missing = {key for key in schema.get("required", [])
+               if fields.get(key) is None and key in invalid}
+    weak = {key for key, score in confidence.items() if score < .65
+            and not (key == "email" and fields.get(key) is None and key not in invalid)}
+    return ReviewReasons(tuple(sorted(missing)), tuple(sorted(invalid)),
+                         tuple(sorted(arithmetic_invalid(fields))), tuple(sorted(weak)),
+                         ("USD requires policy review",) if fields.get("currency") == "USD" else (),
+                         tuple(sorted(set(conflicts))))
 
 
 def evidence_score(value: Any, text: str, ocr_quality: float) -> float:

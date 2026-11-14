@@ -1,7 +1,7 @@
 """Conservative typed readings from explicit labels, independent of model output."""
 import re
 
-from app.extraction.validation import date_iso, digits
+from app.extraction.validation import amount, date_iso, digits
 from app.text import normalize
 
 
@@ -24,6 +24,15 @@ def labelled_values(text: str, kind: str) -> dict:
         branch = re.findall(r"(?:الفرع|\bbranch)\s*[:：]\s*([^\n]+)",raw,re.I)
         if len(set(branch)) == 1:
             result["branch"] = branch[0].strip()
+        totals = set()
+        for line in raw.splitlines():
+            norm = normalize(line)
+            if re.search(r"\btotal\b|الاجمالي", norm) and not re.search(r"subtotal|الفرعي|المجموع", norm):
+                values = re.findall(r"(?<![\d.])\d+\.\d{2,3}(?![\d.])", norm)
+                if len(values) == 1:
+                    totals.add(float(values[0]))
+        if len(totals) == 1:
+            result["total_amount"] = totals.pop()
         aliases = {
             "payment_method": (r"payment|طريقه الدفع",{"cash":r"\bcash\b|نقد[اًا]","card":r"\bcard\b|بطاقه","account":r"\baccount\b|حساب"}),
             "currency": (r"currency|العمله",{"JOD":r"\bjod\b|دينار","USD":r"\busd\b|دولار"})}
@@ -43,12 +52,27 @@ def labelled_values(text: str, kind: str) -> dict:
             result["email"] = emails.pop().lower()
         elif "@" not in raw:
             result["email"] = None
-        normalized = normalize(raw)
         patterns = {
-            "declared_value": r"(?:declared val[ui]e|القيمه المصرح بها)\s*[:：]?\s*(\d+(?:\.\d+)?)",
-            "weight_kg": r"(?:weight\s*\(kg\)|الوزن\s*\(كغم\))\s*[:：]?\s*(\d+(?:\.\d+)?)"}
+            "declared_value": r"(?:declared val[ui]e|القيمه المصرح بها)\s*[:：]?\s*(.*)$",
+            "weight_kg": r"(?:weight\s*\(kg\)|الوزن\s*\(كغم\))\s*[:：]?\s*(.*)$"}
         for field, pattern in patterns.items():
-            values = set(re.findall(pattern, normalized))
+            # Keep the source line boundary. A numeric prefix of a broken value
+            # such as '4 2) 000' is not a reading of the complete labelled amount.
+            observed = [match[1] for line in raw.splitlines()
+                        if (match := re.search(pattern, normalize(line)))]
+            values = set()
+            for text in observed:
+                value = amount(text)
+                if value is None:
+                    # A complete printed decimal may be followed by isolated
+                    # OCR specks. Never turn separate integer fragments into it.
+                    decimals = re.findall(r"(?<![\d.])\d+\.\d+(?!\d)", text)
+                    if len(decimals) == 1:
+                        value = amount(decimals[0])
+                if value is not None:
+                    values.add(value)
             if len(values) == 1:
-                result[field] = float(values.pop())
+                result[field] = values.pop()
+            elif observed and not values:
+                result[field] = None
     return result

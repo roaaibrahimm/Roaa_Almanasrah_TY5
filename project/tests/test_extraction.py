@@ -5,7 +5,8 @@ import pytest
 from app.config import Settings
 from app.core import ClientConfig, ServiceError
 from app.extraction.pipeline import Extractor
-from app.extraction.validation import amount, date_iso, normalize_value, validate_fields
+from app.extraction.validation import (assess_review, amount, date_iso, normalize_value,
+                                       personal_value_supported, validate_fields)
 from app.extraction.labelled import labelled_values
 
 
@@ -73,6 +74,50 @@ def test_ambiguous_values_are_not_selected():
     source = "Declared value: 10.000\nDeclared value: 20.000\nDate 31/02/2026"
     assert "declared_value" not in labelled_values(source,"form")
     assert "incident_date" not in labelled_values(source,"form")
+
+
+def test_incomplete_labelled_amount_cannot_become_its_numeric_prefix():
+    fields = labelled_values("Declared value: 4 2) 000\nWeight (kg): 6.25", "form")
+    assert fields["declared_value"] is None
+    assert fields["weight_kg"] == 6.25
+    assert labelled_values("Declared value: 42.000 JOD", "form")["declared_value"] == 42
+    assert labelled_values("Declared value: 42.000. 1 8 i", "form")["declared_value"] == 42
+
+
+def test_printed_total_can_be_read_in_either_direction_but_is_never_recomputed():
+    assert labelled_values("TOTAL USD 43.170", "receipt")["total_amount"] == 43.17
+    assert labelled_values("43.170 الإجمالي (دينار)", "receipt")["total_amount"] == 43.17
+    assert "total_amount" not in labelled_values("Subtotal 43.170\nTax 6.907", "receipt")
+    assert "total_amount" not in labelled_values("TOTAL JOD 43.170\nTOTAL JOD 44.170", "receipt")
+
+
+def test_review_reasons_separate_policy_schema_arithmetic_and_uncertainty():
+    schema = ClientConfig.load(Settings()).schemas["receipt"]
+    fields = {"receipt_no": "SR-12345678", "receipt_date": "2026-10-01", "branch": "North Gate A",
+              "waybill_number": "XYZ987654321JO", "payment_method": "cash", "currency": "JOD",
+              "items": [{"description": "Archive copy", "amount": 10}], "tax_amount": 1.6, "total_amount": 11.6}
+    confidence = dict.fromkeys(fields, .9)
+    assert not assess_review(fields, schema, confidence).needs_review
+    usd = assess_review({**fields, "currency": "USD"}, schema, confidence)
+    assert usd.needs_review and usd.currency_policy and not usd.weak_evidence
+    wrong = assess_review({**fields, "total_amount": 12.6}, schema, confidence)
+    assert wrong.needs_review and "total_amount" in wrong.inconsistent_arithmetic
+    missing = assess_review({**fields, "waybill_number": None}, schema, confidence)
+    assert missing.missing_required == ("waybill_number",) and missing.invalid_schema
+    weak = assess_review(fields, schema, {**confidence, "branch": .64})
+    assert weak.needs_review and weak.weak_evidence == ("branch",)
+    conflict = assess_review(fields, schema, confidence, ["total_amount"])
+    assert conflict.needs_review and conflict.conflicting_candidates == ("total_amount",)
+
+
+def test_personal_values_need_literal_support_without_spelling_or_digit_guesses():
+    text = "اسم المطالب: نور رامي حسن\nEmail: nora.rami17@example.com\nPhone: 079 123 4567"
+    assert personal_value_supported("claimant_name", "نور رامي حسن", text)
+    assert not personal_value_supported("claimant_name", "Nora Rami", text)
+    assert personal_value_supported("email", "nora.rami17@example.com", text)
+    assert not personal_value_supported("email", "nora.rami@example.com", text)
+    assert personal_value_supported("mobile", "0791234567", text)
+    assert not personal_value_supported("mobile", "0791234568", text)
 
 
 def test_sparse_arabic_receipt_labels_require_unique_printed_values():
