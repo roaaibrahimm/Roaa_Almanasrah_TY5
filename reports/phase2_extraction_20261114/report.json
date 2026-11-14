@@ -1,0 +1,766 @@
+{
+  "meta": {
+    "harness_version": "1.0.0",
+    "label": "phase2_extraction_20261114",
+    "base_url": "http://localhost:8004",
+    "set": "project\\eval\\set_a_dev.json",
+    "labels": "project\\data\\extract_dev\\labels.json",
+    "agent": null,
+    "started": "2026-11-14T11:53:37+03:00",
+    "python": "3.13.0",
+    "timeouts": {
+      "health": 5.0,
+      "ask": 120.0,
+      "extract": 180.0,
+      "agent": 120.0,
+      "decision": 60.0,
+      "actions": 30.0,
+      "ingest": 60.0,
+      "ingest_status": 15.0
+    },
+    "argv": [
+      "--base-url",
+      "http://localhost:8004",
+      "--wait-health",
+      "60",
+      "--set",
+      "project\\eval\\set_a_dev.json",
+      "--skip-qa",
+      "--extract-dir",
+      "project\\data\\extract_dev",
+      "--labels",
+      "project\\data\\extract_dev\\labels.json",
+      "--schemas",
+      "project\\schemas",
+      "--label",
+      "phase2_extraction_20261114",
+      "--out",
+      "reports\\phase2_extraction_20261114"
+    ],
+    "finished": "2026-11-14T11:54:52+03:00",
+    "duration_s": 74.3,
+    "http_calls": 15,
+    "http_errors": {
+      "http_422": 1,
+      "http_404": 1
+    },
+    "service_reachable": true
+  },
+  "health": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "body": {
+      "status": "ok"
+    },
+    "contract_errors": [],
+    "seconds": 0.01
+  },
+  "ingest": null,
+  "extraction": {
+    "summary": {
+      "docs": 10,
+      "fields_total": 90,
+      "fields_correct": 79,
+      "field_accuracy": 0.8778,
+      "doc_exact": 4,
+      "doc_accuracy_mean": 0.8778,
+      "per_doc_type": {
+        "form": {
+          "correct": 44,
+          "total": 54,
+          "accuracy": 0.8148
+        },
+        "receipt": {
+          "correct": 35,
+          "total": 36,
+          "accuracy": 0.9722
+        }
+      },
+      "per_field": {
+        "form.claim_type": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "form.claimant_name": {
+          "correct": 5,
+          "total": 6,
+          "accuracy": 0.8333
+        },
+        "form.currency": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "form.declared_value": {
+          "correct": 4,
+          "total": 6,
+          "accuracy": 0.6667
+        },
+        "form.email": {
+          "correct": 3,
+          "total": 6,
+          "accuracy": 0.5
+        },
+        "form.incident_date": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "form.mobile": {
+          "correct": 4,
+          "total": 6,
+          "accuracy": 0.6667
+        },
+        "form.waybill_number": {
+          "correct": 4,
+          "total": 6,
+          "accuracy": 0.6667
+        },
+        "form.weight_kg": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "receipt.branch": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "receipt.currency": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "receipt.items": {
+          "correct": 3,
+          "total": 4,
+          "accuracy": 0.75
+        },
+        "receipt.payment_method": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "receipt.receipt_date": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "receipt.receipt_no": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "receipt.tax_amount": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "receipt.total_amount": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "receipt.waybill_number": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        }
+      },
+      "schema_valid": 8,
+      "schema_checked": 10,
+      "needs_review_true": 10,
+      "wrong_docs_flagged": 6,
+      "wrong_docs": 6,
+      "right_docs_flagged": 4,
+      "right_docs": 4,
+      "errors": 0,
+      "contract_violations": 0,
+      "latency_s": {
+        "n": 10,
+        "p50": 7.279,
+        "p95": 9.044,
+        "mean": 7.417,
+        "max": 9.044
+      }
+    },
+    "items": [
+      {
+        "file": "form_01.jpg",
+        "doc_type": "form",
+        "error": null,
+        "http_status": 200,
+        "seconds": 9.044,
+        "needs_review": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "contract_errors": [],
+        "correct": 8,
+        "total": 9,
+        "accuracy": 0.8889,
+        "per_field": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": true,
+          "claim_type": true,
+          "declared_value": false,
+          "currency": true,
+          "weight_kg": true,
+          "incident_date": true,
+          "email": true
+        },
+        "wrong": {
+          "declared_value": {
+            "got": 397.6,
+            "expected": 397.0,
+            "kind": "amount"
+          }
+        },
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        },
+        "field_confidence": {
+          "waybill_number": 0.0,
+          "claimant_name": 0.505,
+          "mobile": 0.7334,
+          "claim_type": 0.4598337950138504,
+          "declared_value": 0.285,
+          "currency": 0.46537396121883656,
+          "weight_kg": 0.6,
+          "incident_date": 0.7333673469387755,
+          "email": 0.7334
+        }
+      },
+      {
+        "file": "form_02.jpg",
+        "doc_type": "form",
+        "error": null,
+        "http_status": 200,
+        "seconds": 6.817,
+        "needs_review": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "contract_errors": [],
+        "correct": 8,
+        "total": 9,
+        "accuracy": 0.8889,
+        "per_field": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": true,
+          "claim_type": true,
+          "declared_value": false,
+          "currency": true,
+          "weight_kg": true,
+          "incident_date": true,
+          "email": true
+        },
+        "wrong": {
+          "declared_value": {
+            "got": 374.0,
+            "expected": 394.0,
+            "kind": "amount"
+          }
+        },
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        },
+        "field_confidence": {
+          "waybill_number": 0.0,
+          "claimant_name": 0.7773,
+          "mobile": 0.7773,
+          "claim_type": 0.4626038781163435,
+          "declared_value": 0.45,
+          "currency": 0.4598337950138504,
+          "weight_kg": 0.83,
+          "incident_date": 0.0,
+          "email": 0.0
+        }
+      },
+      {
+        "file": "form_03.jpg",
+        "doc_type": "form",
+        "error": null,
+        "http_status": 200,
+        "seconds": 7.279,
+        "needs_review": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "contract_errors": [],
+        "correct": 8,
+        "total": 9,
+        "accuracy": 0.8889,
+        "per_field": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": true,
+          "claim_type": true,
+          "declared_value": true,
+          "currency": true,
+          "weight_kg": true,
+          "incident_date": true,
+          "email": false
+        },
+        "wrong": {
+          "email": {
+            "got": "shahd.smadil6@example.com",
+            "expected": "shahd.smadi16@example.com",
+            "kind": "email"
+          }
+        },
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        },
+        "field_confidence": {
+          "waybill_number": 0.0,
+          "claimant_name": 0.6925,
+          "mobile": 0.7066,
+          "claim_type": 0.45706371191135736,
+          "declared_value": 0.94,
+          "currency": 0.45429362880886426,
+          "weight_kg": 0.36,
+          "incident_date": 0.7065853658536585,
+          "email": 0.7066
+        }
+      },
+      {
+        "file": "form_04.jpg",
+        "doc_type": "form",
+        "error": null,
+        "http_status": 200,
+        "seconds": 7.201,
+        "needs_review": true,
+        "schema_valid": false,
+        "schema_errors": [
+          "waybill_number: None is not of type 'string'",
+          "mobile: None is not of type 'string'"
+        ],
+        "contract_errors": [],
+        "correct": 5,
+        "total": 9,
+        "accuracy": 0.5556,
+        "per_field": {
+          "waybill_number": false,
+          "claimant_name": false,
+          "mobile": false,
+          "claim_type": true,
+          "declared_value": true,
+          "currency": true,
+          "weight_kg": true,
+          "incident_date": true,
+          "email": false
+        },
+        "wrong": {
+          "waybill_number": {
+            "got": null,
+            "expected": "BSC687756917JO",
+            "kind": "id"
+          },
+          "claimant_name": {
+            "got": "Mousa Hamdan",
+            "expected": "موسى يزن حمدان",
+            "kind": "text"
+          },
+          "mobile": {
+            "got": null,
+            "expected": "0775551640",
+            "kind": "id"
+          },
+          "email": {
+            "got": "mousa.hamdanque@examnlecam",
+            "expected": "mousa.hamdan94@example.com",
+            "kind": "email"
+          }
+        },
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        },
+        "field_confidence": {
+          "waybill_number": 0.0,
+          "claimant_name": 0.2792,
+          "mobile": 0.0,
+          "claim_type": 0.4598337950138504,
+          "declared_value": 0.47,
+          "currency": 0.46537396121883656,
+          "weight_kg": 0.93,
+          "incident_date": 0.5583561643835616,
+          "email": 0.0
+        }
+      },
+      {
+        "file": "form_05.jpg",
+        "doc_type": "form",
+        "error": null,
+        "http_status": 200,
+        "seconds": 8.169,
+        "needs_review": true,
+        "schema_valid": false,
+        "schema_errors": [
+          "mobile: None is not of type 'string'"
+        ],
+        "contract_errors": [],
+        "correct": 6,
+        "total": 9,
+        "accuracy": 0.6667,
+        "per_field": {
+          "waybill_number": false,
+          "claimant_name": true,
+          "mobile": false,
+          "claim_type": true,
+          "declared_value": true,
+          "currency": true,
+          "weight_kg": true,
+          "incident_date": true,
+          "email": false
+        },
+        "wrong": {
+          "waybill_number": {
+            "got": "BSC763606923JO",
+            "expected": "BSC763606928JO",
+            "kind": "id"
+          },
+          "mobile": {
+            "got": null,
+            "expected": "0785555176",
+            "kind": "id"
+          },
+          "email": {
+            "got": "yazan.freihat@example.com",
+            "expected": "yazan.freihat11@example.com",
+            "kind": "email"
+          }
+        },
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        },
+        "field_confidence": {
+          "waybill_number": 0.0,
+          "claimant_name": 0.5166666666666666,
+          "mobile": 0.0,
+          "claim_type": 0.46710526315789475,
+          "declared_value": 0.0,
+          "currency": 0.4674922600619195,
+          "weight_kg": 0.6778504672897196,
+          "incident_date": 0.0,
+          "email": 0.6779
+        }
+      },
+      {
+        "file": "form_06.pdf",
+        "doc_type": "form",
+        "error": null,
+        "http_status": 200,
+        "seconds": 8.199,
+        "needs_review": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "contract_errors": [],
+        "correct": 9,
+        "total": 9,
+        "accuracy": 1.0,
+        "per_field": {
+          "waybill_number": true,
+          "claimant_name": true,
+          "mobile": true,
+          "claim_type": true,
+          "declared_value": true,
+          "currency": true,
+          "weight_kg": true,
+          "incident_date": true,
+          "email": true
+        },
+        "wrong": {},
+        "kinds": {
+          "waybill_number": "id",
+          "claimant_name": "text",
+          "mobile": "id",
+          "claim_type": "enum",
+          "declared_value": "amount",
+          "currency": "enum",
+          "weight_kg": "amount",
+          "incident_date": "date",
+          "email": "email"
+        },
+        "field_confidence": {
+          "waybill_number": 0.0,
+          "claimant_name": 0.698,
+          "mobile": 0.8277,
+          "claim_type": 0.5102880658436214,
+          "declared_value": 0.9,
+          "currency": 0.5156695156695157,
+          "weight_kg": 0.95,
+          "incident_date": 0.8276595744680851,
+          "email": 0.8277
+        }
+      },
+      {
+        "file": "receipt_01.jpg",
+        "doc_type": "receipt",
+        "error": null,
+        "http_status": 200,
+        "seconds": 7.575,
+        "needs_review": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "contract_errors": [],
+        "correct": 9,
+        "total": 9,
+        "accuracy": 1.0,
+        "per_field": {
+          "receipt_no": true,
+          "receipt_date": true,
+          "branch": true,
+          "waybill_number": true,
+          "payment_method": true,
+          "currency": true,
+          "items": true,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "wrong": {},
+        "kinds": {
+          "receipt_no": "id",
+          "receipt_date": "date",
+          "branch": "text",
+          "waybill_number": "id",
+          "payment_method": "enum",
+          "currency": "enum",
+          "items": "items",
+          "tax_amount": "amount",
+          "total_amount": "amount"
+        },
+        "field_confidence": {
+          "receipt_no": 0.9366666666666668,
+          "receipt_date": 0.725,
+          "branch": 0.96,
+          "waybill_number": 0.435,
+          "payment_method": 0.37799999999999995,
+          "currency": 0.5325,
+          "items": 0.0,
+          "tax_amount": 0.0,
+          "total_amount": 0.91
+        }
+      },
+      {
+        "file": "receipt_02.jpg",
+        "doc_type": "receipt",
+        "error": null,
+        "http_status": 200,
+        "seconds": 5.44,
+        "needs_review": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "contract_errors": [],
+        "correct": 8,
+        "total": 9,
+        "accuracy": 0.8889,
+        "per_field": {
+          "receipt_no": true,
+          "receipt_date": true,
+          "branch": true,
+          "waybill_number": true,
+          "payment_method": true,
+          "currency": true,
+          "items": false,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "wrong": {
+          "items": {
+            "got": [
+              {
+                "description": "تأمين القيمة المصرح بها 1",
+                "amount": 1.0
+              }
+            ],
+            "expected": [
+              {
+                "description": "تأمين القيمة المصرح بها",
+                "amount": 7.5
+              },
+              {
+                "description": "مستندات دولية",
+                "amount": 15.25
+              },
+              {
+                "description": "شحن سريع لليوم التالي",
+                "amount": 5.75
+              }
+            ],
+            "kind": "items"
+          }
+        },
+        "kinds": {
+          "receipt_no": "id",
+          "receipt_date": "date",
+          "branch": "text",
+          "waybill_number": "id",
+          "payment_method": "enum",
+          "currency": "enum",
+          "items": "items",
+          "tax_amount": "amount",
+          "total_amount": "amount"
+        },
+        "field_confidence": {
+          "receipt_no": 0.67,
+          "receipt_date": 0.85,
+          "branch": 0.7048888888888889,
+          "waybill_number": 0.71,
+          "payment_method": 0.7048888888888889,
+          "currency": 0.7048888888888889,
+          "items": 0.0,
+          "tax_amount": 0.0,
+          "total_amount": 0.0
+        }
+      },
+      {
+        "file": "receipt_03.jpg",
+        "doc_type": "receipt",
+        "error": null,
+        "http_status": 200,
+        "seconds": 7.139,
+        "needs_review": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "contract_errors": [],
+        "correct": 9,
+        "total": 9,
+        "accuracy": 1.0,
+        "per_field": {
+          "receipt_no": true,
+          "receipt_date": true,
+          "branch": true,
+          "waybill_number": true,
+          "payment_method": true,
+          "currency": true,
+          "items": true,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "wrong": {},
+        "kinds": {
+          "receipt_no": "id",
+          "receipt_date": "date",
+          "branch": "text",
+          "waybill_number": "id",
+          "payment_method": "enum",
+          "currency": "enum",
+          "items": "items",
+          "tax_amount": "amount",
+          "total_amount": "amount"
+        },
+        "field_confidence": {
+          "receipt_no": 0.9325,
+          "receipt_date": 0.9466666666666668,
+          "branch": 0.96,
+          "waybill_number": 0.0,
+          "payment_method": 0.95,
+          "currency": 0.96,
+          "items": 0.38,
+          "tax_amount": 0.73,
+          "total_amount": 0.9333333333333332
+        }
+      },
+      {
+        "file": "receipt_04.pdf",
+        "doc_type": "receipt",
+        "error": null,
+        "http_status": 200,
+        "seconds": 7.309,
+        "needs_review": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "contract_errors": [],
+        "correct": 9,
+        "total": 9,
+        "accuracy": 1.0,
+        "per_field": {
+          "receipt_no": true,
+          "receipt_date": true,
+          "branch": true,
+          "waybill_number": true,
+          "payment_method": true,
+          "currency": true,
+          "items": true,
+          "tax_amount": true,
+          "total_amount": true
+        },
+        "wrong": {},
+        "kinds": {
+          "receipt_no": "id",
+          "receipt_date": "date",
+          "branch": "text",
+          "waybill_number": "id",
+          "payment_method": "enum",
+          "currency": "enum",
+          "items": "items",
+          "tax_amount": "amount",
+          "total_amount": "amount"
+        },
+        "field_confidence": {
+          "receipt_no": 0.7,
+          "receipt_date": 0.7,
+          "branch": 0.96,
+          "waybill_number": 0.4733333333333334,
+          "payment_method": 0.665,
+          "currency": 0.52,
+          "items": 0.0,
+          "tax_amount": 0.0,
+          "total_amount": 0.371
+        }
+      }
+    ]
+  },
+  "contract_checks": {
+    "ask_missing_fields_is_4xx": true,
+    "ask_missing_fields_json_error": true,
+    "unknown_action_is_404": true,
+    "unknown_action_json_error": true,
+    "actions_list_ok": true,
+    "ingest_status_ok": true,
+    "passed": 6,
+    "total": 6
+  }
+}

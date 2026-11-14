@@ -88,6 +88,19 @@ on old OCR. The only fully correct JOD document is receipt_01; other4 fully
 correct inputs require USD review. Some regional readings vary slightly across
 calls; the official full baseline remains the measured comparison.
 
-Next: targeted numeric-label/region/receipt fixes with synthetic tests and full
-ten-upload comparison, internal review reasons without threshold relaxation,
-then final full clean checkout/API/restart and capped CPU validation. No push.
+## Accepted extraction/review implementation
+
+Local48b106c,145 tests pass in9.40s. Combined full candidate
+reports/phase2_candidate_full_20261114:27/27 QA/citations,81/90 fields,6/6 agent/
+19 checks, zero leaks/errors/contracts, ask p958.447s, extraction p958.761s.
+4 wrong/6 exact inputs, all10 flagged; no false-review reduction. Source uses
+printed complete amounts/TOTAL, spatial branch words, literal personal-data
+support and structured internal review reasons. Threshold/USD policy unchanged.
+
+First79/90 and refined81/90 full extraction runs and component PSM6/7/8/13
+comparisons retained. Baseline8003 remains81abd44, candidate8004 has48b106c.
+Next collect new private review traces; clone committed source under project/state
+and run clean default8005 full harness/6 actions/26 API+restart checks and145 tests;
+isolated CPU profile8006 pinned to the previous Ollama digest, kernel peaks/OOM/
+swap/CPU and warm behavior; final docs/Arabic report/slides if appropriate.
+Do not stop as complete before material verification. No push, tags or data loss.

@@ -1,5 +1,27 @@
 # Engineering decision log
 
+## Phase 2 D11 — complete printed fields and explainable review
+
+KEEP48b106c after full regression:27/27 QA/citations,81/90 fields (46/54 forms,
+35/36 receipts),6/6 agent, zero leaks/errors/contracts;145 tests pass.
+reports/phase2_candidate_full_20261114: ask p958.447s, extraction p958.761s.
+Fresh baseline24/27 and78/90; timings are individual development runs.
+
+Reject split numeric prefixes; retain complete printed decimals followed by
+isolated OCR dust. The first strict parser regressed two forms (79/90, retained).
+Read TOTAL only from observed labelled text, never arithmetic. Use adjacent OCR
+word geometry for Branch, retaining legitimate short words and excluding distant
+specks. Require literal personal-value support; partial tokens in an email do
+not authorize constructing a name. Weak regional text cannot replace that value.
+Regional segmentation alternatives did not justify a global change; component
+sources/complete denominators are in phase2_ocr_components_20261114.
+
+Review threshold0.65 and USD policy remain. Internal reasons distinguish missing,
+schema, arithmetic, weak OCR, policy and credible conflicts without adding API
+keys or personal-data logs. All4 wrong and6 exact inputs are flagged:4 correct
+USD require policy review,2 correct JOD have weak evidence. No review-rate gain
+or calibration is claimed; preserve error detection over a lower flag count.
+
 ## Phase 2 D10 — bilingual numeric-fact alignment (2026-11-14)
 
 Implementation d25cf22, KEEP after all31 QA items:27/27 correct answer/citation,

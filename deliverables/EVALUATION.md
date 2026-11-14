@@ -2,6 +2,17 @@
 
 ## Phase 2 fresh measurements — 14 November 2026, work ongoing
 
+Combined48b106c, reports/phase2_candidate_full_20261114: all31 questions,
+10 uploads/6 scenarios,27/27 answers/citations,3/3 cross-language,4/4 refusals,
+81/90 fields,8/10 schema-valid,6/10 exact,6/6 agent/19 checks, zero leaks/errors/
+timeouts/contracts. Ask p50/p95/max0.214/8.447/11.073s; extraction7.941/8.761/
+8.761s.145 tests passed in9.40s. Clean checkout/restart/resource tests follow.
+
+First extraction trial79/90 exposed two amount regressions; refined81/90 is
+retained. Both ten-upload reports are in phase2_extraction_20261114 and
+phase2_extraction_refined_20261114. All4 wrong and6 exact documents reviewed;
+4 correct USD policy and2 correct JOD weak OCR. No false-review reduction.
+
 Starting HEAD81abd44, local branch main. Fresh unchanged full baseline on isolated
 8003:24/27 answers/citations,0/3 cross-language,4/4 refusals,78/90 fields,
 6/6 agent, zero leaks/errors/contracts. Ask p9512.228s, extract p959.149s;

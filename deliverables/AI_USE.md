@@ -23,3 +23,7 @@ baseline, traced multilingual/OCR failures, added private diagnostic tools and
 synthetic grounding/security tests, rejected full-query translation after a full
 regression, and implemented d25cf22 bilingual printed-fact alignment. Measurements
 and remaining work are in PHASE2_PROGRESS.md. Human review remains pending.
+
+Phase2 extraction48b106c also used AI for printed-field/spatial repairs, literal
+personal-value support, internal review explanations, synthetic tests and full
+API comparisons. Rejected OCR variants and first parser regressions are retained.

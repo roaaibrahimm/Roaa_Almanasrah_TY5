@@ -1,0 +1,529 @@
+{
+  "kind": "component OCR only; all selected fields including empty crops",
+  "form": {
+    "6": {
+      "correct": 15,
+      "total": 30,
+      "items": [
+        {
+          "file": "form_01.jpg",
+          "correct": 4,
+          "total": 5,
+          "per_field": {
+            "waybill_number": true,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": false,
+            "email": true
+          }
+        },
+        {
+          "file": "form_02.jpg",
+          "correct": 1,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": false,
+            "declared_value": false,
+            "email": true
+          }
+        },
+        {
+          "file": "form_03.jpg",
+          "correct": 4,
+          "total": 5,
+          "per_field": {
+            "waybill_number": true,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": true,
+            "email": false
+          }
+        },
+        {
+          "file": "form_04.jpg",
+          "correct": 0,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": false,
+            "declared_value": false,
+            "email": false
+          }
+        },
+        {
+          "file": "form_05.jpg",
+          "correct": 2,
+          "total": 5,
+          "per_field": {
+            "waybill_number": true,
+            "claimant_name": true,
+            "mobile": false,
+            "declared_value": false,
+            "email": false
+          }
+        },
+        {
+          "file": "form_06.pdf",
+          "correct": 4,
+          "total": 5,
+          "per_field": {
+            "waybill_number": true,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": false,
+            "email": true
+          }
+        }
+      ]
+    },
+    "7": {
+      "correct": 11,
+      "total": 30,
+      "items": [
+        {
+          "file": "form_01.jpg",
+          "correct": 2,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": false,
+            "declared_value": false,
+            "email": true
+          }
+        },
+        {
+          "file": "form_02.jpg",
+          "correct": 1,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": false,
+            "declared_value": false,
+            "email": true
+          }
+        },
+        {
+          "file": "form_03.jpg",
+          "correct": 4,
+          "total": 5,
+          "per_field": {
+            "waybill_number": true,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": true,
+            "email": false
+          }
+        },
+        {
+          "file": "form_04.jpg",
+          "correct": 0,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": false,
+            "declared_value": false,
+            "email": false
+          }
+        },
+        {
+          "file": "form_05.jpg",
+          "correct": 2,
+          "total": 5,
+          "per_field": {
+            "waybill_number": true,
+            "claimant_name": true,
+            "mobile": false,
+            "declared_value": false,
+            "email": false
+          }
+        },
+        {
+          "file": "form_06.pdf",
+          "correct": 2,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": false,
+            "declared_value": false,
+            "email": true
+          }
+        }
+      ]
+    },
+    "8": {
+      "correct": 14,
+      "total": 30,
+      "items": [
+        {
+          "file": "form_01.jpg",
+          "correct": 2,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": false,
+            "email": false
+          }
+        },
+        {
+          "file": "form_02.jpg",
+          "correct": 3,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": true,
+            "declared_value": true,
+            "email": true
+          }
+        },
+        {
+          "file": "form_03.jpg",
+          "correct": 4,
+          "total": 5,
+          "per_field": {
+            "waybill_number": true,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": true,
+            "email": false
+          }
+        },
+        {
+          "file": "form_04.jpg",
+          "correct": 1,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": false,
+            "declared_value": true,
+            "email": false
+          }
+        },
+        {
+          "file": "form_05.jpg",
+          "correct": 1,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": false,
+            "declared_value": false,
+            "email": false
+          }
+        },
+        {
+          "file": "form_06.pdf",
+          "correct": 3,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": false,
+            "email": true
+          }
+        }
+      ]
+    },
+    "13": {
+      "correct": 14,
+      "total": 30,
+      "items": [
+        {
+          "file": "form_01.jpg",
+          "correct": 2,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": false,
+            "email": false
+          }
+        },
+        {
+          "file": "form_02.jpg",
+          "correct": 3,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": true,
+            "declared_value": true,
+            "email": true
+          }
+        },
+        {
+          "file": "form_03.jpg",
+          "correct": 4,
+          "total": 5,
+          "per_field": {
+            "waybill_number": true,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": true,
+            "email": false
+          }
+        },
+        {
+          "file": "form_04.jpg",
+          "correct": 1,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": false,
+            "mobile": false,
+            "declared_value": true,
+            "email": false
+          }
+        },
+        {
+          "file": "form_05.jpg",
+          "correct": 1,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": false,
+            "declared_value": false,
+            "email": false
+          }
+        },
+        {
+          "file": "form_06.pdf",
+          "correct": 3,
+          "total": 5,
+          "per_field": {
+            "waybill_number": false,
+            "claimant_name": true,
+            "mobile": true,
+            "declared_value": false,
+            "email": true
+          }
+        }
+      ]
+    }
+  },
+  "receipts": {
+    "7": {
+      "correct": 29,
+      "total": 36,
+      "items": [
+        {
+          "file": "receipt_01.jpg",
+          "correct": 9,
+          "total": 9,
+          "per_field": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": true,
+            "waybill_number": true,
+            "payment_method": true,
+            "currency": true,
+            "items": true,
+            "tax_amount": true,
+            "total_amount": true
+          }
+        },
+        {
+          "file": "receipt_02.jpg",
+          "correct": 4,
+          "total": 9,
+          "per_field": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": false,
+            "waybill_number": true,
+            "payment_method": false,
+            "currency": false,
+            "items": false,
+            "tax_amount": true,
+            "total_amount": false
+          }
+        },
+        {
+          "file": "receipt_03.jpg",
+          "correct": 8,
+          "total": 9,
+          "per_field": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": true,
+            "waybill_number": false,
+            "payment_method": true,
+            "currency": true,
+            "items": true,
+            "tax_amount": true,
+            "total_amount": true
+          }
+        },
+        {
+          "file": "receipt_04.pdf",
+          "correct": 8,
+          "total": 9,
+          "per_field": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": false,
+            "waybill_number": true,
+            "payment_method": true,
+            "currency": true,
+            "items": true,
+            "tax_amount": true,
+            "total_amount": true
+          }
+        }
+      ]
+    },
+    "6": {
+      "correct": 29,
+      "total": 36,
+      "items": [
+        {
+          "file": "receipt_01.jpg",
+          "correct": 9,
+          "total": 9,
+          "per_field": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": true,
+            "waybill_number": true,
+            "payment_method": true,
+            "currency": true,
+            "items": true,
+            "tax_amount": true,
+            "total_amount": true
+          }
+        },
+        {
+          "file": "receipt_02.jpg",
+          "correct": 4,
+          "total": 9,
+          "per_field": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": false,
+            "waybill_number": true,
+            "payment_method": false,
+            "currency": false,
+            "items": false,
+            "tax_amount": true,
+            "total_amount": false
+          }
+        },
+        {
+          "file": "receipt_03.jpg",
+          "correct": 8,
+          "total": 9,
+          "per_field": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": true,
+            "waybill_number": false,
+            "payment_method": true,
+            "currency": true,
+            "items": true,
+            "tax_amount": true,
+            "total_amount": true
+          }
+        },
+        {
+          "file": "receipt_04.pdf",
+          "correct": 8,
+          "total": 9,
+          "per_field": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": false,
+            "waybill_number": true,
+            "payment_method": true,
+            "currency": true,
+            "items": true,
+            "tax_amount": true,
+            "total_amount": true
+          }
+        }
+      ]
+    },
+    "13": {
+      "correct": 3,
+      "total": 36,
+      "items": [
+        {
+          "file": "receipt_01.jpg",
+          "correct": 1,
+          "total": 9,
+          "per_field": {
+            "receipt_no": false,
+            "receipt_date": false,
+            "branch": true,
+            "waybill_number": false,
+            "payment_method": false,
+            "currency": false,
+            "items": false,
+            "tax_amount": false,
+            "total_amount": false
+          }
+        },
+        {
+          "file": "receipt_02.jpg",
+          "correct": 0,
+          "total": 9,
+          "per_field": {
+            "receipt_no": false,
+            "receipt_date": false,
+            "branch": false,
+            "waybill_number": false,
+            "payment_method": false,
+            "currency": false,
+            "items": false,
+            "tax_amount": false,
+            "total_amount": false
+          }
+        },
+        {
+          "file": "receipt_03.jpg",
+          "correct": 2,
+          "total": 9,
+          "per_field": {
+            "receipt_no": true,
+            "receipt_date": true,
+            "branch": false,
+            "waybill_number": false,
+            "payment_method": false,
+            "currency": false,
+            "items": false,
+            "tax_amount": false,
+            "total_amount": false
+          }
+        },
+        {
+          "file": "receipt_04.pdf",
+          "correct": 0,
+          "total": 9,
+          "per_field": {
+            "receipt_no": false,
+            "receipt_date": false,
+            "branch": false,
+            "waybill_number": false,
+            "payment_method": false,
+            "currency": false,
+            "items": false,
+            "tax_amount": false,
+            "total_amount": false
+          }
+        }
+      ]
+    }
+  }
+}

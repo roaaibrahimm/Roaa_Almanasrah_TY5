@@ -2,6 +2,12 @@
 
 ## Phase 2 current status — 2026-11-14
 
+Accepted48b106c extraction/review. Combined full candidate27/27 QA/citations,
+81/90 fields,6/6 agent, zero leaks/errors/contracts,145 tests pass. All10 inputs
+still reviewed, no threshold/USD-policy relaxation. First79/90 regression,
+refined81/90, full component comparisons and private traces preserved. Remaining:
+clean checkout/restart/CPU and final Arabic report. Main8000 not updated yet.
+
 Read PHASE2_PROGRESS.md first. Phase2 is ongoing; the shutdown checkpoint and
 earlier completion states below are historical. Fresh81abd44 baseline24/27 QA,
 78/90 fields,6/6 agent,131 tests. Preserved user untracked work and89 protected
