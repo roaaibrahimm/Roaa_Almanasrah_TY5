@@ -5,6 +5,7 @@ Uses Pillow (already a project dependency). Output is a raster PDF at 144 dpi.
 from __future__ import annotations
 
 import json
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -25,11 +26,22 @@ def font(size: int, bold=False):
 
 def main():
     source = next(ROOT / name for name in (
+        "reports/phase2_release_final_20261114/report.json",
+        "reports/phase2_release_confirmed_20261114/report.json",
+        "reports/phase2_release_20261114/report.json", "reports/phase2_candidate_full_20261114/report.json",
         "reports/set_a_release/report.json", "reports/set_a_completion/report.json",
         "reports/set_a_final/report.json", "reports/set_a_structured_15b/report.json")
         if (ROOT / name).exists())
     report = json.loads(source.read_text(encoding="utf-8"))
     qa, ext, agent = (report[k]["summary"] for k in ("qa", "extraction", "agent"))
+    junit = ROOT / "reports/phase2_verification_20261114/tests_final.xml"
+    test_count = None
+    if junit.exists():
+        root = ET.parse(junit).getroot()
+        suites = [root] if root.tag == "testsuite" else root.findall("testsuite")
+        test_count = sum(int(suite.get("tests", "0")) for suite in suites)
+    resources = ROOT / "reports/phase2_cpu_20261114/metrics.json"
+    capped = resources.exists() and all(json.loads(resources.read_text(encoding="utf-8"))["checks"].values())
     slides = []
 
     def page(title: str, eyebrow: str):
@@ -109,14 +121,17 @@ def main():
     card(d, 700, 275, f"{qa['latency_s']['p95']:.1f}s", "Ask p95 on this CPU", "Source lookup avoids generation when safe")
     card(d, 1300, 275, f"{ext['fields_correct']}/90", "Extraction fields correct",
          "85% development target reached" if ext['field_accuracy'] >= .85 else "85% target remains unmet")
-    paragraph(d, "Retrieval: Qwen3 structure/dense k5 found gold files in 26/27 earlier trials; hybrid k5 found 23/27. Keep the measured simpler retriever.", 100, 585, size=35)
+    paragraph(d, "Bilingual facts: align source concepts and printed numeric values. Distinguish collection from delivery; verify locations in the source. Full-question translation was rejected after a regression.", 100, 585, size=35)
     paragraph(d, "Extraction: keep local OCR with labelled receipt rows and conservative field fusion. The vision-only candidate scored 63/90 and was slower. Human review handles conflicts and weak readings.", 100, 750, size=35)
 
     im, d = page("Know the remaining failure modes", "Limits / no unseen scores invented")
     paragraph(d, "Set B has not been supplied. No freeze tag, live change request or unseen result is claimed.", 100, 285, size=43, bold=True)
-    paragraph(d, "Development weaknesses: Arabic handwriting, receipt line items, cross-language paraphrases and some scan questions. Low support stays null or triggers human review.", 100, 450, size=38)
-    paragraph(d, "Safety evidence: 131 deterministic tests; zero role leaks in recorded QA runs; six action scenarios passed. The fixed API is a local training interface, without authenticated approver identities.", 100, 640, size=36)
-    paragraph(d, "Confidence scores are evidence/quality heuristics, not calibrated probabilities. Tested hardware has 32 GB; the 8 GB target needs its own memory benchmark.", 100, 820, size=32, color=MUTED)
+    cross = qa.get("by_type", {}).get("cross_lingual", {})
+    paragraph(d, f"Cross-language development questions: {cross.get('correct', 0)}/{cross.get('n', 0)}. Remaining risks: handwriting, email/identifier ambiguity, receipt items and unseen wording. All uploaded development documents still need review.", 100, 450, size=36)
+    checks = f"{test_count} deterministic tests" if test_count is not None else "Project and official harness tests"
+    paragraph(d, f"Safety evidence: {checks}; zero role leaks; {agent['passed']}/{agent['n']} action scenarios. The fixed API is a local training interface, without authenticated approver identities.", 100, 640, size=36)
+    memory = "The 5.5 GiB capped stack passed; a physical 8 GB host is unverified." if capped else "Physical 8 GB hardware remains unverified."
+    paragraph(d, "Confidence scores are evidence/quality heuristics, not calibrated probabilities. " + memory, 100, 820, size=32, color=MUTED)
 
     im, d = page("A focused next week", "Next steps / handover")
     for i, (title, text) in enumerate([
