@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 
 from app.models import AskResponse, Citation
+from app.rag.quotes import citation_from_chunk
 from app.text import normalize, tokens
 
 STOP = set("what which who when where why how many much is are was were the a an of in to for and on at as by "
@@ -84,4 +85,5 @@ def extractive_lookup(question: str, chunks: list[dict]) -> AskResponse | None:
     if not ranked or len(ranked)>1 and ranked[0][0]-ranked[1][0] < .12:
         return None
     _,answer,chunk = ranked[0]
-    return AskResponse(answer=answer,abstained=False,citations=[Citation(file=chunk["file"],page=chunk["page"])])
+    citation = citation_from_chunk(chunk, question, answer, preferred=answer)
+    return AskResponse(answer=answer,abstained=False,citations=[citation]) if citation else None

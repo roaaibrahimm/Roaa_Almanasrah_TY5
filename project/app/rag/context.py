@@ -6,9 +6,12 @@ from collections import Counter
 
 from app.text import normalize, tokens
 from app.models import AskResponse, Citation
+from app.rag.quotes import citation_from_chunk
 
 
 def focus_tables(question: str, chunks: list[dict]) -> list[dict]:
+    chunks = [{**c, "_stored_text": c.get("_stored_text", c["text"]),
+               "_effective_text": c.get("_effective_text", c["text"])} for c in chunks]
     rows = [line for c in chunks for line in c["text"].splitlines()
             if " | " in line and all(":" in cell for cell in line.split(" | "))]
     if len(rows) < 2:
@@ -39,7 +42,7 @@ def focus_tables(question: str, chunks: list[dict]) -> list[dict]:
     for chunk in chunks:
         text = "\n".join(line for line in chunk["text"].splitlines() if line not in row_set or line in selected)
         if text.strip():
-            result.append({**chunk,"text":text})
+            result.append({**chunk,"text":text,"_quote_context":text})
     return result
 
 
@@ -99,7 +102,9 @@ def table_lookup(question: str, chunks: list[dict]) -> AskResponse | None:
             chosen = [cells[0]] + [cell for cell,score in zip(cells[1:],scores[1:])
                                   if score > 0 and ("and" in query or score == maximum)]
         answers.append("; ".join(f"{header.strip()}: {value.strip()}" for header,value in chosen))
-        citation = Citation(file=chunk["file"],page=chunk["page"])
-        if citation not in citations:
+        citation = citation_from_chunk(chunk, question, answers[-1], preferred=line)
+        if citation is None:
+            return None
+        if not any((c.file, c.page) == (citation.file, citation.page) for c in citations):
             citations.append(citation)
     return AskResponse(answer="\n".join(answers),abstained=False,citations=citations)

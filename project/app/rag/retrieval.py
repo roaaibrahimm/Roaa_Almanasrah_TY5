@@ -59,7 +59,9 @@ class Retriever:
         files = active_files(self.config, categories)
         ready = {r["file"] for r in self.store.files() if r["status"] == "ready"}
         allowed = [c for c in self.store.chunks(categories) if c["file"] in files & ready]
-        return effective_context(allowed, self.config)
+        originals = {c["id"]: c["text"] for c in allowed}
+        return [{**c, "_stored_text": originals[c["id"]], "_effective_text": c["text"]}
+                for c in effective_context(allowed, self.config)]
 
     def ground(self, question: str, role: str):
         if self.settings.fact_alignment == "off":

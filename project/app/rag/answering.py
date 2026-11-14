@@ -10,6 +10,7 @@ from app.models import AskResponse, Citation
 from app.rag.retrieval import Retriever
 from app.rag.context import focus_tables, table_lookup
 from app.rag.extractive import extractive_lookup
+from app.rag.quotes import citation_from_chunk
 from app.text import normalize
 
 ANSWER_SCHEMA = {
@@ -73,9 +74,13 @@ def validate_answer(question: str, result: dict, chunks: list[dict]) -> AskRespo
             return refusal(question)
     citations = []
     for chunk in used:
-        citation = Citation(file=chunk["file"], page=chunk["page"])
-        if citation not in citations:
+        citation = citation_from_chunk(chunk, question, answer)
+        if citation is None:
+            continue
+        if not any((c.file, c.page) == (citation.file, citation.page) for c in citations):
             citations.append(citation)
+    if not citations:
+        return refusal(question)
     return AskResponse(answer=answer, abstained=False, citations=citations)
 
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 
 from app.models import AskResponse, Citation
+from app.rag.quotes import citation_from_chunk
 from app.core import ServiceError
 from app.rag.evidence import evidence_units
 from app.rag.extractive import STOP
@@ -158,5 +159,5 @@ def grounded_numeric_lookup(question: str, chunks: list[dict], entity_hint=None)
     if rivals and top[0] - rivals[0][0] < .12:
         return None
     unit = top[1]
-    return AskResponse(answer=top[2], abstained=False,
-                       citations=[Citation(file=unit["file"], page=unit["page"])])
+    citation = citation_from_chunk(unit, question, top[2], preferred=unit["text"])
+    return AskResponse(answer=top[2], abstained=False, citations=[citation]) if citation else None

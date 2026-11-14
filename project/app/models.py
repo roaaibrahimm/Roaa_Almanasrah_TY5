@@ -42,6 +42,7 @@ class AskRequest(BaseModel):
 class Citation(BaseModel):
     file: str
     page: int | None = Field(description="1 based page; null for DOCX, MD, HTML, TXT and images")
+    quote: str = Field(default="", max_length=300, description="Literal passage from the matching stored source chunk")
 
 
 class AskResponse(BaseModel):
