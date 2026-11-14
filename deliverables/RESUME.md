@@ -1,64 +1,35 @@
-# Final submission checkpoint — 14 November 2026
+# Final official assessment checkpoint — 14 November 2026
 
-## Final submission verification — 14 November 2026
+The actual TY5-17 Set B and Evidence-quotes request are now available and
+completed in the permitted Git locations. Earlier unavailable-input statements
+in historical deliverables are superseded by this checkpoint.
 
-The user explicitly authorized final publication to the verified private
-`roaaibrahimm/Roaa_Almanasrah_TY5`, branch `main`. This supersedes the earlier
-Phase2 no-push restriction only for this final submission. No force push,
-history rewrite, new historical tag or fabricated change-request branch.
-Read [FINAL_SUBMISSION_AUDIT_AR.md](FINAL_SUBMISSION_AUDIT_AR.md) and
-[REQUIREMENTS_AUDIT.md](REQUIREMENTS_AUDIT.md). Publication is a separate gate:
-local commits alone are not proof that GitHub received them.
-Preserve original untracked files, historical reports and all persistent state.
+- Main Set B analysis: `baccce97691d1f093ef5db3e406e4b2092655d08`,
+  `deliverables/FAILURE_ANALYSIS.md`;post-freeze main changes are Markdown only.
+- Unchanged `freeze`: `8701c27f55b76cdc3dcee729c69f9f61aaac492c`;
+  unchanged `a-submit`: `962afcebe3405ebb3e0e7543fbb3cff85d5681cf`.
+- Frozen official Set B:11/16 answerable/citations/pages,13/20 overall,
+  2/4 refusals,0 leaks,25/36 extraction fields,1/4 schema-valid;all3 incorrect
+  uploads flagged for review. Raw evidence first published in273bfb9 on this
+  real `change-request` branch. No tuning or edits to frozen application.
+- Quote implementation: `3981c001b94e8e442a72e4fa9da13571ef413217`,exclusively
+  on `change-request` based on freeze. No merge into main.
+- Regression suite158/158 passes;Set A answers/citations27/27,official
+  refusals4/4,0 leaks.31/31 quotes literal/authorized/bounded;27/30 answerable
+  citations contain a fact(90%);all27 answers cover all expected facts across
+  their quotes. Read CHANGE_REQUEST.md and reports/change_request_quotes_20261114.
+- Existing eight API endpoints,R1–R8 implementation and six-slide PDF retained.
+  Set B's lower accuracy is a documented limitation,not a missing endpoint.
 
-## Verified state
+Main deployment on8000 and Phase4 state were preserved. Test projects use
+separate8010/8011 containers/volumes and are stopped after evidence capture;
+volumes/reports remain. The process-only awake helper is released after tests.
 
-- Application commits: `d25cf22`, `48b106c`, `f91c9f3`; latest presentation `1c74859`.
-- Fresh final submission run (same application, clean3b7462b checkout): **27/27 answers and citations, 3/3 bilingual,
-  81/90 extraction fields, 6/10 exact, 8/10 schema-valid, 6/6 agent scenarios
-  and 19/19 checks, 4/4 refusals, zero leaks/errors/timeouts/contracts**.
-- 17/17 documents, 50 chunks, 14 text/3 OCR; re-ingestion has no duplicates.
-- **146 tests** (85 application + 61 unchanged official harness) pass; latest
-  release JUnit and **26/26 API/restart checks** are in
-  `reports/submission_release_20261114/`.
-- Capped CPU full run: 26/27 QA, 81/90 fields, 6/6 actions; immediate complete
-  warm QA repeat: 27/27. One scanned-question generation varies; both retained.
-- Limits app 1 GiB + Qdrant 0.5 GiB + Ollama 4 GiB = 5.5 GiB. Sum of individual
-  kernel memory peaks 3.9381 GiB, no swap/OOM/unexpected restarts/GPU.
-  This excludes host OS/VM overhead; physical 8 GB hardware remains unverified.
-- All 10 extraction inputs still reviewed, including all 4 incorrect and all
-  6 correct documents. No false-review reduction or confidence calibration.
-
-## Runtime and restart
-
-Main `ty5` on port 8000 has the final application and remains healthy. Its
-17-file index and six action records were unchanged by the rebuild. Phase 4
-services remain running. The nine earlier Phase2 and two new submission test containers were stopped;
-their volumes, all model files and the clean local clone remain intact.
-No benchmark/download job or temporary power assertion remains active.
-Evidence: `reports/submission_release_20261114/runtime_final.json`.
-
-Start Docker Desktop and host Ollama, then from repository root:
-
-```powershell
-Set-Location project
-docker compose up --build -d
-curl.exe http://localhost:8000/health
-Set-Location ..
-.\.venv-1\Scripts\python.exe scripts/run_tests.py -q
-```
-
-Use the explicit complete interpreter above; the older activated `.venv` in this
-workspace is incomplete. [SETUP.md](SETUP.md) is the short startup guide; [VERIFICATION.md](VERIFICATION.md)
-contains isolated full evaluation, restart and CPU reproduction commands. Use new report paths and
-isolated state/fresh fictional claim IDs for action evaluation.
-
-## Remaining external work and limits
-
-Real Set B, the official live change request, physical 8 GB testing and the
-owner's personal review/attestation remain pending. No values/results are
-invented for them. Remaining nine extraction errors concern handwriting,
-identifiers/email and one receipt item list. Bilingual vocabulary is bounded;
-unseen wording and generative responses can still fail. The fixed API lacks
-authenticated approver identities and an external authoritative claims registry.
-Payouts are local training records, not external transfers.
+Remaining human tasks:review AI_USE.md and personally understand/explain the
+work;send/recheck invitations using the instructors' official emails because
+the two previous username invitations were expired and identity mappings were
+not confirmed;instructors must accept. Actual presentation/Q&A cannot be
+performed by a commit. Five client questions are recorded in CLIENT_QUESTIONS.md.
+No accessible external submission form/LMS requirement was verified;follow any
+additional instructor-provided interface if supplied. GitHub publication alone
+does not prove an external submission. No grades or personal attestations claimed.

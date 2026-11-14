@@ -48,3 +48,22 @@ no credentials are printed/committed. Private repository identity,fast-forward
 history,remote artifact blobs and collaborator/invitation state are checked;
 no access is granted and no personal understanding/attestation is signed.
 Human review,missing SetB/live request and physical8GB validation remain pending.
+
+
+Official assessment and quote-request continuation,14November2026:Codex used
+AI assistance to locate/verify the real TY5-17 official files,run unchanged
+freeze against Set B in fresh isolated state,and author the full measured
+failure analysis. It then implemented literal citation quote selection and
+transient provenance in models.py and rag/{quotes,answering,context,extractive,
+grounding,retrieval}.py,authored twelve synthetic security/API regressions and
+the offline scripts/measure_citation_quotes.py,and documented actual results.
+The unchanged official harness produced Set A27/27 with31 valid quotes;
+158 tests passed. Per-citation fact coverage27/30(90%) and per-answer27/27
+are distinct from source validity. Raw reports and failed Set B outcomes are
+retained. No official test data,harness,assignments,extraction schema,models,
+retrieval settings or frozen application were changed for this request.
+This supersedes earlier unavailable-SetB/request notices,which are historical.
+The implementation belongs only to change-request based on freeze. The agent
+verified behavior;the student has not yet personally attested review or
+understanding and must be able to explain/modify the assisted work. No instructor
+acceptance,external submission,grade or human-only signature is asserted.

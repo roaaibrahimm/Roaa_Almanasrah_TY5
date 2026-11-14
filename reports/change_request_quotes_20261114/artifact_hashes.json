@@ -1,0 +1,17 @@
+{
+  "official_request_sha256": "46ca48e116523057a1e224e10374b71513fb6820859c6d68d2c42a3ce7fdb098",
+  "implementation_commit": "3981c001b94e8e442a72e4fa9da13571ef413217",
+  "artifacts_sha256": {
+    "reports/change_request_quotes_20261114/execution_settings.json": "3044b2bfecc439e6e58cb64c8282ef9404230474dd6df5485894bcefe6d0adc1",
+    "reports/change_request_quotes_20261114/quote_coverage.json": "e65b42541114965f19efd1d71c5ccc1af70449ca95098ef50d89c19fe29292d2",
+    "reports/change_request_quotes_20261114/README.md": "b7a07aab2d51d37de083a505c7ef43a408a77a1a33665a6f8b80595ebf1d0b65",
+    "reports/change_request_quotes_20261114/report.json": "ec8df75f760625aefb71fa0005a19a1600440f175571a69fc434750d72150031",
+    "reports/change_request_quotes_20261114/report.md": "46277d7d9668e699b34b15711a72639f1244e3a768a2c5afe21960a6d12f90bc",
+    "reports/change_request_quotes_20261114/runtime_final.json": "075e2b7d976688ab0084b80cf92b4fb3f8764be907fb9c230f1239b69d2664ed"
+  },
+  "test_artifacts_sha256": {
+    "reports/quotes_initial_tests.xml": "4f468ed1bded88b3bf070e3451a57c994133d5469627712191054716fb704818",
+    "reports/quotes_tests.xml": "ce278c940bce1f78398a285913c0f9f4ed3b55bfbcda27525b9a16f158e398d5"
+  },
+  "source_snapshot_private": true
+}

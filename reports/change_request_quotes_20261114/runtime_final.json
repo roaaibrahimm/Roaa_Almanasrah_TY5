@@ -1,0 +1,64 @@
+{
+  "verified_at": "2026-11-14T22:45:16.133560+03:00",
+  "main": {
+    "health": {
+      "status_code": 200,
+      "sha256": "08e2c358ce13cb67f94ebb35b0f67c8763190a857c0db68da6eb196dfe9da46a",
+      "count": 0,
+      "matches_retained_before": true
+    },
+    "index": {
+      "status_code": 200,
+      "sha256": "911f384b90290b3a367d88b0ce8c1357099d5f16e3d79b2ce2c4ef98411276fe",
+      "count": 17,
+      "matches_retained_before": true
+    },
+    "actions": {
+      "status_code": 200,
+      "sha256": "5393f470cad0475e8e5527e6752c00829d4f9423726b18b2ebb56db350e40199",
+      "count": 6,
+      "matches_retained_before": true
+    }
+  },
+  "temporary_awake": {
+    "active": false,
+    "released": true,
+    "started_utc": "2026-11-14T19:12:12.525423+00:00",
+    "finished_utc": "2026-11-14T19:44:30.404256+00:00",
+    "process_only": true
+  },
+  "assessment_containers": {
+    "ty5-official-setb-app-1": {
+      "status": "exited",
+      "running": false,
+      "volumes_preserved": [
+        "ty5-official-setb_app_state"
+      ]
+    },
+    "ty5-official-setb-qdrant-1": {
+      "status": "exited",
+      "running": false,
+      "volumes_preserved": [
+        "ty5-official-setb_qdrant_data"
+      ]
+    },
+    "ty5-official-change-app-1": {
+      "status": "exited",
+      "running": false,
+      "volumes_preserved": [
+        "ty5-official-change_app_state"
+      ]
+    },
+    "ty5-official-change-qdrant-1": {
+      "status": "exited",
+      "running": false,
+      "volumes_preserved": [
+        "ty5-official-change_qdrant_data"
+      ]
+    }
+  },
+  "protected_original_files": {
+    "count": 89,
+    "changes": {}
+  }
+}

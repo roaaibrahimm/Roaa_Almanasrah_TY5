@@ -1,0 +1,115 @@
+{
+  "captured_at": "2026-11-14T22:39:55.492208+03:00",
+  "freeze_commit": "8701c27f55b76cdc3dcee729c69f9f61aaac492c",
+  "implementation_commit": "3981c001b94e8e442a72e4fa9da13571ef413217",
+  "source_snapshot_sha256": "add6208a3f1bfa5f3e995095d259751f3d931623bff7288f904270222e80b5d6",
+  "containers": {
+    "frozen_set_b": {
+      "container": "ty5-official-setb-app-1",
+      "created": "2026-11-14T19:12:06.976345012Z",
+      "image_id": "sha256:56601ff461d9c764eb939548d24141625c2a340f45003d8942d6d2e2bff3e893",
+      "health": "healthy",
+      "ports": {
+        "8000/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "8010"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "8010"
+          }
+        ]
+      },
+      "settings": {
+        "data_dir": "/data/docs",
+        "config_dir": "/app/config",
+        "schemas_dir": "/app/schemas",
+        "state_dir": "/state",
+        "llm_backend": "ollama",
+        "ollama_url": "http://host.docker.internal:11434",
+        "chat_model": "qwen2.5:1.5b",
+        "embed_model": "qwen3-embedding:0.6b",
+        "qdrant_url": "http://qdrant:6333",
+        "collection": "ty5_docs",
+        "ocr_langs": "ara+eng",
+        "tesseract_cmd": "tesseract",
+        "ocr_dpi": 220,
+        "ocr_psm": 6,
+        "ocr_preprocess": "basic",
+        "chunk_size": 1400,
+        "chunk_overlap": 160,
+        "chunk_strategy": "structure",
+        "retrieval": "dense",
+        "fact_alignment": "bilingual",
+        "top_k": 5,
+        "min_dense_score": 0.35,
+        "model_timeout": 90.0,
+        "num_ctx": 4096,
+        "max_tokens": 320,
+        "num_thread": 8,
+        "max_upload_mb": 12,
+        "max_pdf_pages": 40,
+        "log_level": "INFO"
+      }
+    },
+    "quote_set_a": {
+      "container": "ty5-official-change-app-1",
+      "created": "2026-11-14T19:33:10.240124263Z",
+      "image_id": "sha256:3c720fcf4f7829fccacbd714bcc0152c74f0f2202ed8c599f4af27b26c69d89d",
+      "health": "healthy",
+      "ports": {
+        "8000/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "8011"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "8011"
+          }
+        ]
+      },
+      "settings": {
+        "data_dir": "/data/docs",
+        "config_dir": "/app/config",
+        "schemas_dir": "/app/schemas",
+        "state_dir": "/state",
+        "llm_backend": "ollama",
+        "ollama_url": "http://host.docker.internal:11434",
+        "chat_model": "qwen2.5:1.5b",
+        "embed_model": "qwen3-embedding:0.6b",
+        "qdrant_url": "http://qdrant:6333",
+        "collection": "ty5_docs",
+        "ocr_langs": "ara+eng",
+        "tesseract_cmd": "tesseract",
+        "ocr_dpi": 220,
+        "ocr_psm": 6,
+        "ocr_preprocess": "basic",
+        "chunk_size": 1400,
+        "chunk_overlap": 160,
+        "chunk_strategy": "structure",
+        "retrieval": "dense",
+        "fact_alignment": "bilingual",
+        "top_k": 5,
+        "min_dense_score": 0.35,
+        "model_timeout": 90.0,
+        "num_ctx": 4096,
+        "max_tokens": 320,
+        "num_thread": 8,
+        "max_upload_mb": 12,
+        "max_pdf_pages": 40,
+        "log_level": "INFO"
+      }
+    }
+  },
+  "quote_implementation_file_sha256": {
+    "project/app/models.py": "a413fc7ad4c80d0e65377b62897f9af8cd7e3177781064d6775a0d38b556de7d",
+    "project/app/rag/quotes.py": "9d6bfa5263d2e9558efca001e7d5a8ecf1de6af6b57f6e462b330bc54ccec362",
+    "project/app/rag/answering.py": "a57bca0ac31ba3ea47a8f51b2fac24dfbeac1577cca6bb29444c702694116599",
+    "project/app/rag/context.py": "c2ffa65fbe35b161b6b0f02a31b3a6075e758cc0444a35b8f717c05f5d8fac88",
+    "project/app/rag/extractive.py": "73411cddc7007f82a731ea951bd709f6547d341c4961315ed57f6cb69bfb50f7",
+    "project/app/rag/grounding.py": "9a83082320e31a16eb73678f0d2b05122d3865941d173ae87b75d442284d7794",
+    "project/app/rag/retrieval.py": "bc0a6bf9b6edc6fa4b2477df68e3fa987ff5d853ef2cb3186d974e5e3b4888fd"
+  }
+}

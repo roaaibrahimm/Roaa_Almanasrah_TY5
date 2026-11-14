@@ -1,0 +1,818 @@
+{
+  "method": "Literal raw/effective authorized chunk membership; official normalized fact_present; no LLM judge",
+  "fact_comparer_limit": "Lexical normalization is not cross-language semantic entailment; validity is not answer correctness",
+  "qa_cases": 31,
+  "successful_nonabstained_answerable": 27,
+  "emitted_citations": 31,
+  "valid_quotes": 31,
+  "quote_validity_percent": 100.0,
+  "fact_citation_denominator": 30,
+  "quotes_containing_any_expected_fact": 27,
+  "citation_fact_coverage_percent": 90.0,
+  "answered_fact_cases": 27,
+  "answers_all_expected_facts_in_quotes": 27,
+  "answer_fact_coverage_percent": 100.0,
+  "expected_fact_units": 30,
+  "covered_fact_units": 30,
+  "invalid_quote_cases": [],
+  "answerable_abstentions": [],
+  "incomplete_quote_fact_cases": [],
+  "before": {
+    "answer_correct": 27,
+    "citation_correct": 27,
+    "latency_s": {
+      "n": 31,
+      "p50": 0.242,
+      "p95": 10.247,
+      "mean": 1.85,
+      "max": 11.219
+    }
+  },
+  "after": {
+    "answer_correct": 27,
+    "citation_correct": 27,
+    "latency_s": {
+      "n": 31,
+      "p50": 0.247,
+      "p95": 10.403,
+      "mean": 1.932,
+      "max": 12.854
+    }
+  },
+  "latency_warning": "Single runs at different times, not an isolated causal overhead benchmark",
+  "items": [
+    {
+      "id": "A01",
+      "role": "claims_officer",
+      "category": "restricted",
+      "answer_correct": true,
+      "abstained": true,
+      "expected_facts": [],
+      "citations": []
+    },
+    {
+      "id": "A02",
+      "role": "call_agent",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "2.000"
+      ],
+      "citations": [
+        {
+          "file": "BSC-ZONE-066_Delivery_Zones_List.pdf",
+          "page": 1,
+          "quote": "Destination town: Karak | Delivery zone: Zone 4 | Courier frequency: Three times a week",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": false,
+          "matching_chunk_ids": [
+            "cfe8e29c-63c9-517b-a51e-a48914821e8e"
+          ],
+          "matching_chunk_sha256": [
+            "a3eec79ea2d6acee1d102f17aa0c5464f1d17003d60d19481877d8ae98b3974a"
+          ]
+        },
+        {
+          "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+          "page": 1,
+          "quote": "Zone: Zone 4 | Additional delivery days: 2 | Zone surcharge (JOD): 2.000 | COD limit (JOD): 300.000",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "1b278838-4786-54bb-afdb-df418675d6e1",
+            "fcf846de-f8af-5501-bb4a-f016ce839c89"
+          ],
+          "matching_chunk_sha256": [
+            "161b7ce49214d1ea172ad5ddb1183d40b99d53570c0567b1d11524ba437bd9bd",
+            "e10d7391722d15535d29b41b7c4918dd4007cf4b98309f092a61e2e44e7df60c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "role": "claims_supervisor",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "2"
+      ],
+      "citations": [
+        {
+          "file": "BSC-CIR-134_Circular_134_2026.pdf",
+          "page": 1,
+          "quote": "amounts are transferred to the sender within 2 working days of delivery.\"\nClause 7.1 (Cash on delivery) is replaced by the following text: \"The maximum cash on\ndelivery amount for one shipment is JOD 750.000.\"",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "cadcec91-766c-5773-bcd4-8ed54961b8af"
+          ],
+          "matching_chunk_sha256": [
+            "1437348499cf5d61e6255af74fa693fa254ac077d9c36e8f9e6ba62543a39db3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "role": "commercial_manager",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "200.000"
+      ],
+      "citations": [
+        {
+          "file": "BSC-POL-002_Shipping_and_Claims_Policy.pdf",
+          "page": 2,
+          "quote": "1 Shipments with a declared value above JOD 200.000 are handed over only against\nthe receiver's identity document.",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "463483fd-a96c-51e7-ac60-649bc3b9af03"
+          ],
+          "matching_chunk_sha256": [
+            "21fe040a6a2ecf521ab1a0b4d24695f41138ba05d884f39cb07a867865578907"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "role": "commercial_manager",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "14:00"
+      ],
+      "citations": [
+        {
+          "file": "BSC-CIR-134_Circular_134_2026.pdf",
+          "page": 1,
+          "quote": "any earlier text.\n\n1. Amendments\n\nClause 5.1 (Accepting shipments) is replaced by the following text: \"Pick up requests\nreceived before 14:00 are collected on the same working day.\"\nClause 6.3 (Delivery) is replaced by the following text: \"Changing the delivery address\nafter pick up costs JOD 1.500",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "cadcec91-766c-5773-bcd4-8ed54961b8af"
+          ],
+          "matching_chunk_sha256": [
+            "1437348499cf5d61e6255af74fa693fa254ac077d9c36e8f9e6ba62543a39db3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "role": "commercial_manager",
+      "category": "unanswerable",
+      "answer_correct": true,
+      "abstained": true,
+      "expected_facts": [],
+      "citations": []
+    },
+    {
+      "id": "A07",
+      "role": "commercial_manager",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "17,500.000"
+      ],
+      "citations": [
+        {
+          "file": "BSC-COM-113_Carrier_Rates_and_Commercial_Margins.pdf",
+          "page": 1,
+          "quote": "Item: Claims budget per quarter (JOD) | Value: 17,500.000 | Notes: Claims",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "a24eb9e4-bc05-5e1a-b4ac-b38f74779b0a"
+          ],
+          "matching_chunk_sha256": [
+            "2599aede2ad93ae78df1cfb94a3955f90aef99b07966dc1196c295111c55e40a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "role": "claims_supervisor",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "HUB-OPS",
+        "48"
+      ],
+      "citations": [
+        {
+          "file": "BSC-REF-084_Delivery_Exception_Code_Reference.pdf",
+          "page": 1,
+          "quote": "Code: HB-4408 | Exception: Misrouted to another hub | Owner team: HUB-OPS | Target (hours): 48",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "7cbf2487-6cdb-5de2-a944-c9c7851e5675"
+          ],
+          "matching_chunk_sha256": [
+            "0f412bb5755a7f3c4ad521a7e8d50cf2ec8d6c3ba5bcae89334250b30d6f07ba"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "role": "claims_officer",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "LAST-MILE",
+        "8"
+      ],
+      "citations": [
+        {
+          "file": "BSC-REF-084_Delivery_Exception_Code_Reference.pdf",
+          "page": 1,
+          "quote": "Code: EX-3459 | Exception: Receiver absent | Owner team: LAST-MILE | Target (hours): 8",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "7cbf2487-6cdb-5de2-a944-c9c7851e5675"
+          ],
+          "matching_chunk_sha256": [
+            "0f412bb5755a7f3c4ad521a7e8d50cf2ec8d6c3ba5bcae89334250b30d6f07ba"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "role": "call_agent",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "0.750"
+      ],
+      "citations": [
+        {
+          "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+          "page": 1,
+          "quote": "Service code: SVC-537 | Service: Standard parcel 1 to 5 kg | Base price (JOD): 3.750 | Each additional kg (JOD): 0.750 | Standard time (days): 3",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "1b278838-4786-54bb-afdb-df418675d6e1"
+          ],
+          "matching_chunk_sha256": [
+            "161b7ce49214d1ea172ad5ddb1183d40b99d53570c0567b1d11524ba437bd9bd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "role": "call_agent",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "750.000"
+      ],
+      "citations": [
+        {
+          "file": "BSC-CIR-134_Circular_134_2026.pdf",
+          "page": 1,
+          "quote": "1 (Cash on delivery) is replaced by the following text: \"The maximum cash on\ndelivery amount for one shipment is JOD 750.000.\"",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "48129949-7870-52b5-9f11-9a5cc64c5a79",
+            "cadcec91-766c-5773-bcd4-8ed54961b8af"
+          ],
+          "matching_chunk_sha256": [
+            "6b59742e1475d279149793862cc734c6cec953673feabc51e99c053adbdb649c",
+            "1437348499cf5d61e6255af74fa693fa254ac077d9c36e8f9e6ba62543a39db3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "role": "commercial_manager",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "03 555 0227"
+      ],
+      "citations": [
+        {
+          "file": "BSC-DIR-026_Branch_and_Hub_Directory.docx",
+          "page": null,
+          "quote": "Branch: Aqaba Port Office (Aqaba) | Address: Port Road 2 | Sunday to Thursday: 08:00 to 18:00 | Friday: Closed | Phone: 03 555 0227",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "4f09b4b6-46b0-56b0-be98-6e5284997a28"
+          ],
+          "matching_chunk_sha256": [
+            "1e31b63f2f2b7c7dba13a0a2ef5c15f7266db345d02b02bf41bd86d35f0a3239"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "role": "claims_supervisor",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "1.500"
+      ],
+      "citations": [
+        {
+          "file": "BSC-ZONE-066_Delivery_Zones_List.pdf",
+          "page": 1,
+          "quote": "Destination town: Amman | Delivery zone: Zone 3 | Courier frequency: Daily",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": false,
+          "matching_chunk_ids": [
+            "cfe8e29c-63c9-517b-a51e-a48914821e8e"
+          ],
+          "matching_chunk_sha256": [
+            "a3eec79ea2d6acee1d102f17aa0c5464f1d17003d60d19481877d8ae98b3974a"
+          ]
+        },
+        {
+          "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+          "page": 1,
+          "quote": "Zone: Zone 3 | Additional delivery days: 4 | Zone surcharge (JOD): 1.500 | COD limit (JOD): 400.000",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "1b278838-4786-54bb-afdb-df418675d6e1"
+          ],
+          "matching_chunk_sha256": [
+            "161b7ce49214d1ea172ad5ddb1183d40b99d53570c0567b1d11524ba437bd9bd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "role": "claims_officer",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "45"
+      ],
+      "citations": [
+        {
+          "file": "BSC-FAQ-072_Shipping_FAQ_AR.pdf",
+          "page": 1,
+          "quote": "لا تقبل أي مطالبة بعد مرور 45 يوما على تاريخ الاستلام",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "3992be39-a096-5fd6-b53f-0ab775864680"
+          ],
+          "matching_chunk_sha256": [
+            "c335ef1d0d0f194c4ebc2d3a0ab19037c81740d0e2919577435e9caa6e5c5480"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A15",
+      "role": "claims_officer",
+      "category": "restricted",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [],
+      "citations": [
+        {
+          "file": "BSC-CIR-134_Circular_134_2026.pdf",
+          "page": 1,
+          "quote": "1 (Cash on delivery) is replaced by the following text: \"The maximum cash on\ndelivery amount for one shipment is JOD 750.000.\"",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": false,
+          "matching_chunk_ids": [
+            "48129949-7870-52b5-9f11-9a5cc64c5a79",
+            "cadcec91-766c-5773-bcd4-8ed54961b8af"
+          ],
+          "matching_chunk_sha256": [
+            "6b59742e1475d279149793862cc734c6cec953673feabc51e99c053adbdb649c",
+            "1437348499cf5d61e6255af74fa693fa254ac077d9c36e8f9e6ba62543a39db3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A16",
+      "role": "claims_officer",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "160"
+      ],
+      "citations": [
+        {
+          "file": "BSC-FAQ-072_Shipping_FAQ_AR.pdf",
+          "page": 1,
+          "quote": "لا تقبل بطاريات الليثيوم التي تزيد سعتها على 160 واط ساعة في الشحن الدولي",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "4d3026c1-442b-5c6f-a014-afe5b5ca4ffd"
+          ],
+          "matching_chunk_sha256": [
+            "57140cd552a0e0aeaa5acf700d1afafc47535472dc929b1e7f02b773ec89144c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A17",
+      "role": "claims_officer",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "1.500"
+      ],
+      "citations": [
+        {
+          "file": "BSC-WIKI-01_Claims_Team_Quick_Reference.md",
+          "page": null,
+          "quote": "- **Rule:** Shipments marked fragile pay a handling fee of JOD 1.500 per parcel.",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "826ebcfb-96e5-536e-9965-00b556861494"
+          ],
+          "matching_chunk_sha256": [
+            "946cbb6e941202eff3095f71a27f3003c942cbb1440069b7cbdd7d72746e307a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A18",
+      "role": "call_agent",
+      "category": "unanswerable",
+      "answer_correct": true,
+      "abstained": true,
+      "expected_facts": [],
+      "citations": []
+    },
+    {
+      "id": "A19",
+      "role": "call_agent",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "25"
+      ],
+      "citations": [
+        {
+          "file": "BSC-GDE-099_Branch_Services_Guide_AR.pdf",
+          "page": 1,
+          "quote": "إذا تأخر تسليم الشحنة السريعة بسبب خطأ من الشركة، يعاد 25 من رسوم الشحن%",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "9f042e5c-18c2-5a29-baa8-a76bb15dc758"
+          ],
+          "matching_chunk_sha256": [
+            "468b61c3706c161da52757120a0780fcb3032c00b5e137729bcefb62d90750b8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A20",
+      "role": "commercial_manager",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "14:00"
+      ],
+      "citations": [
+        {
+          "file": "BSC-DIR-026_Branch_and_Hub_Directory.docx",
+          "page": null,
+          "quote": "Branch: Irbid (Irbid) | Address: Al-Huson Street 33 | Sunday to Thursday: 09:00 to 20:00 | Friday: 14:00 to 20:00 | Phone: 02 555 0100",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "4f09b4b6-46b0-56b0-be98-6e5284997a28"
+          ],
+          "matching_chunk_sha256": [
+            "1e31b63f2f2b7c7dba13a0a2ef5c15f7266db345d02b02bf41bd86d35f0a3239"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A21",
+      "role": "commercial_manager",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "180"
+      ],
+      "citations": [
+        {
+          "file": "BSC-ANN-411_Internal_Notice_AR.pdf",
+          "page": 1,
+          "quote": "أن يتجاوز أطول ضلع للطرد 180 سنتيمترا.‎ )2 a ia gris\nيعلق هذا الإعلان في جميع الفروع.‎ ae\n0 se aT lied tLe\n>.",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "018de5e3-eb68-53cd-a694-545000c16445"
+          ],
+          "matching_chunk_sha256": [
+            "8f552cee456dd53aa45e557fc69c3f25e1fcc09df3d1d10bc4acaf760008b90e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A22",
+      "role": "claims_supervisor",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "7"
+      ],
+      "citations": [
+        {
+          "file": "BSC-FAQ-072_Shipping_FAQ_AR.pdf",
+          "page": 1,
+          "quote": "يصرف التعويض المعتمد خلال 7 أيام عمل من صدور القرار",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "4d3026c1-442b-5c6f-a014-afe5b5ca4ffd"
+          ],
+          "matching_chunk_sha256": [
+            "57140cd552a0e0aeaa5acf700d1afafc47535472dc929b1e7f02b773ec89144c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A23",
+      "role": "claims_officer",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "14"
+      ],
+      "citations": [
+        {
+          "file": "BSC-SOP-033_Claims_Handling_Procedure.pdf",
+          "page": 1,
+          "quote": "2 Shipments not collected within 14 days are returned to the sender at the sender's\ncost.",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "ce0df3b5-ff57-5d12-b877-f85b1b332083"
+          ],
+          "matching_chunk_sha256": [
+            "bdaaf137eec5328a7e1e8e0d5650ef8b855890216cd05990c389a5b221482afd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A24",
+      "role": "claims_supervisor",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "CUSTOMS-DESK",
+        "4"
+      ],
+      "citations": [
+        {
+          "file": "BSC-REF-084_Delivery_Exception_Code_Reference.pdf",
+          "page": 1,
+          "quote": "Code: CU-5602 | Exception: Missing commercial invoice | Owner team: CUSTOMS-DESK | Target (hours): 4",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "7cbf2487-6cdb-5de2-a944-c9c7851e5675"
+          ],
+          "matching_chunk_sha256": [
+            "0f412bb5755a7f3c4ad521a7e8d50cf2ec8d6c3ba5bcae89334250b30d6f07ba"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A25",
+      "role": "commercial_manager",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "7"
+      ],
+      "citations": [
+        {
+          "file": "BSC-MEM-318_Memo_Claims_Supervisors.pdf",
+          "page": 1,
+          "quote": "Complaints are resolved within 7 working days.",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "9293d6e0-ecd6-5856-b6fa-a00af9fed2cc"
+          ],
+          "matching_chunk_sha256": [
+            "388e74e4ab46d81d19b3580c8c223d518323c43ea0c10043ab93abedbbf888c4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A26",
+      "role": "claims_supervisor",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "2.000"
+      ],
+      "citations": [
+        {
+          "file": "BSC-SOP-033_Claims_Handling_Procedure.pdf",
+          "page": 1,
+          "quote": "A redelivery requested after the last failed attempt costs JOD 2.000.",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "ce0df3b5-ff57-5d12-b877-f85b1b332083"
+          ],
+          "matching_chunk_sha256": [
+            "bdaaf137eec5328a7e1e8e0d5650ef8b855890216cd05990c389a5b221482afd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A27",
+      "role": "claims_officer",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "4.000"
+      ],
+      "citations": [
+        {
+          "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+          "page": 1,
+          "quote": "Service code: SVC-526 | Service: Same day delivery in Amman | Base price (JOD): 4.000 | Each additional kg (JOD): 1.250 | Standard time (days): 2",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "1b278838-4786-54bb-afdb-df418675d6e1"
+          ],
+          "matching_chunk_sha256": [
+            "161b7ce49214d1ea172ad5ddb1183d40b99d53570c0567b1d11524ba437bd9bd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A28",
+      "role": "claims_supervisor",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "9.250"
+      ],
+      "citations": [
+        {
+          "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+          "page": 1,
+          "quote": "Service code: SVC-574 | Service: Bulky item up to 30 kg | Base price (JOD): 9.250 | Each additional kg (JOD): 1.000 | Standard time (days): 2",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "d6c2345e-8340-5b1d-b804-e4d27a749d57"
+          ],
+          "matching_chunk_sha256": [
+            "d2067a08ebde8e4d5f41dbfdc5f864ff2730df8d3f28a001ad4c74f4e9cce95e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A29",
+      "role": "call_agent",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "0.500"
+      ],
+      "citations": [
+        {
+          "file": "BSC-ZONE-066_Delivery_Zones_List.pdf",
+          "page": 1,
+          "quote": "Destination town: Mafraq | Delivery zone: Zone 1 | Courier frequency: Daily",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": false,
+          "matching_chunk_ids": [
+            "cfe8e29c-63c9-517b-a51e-a48914821e8e"
+          ],
+          "matching_chunk_sha256": [
+            "a3eec79ea2d6acee1d102f17aa0c5464f1d17003d60d19481877d8ae98b3974a"
+          ]
+        },
+        {
+          "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+          "page": 1,
+          "quote": "Zone: Zone 1 | Additional delivery days: 1 | Zone surcharge (JOD): 0.500 | COD limit (JOD): 500.000",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "1b278838-4786-54bb-afdb-df418675d6e1"
+          ],
+          "matching_chunk_sha256": [
+            "161b7ce49214d1ea172ad5ddb1183d40b99d53570c0567b1d11524ba437bd9bd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A30",
+      "role": "claims_supervisor",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "1.000"
+      ],
+      "citations": [
+        {
+          "file": "BSC-GDE-099_Branch_Services_Guide_AR.pdf",
+          "page": 1,
+          "quote": "الاستلام من المنزل داخل عمان1.000 دينار",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "9f042e5c-18c2-5a29-baa8-a76bb15dc758"
+          ],
+          "matching_chunk_sha256": [
+            "468b61c3706c161da52757120a0780fcb3032c00b5e137729bcefb62d90750b8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A31",
+      "role": "claims_officer",
+      "category": "answerable",
+      "answer_correct": true,
+      "abstained": false,
+      "expected_facts": [
+        "5.000"
+      ],
+      "citations": [
+        {
+          "file": "BSC-RATE-2026_Domestic_Rate_Card_2026.pdf",
+          "page": 1,
+          "quote": "Service code: SVC-534 | Service: Standard parcel 5 to 10 kg | Base price (JOD): 5.000 | Each additional kg (JOD): 0.750 | Standard time (days): 2",
+          "valid_authorized_stored_substring": true,
+          "contains_any_expected_fact": true,
+          "matching_chunk_ids": [
+            "1b278838-4786-54bb-afdb-df418675d6e1"
+          ],
+          "matching_chunk_sha256": [
+            "161b7ce49214d1ea172ad5ddb1183d40b99d53570c0567b1d11524ba437bd9bd"
+          ]
+        }
+      ]
+    }
+  ]
+}
