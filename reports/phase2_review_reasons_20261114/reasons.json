@@ -1,0 +1,212 @@
+{
+  "kind": "private diagnostic reason summary; no customer field values",
+  "implementation": "48b106c",
+  "items": [
+    {
+      "file": "form_01.jpg",
+      "needs_review": true,
+      "reasons": {
+        "missing_required": [],
+        "invalid_schema": [],
+        "inconsistent_arithmetic": [],
+        "weak_evidence": [
+          "claim_type",
+          "currency",
+          "waybill_number"
+        ],
+        "currency_policy": [
+          "USD requires policy review"
+        ],
+        "conflicting_candidates": []
+      }
+    },
+    {
+      "file": "form_02.jpg",
+      "needs_review": true,
+      "reasons": {
+        "missing_required": [],
+        "invalid_schema": [],
+        "inconsistent_arithmetic": [],
+        "weak_evidence": [
+          "claim_type",
+          "currency",
+          "incident_date",
+          "waybill_number"
+        ],
+        "currency_policy": [
+          "USD requires policy review"
+        ],
+        "conflicting_candidates": []
+      }
+    },
+    {
+      "file": "form_03.jpg",
+      "needs_review": true,
+      "reasons": {
+        "missing_required": [],
+        "invalid_schema": [],
+        "inconsistent_arithmetic": [],
+        "weak_evidence": [
+          "claim_type",
+          "currency",
+          "waybill_number"
+        ],
+        "currency_policy": [],
+        "conflicting_candidates": []
+      }
+    },
+    {
+      "file": "form_04.jpg",
+      "needs_review": true,
+      "reasons": {
+        "missing_required": [
+          "claimant_name",
+          "mobile",
+          "waybill_number"
+        ],
+        "invalid_schema": [
+          "claimant_name",
+          "mobile",
+          "waybill_number"
+        ],
+        "inconsistent_arithmetic": [],
+        "weak_evidence": [
+          "claim_type",
+          "claimant_name",
+          "currency",
+          "declared_value",
+          "incident_date",
+          "mobile",
+          "waybill_number"
+        ],
+        "currency_policy": [
+          "USD requires policy review"
+        ],
+        "conflicting_candidates": []
+      }
+    },
+    {
+      "file": "form_05.jpg",
+      "needs_review": true,
+      "reasons": {
+        "missing_required": [
+          "mobile"
+        ],
+        "invalid_schema": [
+          "mobile"
+        ],
+        "inconsistent_arithmetic": [],
+        "weak_evidence": [
+          "claim_type",
+          "currency",
+          "declared_value",
+          "incident_date",
+          "mobile",
+          "waybill_number"
+        ],
+        "currency_policy": [
+          "USD requires policy review"
+        ],
+        "conflicting_candidates": []
+      }
+    },
+    {
+      "file": "form_06.pdf",
+      "needs_review": true,
+      "reasons": {
+        "missing_required": [],
+        "invalid_schema": [],
+        "inconsistent_arithmetic": [],
+        "weak_evidence": [
+          "claim_type",
+          "currency",
+          "waybill_number"
+        ],
+        "currency_policy": [
+          "USD requires policy review"
+        ],
+        "conflicting_candidates": [
+          "claimant_name",
+          "weight_kg"
+        ]
+      }
+    },
+    {
+      "file": "receipt_01.jpg",
+      "needs_review": true,
+      "reasons": {
+        "missing_required": [],
+        "invalid_schema": [],
+        "inconsistent_arithmetic": [],
+        "weak_evidence": [
+          "currency",
+          "items",
+          "payment_method",
+          "tax_amount",
+          "waybill_number"
+        ],
+        "currency_policy": [],
+        "conflicting_candidates": []
+      }
+    },
+    {
+      "file": "receipt_02.jpg",
+      "needs_review": true,
+      "reasons": {
+        "missing_required": [],
+        "invalid_schema": [],
+        "inconsistent_arithmetic": [
+          "items",
+          "tax_amount",
+          "total_amount"
+        ],
+        "weak_evidence": [
+          "items",
+          "tax_amount",
+          "total_amount"
+        ],
+        "currency_policy": [],
+        "conflicting_candidates": []
+      }
+    },
+    {
+      "file": "receipt_03.jpg",
+      "needs_review": true,
+      "reasons": {
+        "missing_required": [],
+        "invalid_schema": [],
+        "inconsistent_arithmetic": [],
+        "weak_evidence": [
+          "items",
+          "waybill_number"
+        ],
+        "currency_policy": [
+          "USD requires policy review"
+        ],
+        "conflicting_candidates": [
+          "total_amount"
+        ]
+      }
+    },
+    {
+      "file": "receipt_04.pdf",
+      "needs_review": true,
+      "reasons": {
+        "missing_required": [],
+        "invalid_schema": [],
+        "inconsistent_arithmetic": [],
+        "weak_evidence": [
+          "currency",
+          "items",
+          "tax_amount",
+          "total_amount",
+          "waybill_number"
+        ],
+        "currency_policy": [],
+        "conflicting_candidates": [
+          "branch"
+        ]
+      }
+    }
+  ]
+}

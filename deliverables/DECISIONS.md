@@ -24,6 +24,10 @@ or calibration is claimed; preserve error detection over a lower flag count.
 
 ## Phase 2 D10 — bilingual numeric-fact alignment (2026-11-14)
 
+Further hardening f91c9f3 requires every requested numeric metric: a fee-only fact
+cannot answer a fee+duration request. Attached percent signs are recognized as
+units. Independent regression plus all31 QA pass;146 tests,27/27 answers/citations.
+
 Implementation d25cf22, KEEP after all31 QA items:27/27 correct answer/citation,
 3/3 cross-language,4/4 refusals, zero leaks/errors; p9512.422s.139 tests pass.
 Fresh prior baseline81abd44 was24/27 (historical release25/27 is retained).

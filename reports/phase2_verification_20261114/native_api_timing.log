@@ -1,0 +1,145 @@
+﻿app-1  | INFO:     Started server process [1]
+app-1  | INFO:     Waiting for application startup.
+app-1  | 2026-11-14 10:05:58 INFO    app: starting: data_dir=/data/docs backend=ollama chat=qwen2.5:1.5b embed=qwen3-embedding:0.6b ollama=http://host.docker.internal:11434 qdrant=http://qdrant:6333 collection=ty5_docs
+app-1  | INFO:     Application startup complete.
+app-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+app-1  | 2026-11-14 10:06:01 INFO    app: f3ae761b GET /health -> 200 in 2 ms
+app-1  | 2026-11-14 10:06:16 INFO    app: 999d86ed GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:06:31 INFO    app: 58580dd6 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:06:46 INFO    app: 4cc31917 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:07:02 INFO    app: 93de52d2 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:07:17 INFO    app: 9f522514 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:07:21 INFO    app: 8858781b GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:07:21 INFO    app: 7ef57c25 POST /ingest -> 202 in 51 ms
+app-1  | 2026-11-14 10:07:26 INFO    app: 97ecfb87 GET /ingest/status -> 200 in 3 ms
+app-1  | 2026-11-14 10:07:27 INFO    app.ingestion.pipeline: ingestion outcome=ready route=ocr chunks=1 seconds=5.962
+app-1  | 2026-11-14 10:07:29 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=2 seconds=2.149
+app-1  | 2026-11-14 10:07:31 INFO    app: 6f5587b0 GET /ingest/status -> 200 in 2 ms
+app-1  | 2026-11-14 10:07:32 INFO    app: ac103144 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:07:32 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=3 seconds=3.297
+app-1  | 2026-11-14 10:07:36 INFO    app: ebb16844 GET /ingest/status -> 200 in 4 ms
+app-1  | 2026-11-14 10:07:36 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=2 seconds=3.578
+app-1  | 2026-11-14 10:07:39 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=4 seconds=3.687
+app-1  | 2026-11-14 10:07:41 INFO    app: 3a663654 GET /ingest/status -> 200 in 2 ms
+app-1  | 2026-11-14 10:07:43 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=3 seconds=3.592
+app-1  | 2026-11-14 10:07:46 INFO    app: 9d0a6372 GET /ingest/status -> 200 in 3 ms
+app-1  | 2026-11-14 10:07:46 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=2 seconds=3.063
+app-1  | 2026-11-14 10:07:47 INFO    app: 82e2326c GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:07:49 INFO    app.ingestion.pipeline: ingestion outcome=ready route=ocr chunks=1 seconds=3.242
+app-1  | 2026-11-14 10:07:50 INFO    app.ingestion.pipeline: ingestion outcome=ready route=ocr chunks=1 seconds=0.869
+app-1  | 2026-11-14 10:07:51 INFO    app: b3ecca47 GET /ingest/status -> 200 in 2 ms
+app-1  | 2026-11-14 10:07:56 INFO    app: ac8da67c GET /ingest/status -> 200 in 2 ms
+app-1  | 2026-11-14 10:07:58 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=7 seconds=7.589
+app-1  | 2026-11-14 10:08:01 INFO    app: 2e5fe15c GET /ingest/status -> 200 in 3 ms
+app-1  | 2026-11-14 10:08:03 INFO    app: a189e474 GET /health -> 200 in 2 ms
+app-1  | 2026-11-14 10:08:06 INFO    app: fd444ba7 GET /ingest/status -> 200 in 3 ms
+app-1  | 2026-11-14 10:08:08 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=6 seconds=10.019
+app-1  | 2026-11-14 10:08:11 INFO    app: e657eb76 GET /ingest/status -> 200 in 2 ms
+app-1  | 2026-11-14 10:08:16 INFO    app: 8b861662 GET /ingest/status -> 200 in 2 ms
+app-1  | 2026-11-14 10:08:18 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=6 seconds=9.815
+app-1  | 2026-11-14 10:08:18 INFO    app: e0b9fa0a GET /health -> 200 in 2 ms
+app-1  | 2026-11-14 10:08:21 INFO    app: ce5aacbf GET /ingest/status -> 200 in 2 ms
+app-1  | 2026-11-14 10:08:24 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=4 seconds=6.420
+app-1  | 2026-11-14 10:08:26 INFO    app: 2cdce784 GET /ingest/status -> 200 in 2 ms
+app-1  | 2026-11-14 10:08:28 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=3 seconds=4.082
+app-1  | 2026-11-14 10:08:31 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=1 seconds=2.472
+app-1  | 2026-11-14 10:08:31 INFO    app: b31122a2 GET /ingest/status -> 200 in 2 ms
+app-1  | 2026-11-14 10:08:33 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=1 seconds=1.915
+app-1  | 2026-11-14 10:08:34 INFO    app: 57d67436 GET /health -> 200 in 2 ms
+app-1  | 2026-11-14 10:08:36 INFO    app: bcb75461 GET /ingest/status -> 200 in 3 ms
+app-1  | 2026-11-14 10:08:38 INFO    app.ingestion.pipeline: ingestion outcome=ready route=text chunks=3 seconds=5.010
+app-1  | 2026-11-14 10:08:41 INFO    app: 6228e267 GET /ingest/status -> 200 in 3 ms
+app-1  | 2026-11-14 10:08:49 INFO    app: d389ad13 GET /health -> 200 in 3 ms
+app-1  | 2026-11-14 10:08:57 INFO    app: 66403c38 POST /ask -> 200 in 15646 ms
+app-1  | 2026-11-14 10:08:57 INFO    app: b1af66cd POST /ask -> 200 in 273 ms
+app-1  | 2026-11-14 10:08:57 INFO    app: e1f7256b POST /ask -> 200 in 276 ms
+app-1  | 2026-11-14 10:08:58 INFO    app: 051405d5 POST /ask -> 200 in 364 ms
+app-1  | 2026-11-14 10:08:58 INFO    app: 9aac58b0 POST /ask -> 200 in 268 ms
+app-1  | 2026-11-14 10:09:05 INFO    app: af24fa6d GET /health -> 200 in 2 ms
+app-1  | 2026-11-14 10:09:11 INFO    app: 5d2102d6 POST /ask -> 200 in 13636 ms
+app-1  | 2026-11-14 10:09:12 INFO    app: ae6959c7 POST /ask -> 200 in 236 ms
+app-1  | 2026-11-14 10:09:12 INFO    app: a4eb8985 POST /ask -> 200 in 314 ms
+app-1  | 2026-11-14 10:09:12 INFO    app: 92668562 POST /ask -> 200 in 313 ms
+app-1  | 2026-11-14 10:09:13 INFO    app: b1ecbf79 POST /ask -> 200 in 328 ms
+app-1  | 2026-11-14 10:09:13 INFO    app: 5c863b5a POST /ask -> 200 in 280 ms
+app-1  | 2026-11-14 10:09:13 INFO    app: e8731287 POST /ask -> 200 in 284 ms
+app-1  | 2026-11-14 10:09:14 INFO    app: 98c2caf5 POST /ask -> 200 in 251 ms
+app-1  | 2026-11-14 10:09:14 INFO    app: fdeb6579 POST /ask -> 200 in 304 ms
+app-1  | 2026-11-14 10:09:20 INFO    app: 64b78745 GET /health -> 200 in 2 ms
+app-1  | 2026-11-14 10:09:27 INFO    app: d0321417 POST /ask -> 200 in 13420 ms
+app-1  | 2026-11-14 10:09:28 INFO    app: 76d178d0 POST /ask -> 200 in 320 ms
+app-1  | 2026-11-14 10:09:28 INFO    app: 1e7de00d POST /ask -> 200 in 232 ms
+app-1  | 2026-11-14 10:09:36 INFO    app: 1906187d GET /health -> 200 in 2 ms
+app-1  | 2026-11-14 10:09:40 INFO    app: f5c53725 POST /ask -> 200 in 12158 ms
+app-1  | 2026-11-14 10:09:40 INFO    app: d16f128d POST /ask -> 200 in 406 ms
+app-1  | 2026-11-14 10:09:41 INFO    app: 667e75bb POST /ask -> 200 in 332 ms
+app-1  | 2026-11-14 10:09:51 INFO    app: 4584b549 GET /health -> 200 in 2 ms
+app-1  | 2026-11-14 10:09:53 INFO    app: 08c06f2a POST /ask -> 200 in 12482 ms
+app-1  | 2026-11-14 10:09:53 INFO    app: b506208b POST /ask -> 200 in 284 ms
+app-1  | 2026-11-14 10:09:54 INFO    app: 107ffabc POST /ask -> 200 in 276 ms
+app-1  | 2026-11-14 10:09:54 INFO    app: e5cf77ad POST /ask -> 200 in 340 ms
+app-1  | 2026-11-14 10:09:54 INFO    app: ca04745d POST /ask -> 200 in 249 ms
+app-1  | 2026-11-14 10:09:55 INFO    app: dcbacd7d POST /ask -> 200 in 255 ms
+app-1  | 2026-11-14 10:09:55 INFO    app: fc921c0c POST /ask -> 200 in 302 ms
+app-1  | 2026-11-14 10:09:55 INFO    app: dd06c9a1 POST /ask -> 200 in 323 ms
+app-1  | 2026-11-14 10:09:56 INFO    app: 6f79a640 POST /ask -> 200 in 255 ms
+app-1  | 2026-11-14 10:09:57 INFO    app: 072cbcf4 POST /ask -> 200 in 1086 ms
+app-1  | 2026-11-14 10:09:57 INFO    app: 7c9ec9d0 POST /ask -> 200 in 357 ms
+app-1  | 2026-11-14 10:10:07 INFO    app: fc4470b6 GET /health -> 200 in 2 ms
+app-1  | 2026-11-14 10:10:08 INFO    app: b7bf7b02 POST /extract -> 200 in 10597 ms
+app-1  | 2026-11-14 10:10:16 INFO    app: c40590cf POST /extract -> 200 in 8697 ms
+app-1  | 2026-11-14 10:10:22 INFO    app: f6c03a37 GET /health -> 200 in 3 ms
+app-1  | 2026-11-14 10:10:26 INFO    app: f230eb44 POST /extract -> 200 in 9711 ms
+app-1  | 2026-11-14 10:10:35 INFO    app: e990161c POST /extract -> 200 in 9237 ms
+app-1  | 2026-11-14 10:10:37 INFO    app: 98f8bdb4 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:10:45 INFO    app: 3d57fcf6 POST /extract -> 200 in 10070 ms
+app-1  | 2026-11-14 10:17:42 INFO    app: e692e704 GET /health -> 200 in 3 ms
+app-1  | 2026-11-14 10:17:45 INFO    app: ac585043 POST /extract -> 200 in 10827 ms
+app-1  | 2026-11-14 10:17:57 INFO    app: 2f52463a GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:17:58 INFO    app: c0cdbc4a POST /extract -> 200 in 12402 ms
+app-1  | 2026-11-14 10:18:05 INFO    app: 9421253d POST /extract -> 200 in 6360 ms
+app-1  | 2026-11-14 10:18:12 INFO    app: a43f527d POST /extract -> 200 in 6918 ms
+app-1  | 2026-11-14 10:18:13 INFO    app: e7f15768 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:18:19 INFO    app: eb882bba POST /extract -> 200 in 7115 ms
+app-1  | 2026-11-14 10:18:19 INFO    app: 81da4b01 GET /actions -> 200 in 2 ms
+app-1  | 2026-11-14 10:18:23 INFO    app: dd356b0b POST /agent -> 200 in 4017 ms
+app-1  | 2026-11-14 10:18:23 INFO    app: 0fde3131 GET /actions -> 200 in 2 ms
+app-1  | 2026-11-14 10:18:23 INFO    app: 7db8c6a5 POST /actions/{action_id}/decision -> 200 in 49 ms
+app-1  | 2026-11-14 10:18:23 INFO    app: ac2205a2 GET /actions -> 200 in 1 ms
+app-1  | 2026-11-14 10:18:23 INFO    app: eb050c6e GET /actions -> 200 in 2 ms
+app-1  | 2026-11-14 10:18:25 INFO    app: 633a8d16 POST /agent -> 200 in 2483 ms
+app-1  | 2026-11-14 10:18:25 INFO    app: d16291e5 GET /actions -> 200 in 2 ms
+app-1  | 2026-11-14 10:18:25 INFO    app: 9b6a28a1 POST /actions/{action_id}/decision -> 200 in 52 ms
+app-1  | 2026-11-14 10:18:25 INFO    app: d372c098 GET /actions -> 200 in 2 ms
+app-1  | 2026-11-14 10:18:25 INFO    app: 9eadc2cf GET /actions -> 200 in 2 ms
+app-1  | 2026-11-14 10:18:25 INFO    app: 3747215d POST /agent -> 200 in 44 ms
+app-1  | 2026-11-14 10:18:25 INFO    app: 806acfea GET /actions -> 200 in 2 ms
+app-1  | 2026-11-14 10:18:25 INFO    app: 2bc85f7a GET /actions -> 200 in 2 ms
+app-1  | 2026-11-14 10:18:26 INFO    app: bbf9a706 POST /agent -> 200 in 45 ms
+app-1  | 2026-11-14 10:18:26 INFO    app: e8747265 GET /actions -> 200 in 1 ms
+app-1  | 2026-11-14 10:18:28 INFO    app: 4facf707 GET /health -> 200 in 3 ms
+app-1  | 2026-11-14 10:18:28 INFO    app: 21cfc0be POST /agent -> 200 in 2500 ms
+app-1  | 2026-11-14 10:18:28 INFO    app: 130725e7 GET /actions -> 200 in 2 ms
+app-1  | 2026-11-14 10:18:28 INFO    app: 713ebbdf POST /agent -> 200 in 44 ms
+app-1  | 2026-11-14 10:18:28 INFO    app: e4d9b49e GET /actions -> 200 in 1 ms
+app-1  | 2026-11-14 10:18:28 INFO    app: e36938e3 POST /ask -> 422 in 43 ms
+app-1  | 2026-11-14 10:18:28 INFO    app: 3e117113 POST /actions/{action_id}/decision -> 404 in 46 ms
+app-1  | 2026-11-14 10:18:28 INFO    app: b77898d1 GET /actions -> 200 in 1 ms
+app-1  | 2026-11-14 10:18:28 INFO    app: 7f827cb6 GET /ingest/status -> 200 in 1 ms
+app-1  | 2026-11-14 10:18:43 INFO    app: 378ed08a GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:18:58 INFO    app: 9d8e5ce6 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:19:14 INFO    app: 3eceb9f9 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:19:29 INFO    app: dcf13c7d GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:19:44 INFO    app: 5daa329d GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:19:59 INFO    app: d1c4bbd5 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:20:14 INFO    app: d349cbaf GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:20:30 INFO    app: d1894bcc GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:20:45 INFO    app: 54d5df88 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:21:00 INFO    app: 8eaecb31 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:21:15 INFO    app: 4e8dd0d9 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:21:30 INFO    app: df0fded6 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:21:46 INFO    app: 5b28bf3c GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:22:01 INFO    app: 3dca8f6e GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:22:16 INFO    app: 37dfc603 GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:22:31 INFO    app: 3146b65b GET /health -> 200 in 1 ms
+app-1  | 2026-11-14 10:22:46 INFO    app: 7ad1c9fb GET /health -> 200 in 1 ms

@@ -2,6 +2,12 @@
 
 ## Phase 2 current status — 2026-11-14
 
+Current RAG f91c9f3: metric-completeness guard,146 tests and27/27 full QA. Clean
+8ffb6eb application48b106c had27/27,81/90,6/6 agent. Host Modern Standby caused
+one418.996s client timing vs10070ms API request; logs/events preserved. Temporary
+process-only sleep assertion enabled for active benchmarks, no persistent power
+settings changed. Awake full repeat confirms27/27,81/90 and normal request times.
+
 Accepted48b106c extraction/review. Combined full candidate27/27 QA/citations,
 81/90 fields,6/6 agent, zero leaks/errors/contracts,145 tests pass. All10 inputs
 still reviewed, no threshold/USD-policy relaxation. First79/90 regression,

@@ -1,0 +1,102 @@
+﻿[
+    {
+        "at":  "2026-11-14T13:23:41.9432767+03:00",
+        "id":  507,
+        "message":  "The system is exiting Modern Standby \r\n\r\nReason: Input Keyboard."
+    },
+    {
+        "at":  "2026-11-14T13:22:52.2494699+03:00",
+        "id":  506,
+        "message":  "The system is entering Modern Standby \r\n\r\nReason: Austerity Battery Drain Budget Exceeded."
+    },
+    {
+        "at":  "2026-11-14T13:22:52.2483632+03:00",
+        "id":  507,
+        "message":  "The system is exiting Modern Standby \r\n\r\nReason: Austerity Battery Drain Budget Exceeded."
+    },
+    {
+        "at":  "2026-11-14T13:22:23.3667468+03:00",
+        "id":  506,
+        "message":  "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+    },
+    {
+        "at":  "2026-11-14T13:17:29.7166219+03:00",
+        "id":  507,
+        "message":  "The system is exiting Modern Standby \r\n\r\nReason: Input Keyboard."
+    },
+    {
+        "at":  "2026-11-14T13:10:24.8316126+03:00",
+        "id":  506,
+        "message":  "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+    },
+    {
+        "at":  "2026-11-14T12:53:53.1699583+03:00",
+        "id":  507,
+        "message":  "The system is exiting Modern Standby \r\n\r\nReason: Input Keyboard."
+    },
+    {
+        "at":  "2026-11-14T12:51:11.8837279+03:00",
+        "id":  506,
+        "message":  "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+    },
+    {
+        "at":  "2026-11-14T12:41:12.8337428+03:00",
+        "id":  507,
+        "message":  "The system is exiting Modern Standby \r\n\r\nReason: Input Keyboard."
+    },
+    {
+        "at":  "2026-11-14T12:38:16.5477337+03:00",
+        "id":  506,
+        "message":  "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+    },
+    {
+        "at":  "2026-11-14T12:22:04.6762312+03:00",
+        "id":  507,
+        "message":  "The system is exiting Modern Standby \r\n\r\nReason: Input Keyboard."
+    },
+    {
+        "at":  "2026-11-14T12:18:10.6985578+03:00",
+        "id":  506,
+        "message":  "The system is entering Modern Standby \r\n\r\nReason: Austerity Battery Drain Budget Exceeded."
+    },
+    {
+        "at":  "2026-11-14T12:18:10.6962239+03:00",
+        "id":  507,
+        "message":  "The system is exiting Modern Standby \r\n\r\nReason: Austerity Battery Drain Budget Exceeded."
+    },
+    {
+        "at":  "2026-11-14T12:16:58.5438142+03:00",
+        "id":  506,
+        "message":  "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+    },
+    {
+        "at":  "2026-11-14T12:13:49.2157610+03:00",
+        "id":  507,
+        "message":  "The system is exiting Modern Standby \r\n\r\nReason: Input Keyboard."
+    },
+    {
+        "at":  "2026-11-14T12:13:36.0045786+03:00",
+        "id":  506,
+        "message":  "The system is entering Modern Standby \r\n\r\nReason: Austerity Battery Drain Budget Exceeded."
+    },
+    {
+        "at":  "2026-11-14T12:13:36.0026858+03:00",
+        "id":  507,
+        "message":  "The system is exiting Modern Standby \r\n\r\nReason: Austerity Battery Drain Budget Exceeded."
+    },
+    {
+        "at":  "2026-11-14T12:13:32.6028002+03:00",
+        "id":  506,
+        "message":  "The system is entering Modern Standby \r\n\r\nReason: AC/DC Display Burst Suppressed."
+    },
+    {
+        "at":  "2026-11-14T12:13:32.5992533+03:00",
+        "id":  507,
+        "message":  "The system is exiting Modern Standby \r\n\r\nReason: AC/DC Display Burst Suppressed."
+    },
+    {
+        "at":  "2026-11-14T12:04:44.3726956+03:00",
+        "id":  506,
+        "message":  "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+    }
+]

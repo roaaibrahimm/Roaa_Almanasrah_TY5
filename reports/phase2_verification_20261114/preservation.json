@@ -1,0 +1,9 @@
+{
+  "protected_files_unchanged": 89,
+  "changed": [],
+  "clone_commit": "8ffb6eb2148c6652103c9c3f0cca4d19136d4585",
+  "clone_tracked_clean": true,
+  "app_sources_match": 33,
+  "app_mismatch": [],
+  "no_env_file_in_clone": true
+}

@@ -1,5 +1,31 @@
 # Phase 2 engineering review — in progress
 
+LATEST CHECKPOINT: current application code f91c9f3 (RAG) +48b106c(extraction),
+146 tests pass, all31 QA27/27. Paired earlier docs1df565b/8ffb6eb. Only slide
+builder changes remain uncommitted outside reports/docs. Need current-source
+final acceptance and final docs; do NOT mark complete yet.
+
+Clean local clone project/state/phase2-final-clean is currently8ffb6eb (old RAG
+before f91 guard), running isolated ty5-p2-final8005. Root candidate
+ty5-p2-alignment8004 has f91 guard. Baseline ty5-p2-baseline8003 stays81abd44.
+Original main8000 and phase4 services preserved. Pull/fast-forward the local
+clone after this docs commit, rebuild8005 and run final full/26 restart checks.
+CPU stack8006 not yet started; use pinned Linux Ollama0.40.16 from old report.
+
+IMPORTANT: native first full run had host Modern Standby (client418.996s vs
+API10070ms); logs/events in reports/phase2_verification_20261114. Full awake
+confirmation27/27,81/90,6/6, ask p9513.032s/extract10.712s preserved. A temporary
+Windows power assertion helper is running as exec session23537; control file
+project/state/phase2_private/benchmark_awake.json. Create benchmark_awake.stop
+in the same folder and wait for process exit at completion; do not leave it active.
+It does not change persistent power settings. Default expiry3600s from13:25+03.
+
+Existing final verification tests.xml is145 tests (old clone); use tests_final.xml
+for146, never overwrite older reports. Existing preservation.json is old clone
+proof; create preservation_final.json later. New review reason summary10 inputs
+is reports/phase2_review_reasons_20261114 (no values). Source privacy/currency
+guards accepted and all10 still require review; no false-review reduction.
+
 Start: 2026-11-14, branch `main`, HEAD `81abd44`.
 User request: senior review, measured targeted improvements and local commits only.
 Never push, tag, rewrite history, modify assignments/harness/client inputs/labels,

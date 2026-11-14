@@ -2,6 +2,13 @@
 
 ## Phase 2 fresh measurements — 14 November 2026, work ongoing
 
+Current RAG code f91c9f3:146 tests pass, full QA27/27 with4/4 refusal and zero
+leaks, report phase2_metric_guard_20261114. Clean source48b106c had27/27 and81/90;
+its first native full run includes an observed host Modern Standby delay418.996s
+(server request10070ms). Raw logs/power events retained; awake full confirmation
+phase2_release_confirmed_20261114 keeps27/27,81/90,6/6 agent, ask p9513.032s,
+extract p9510.712s. Current-source final deployment/resource tests still follow.
+
 Combined48b106c, reports/phase2_candidate_full_20261114: all31 questions,
 10 uploads/6 scenarios,27/27 answers/citations,3/3 cross-language,4/4 refusals,
 81/90 fields,8/10 schema-valid,6/10 exact,6/6 agent/19 checks, zero leaks/errors/
