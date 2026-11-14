@@ -1,7 +1,26 @@
-# Change request — BLOCKED BY INSTRUCTOR
+# Official change request received — implementation is on its branch
 
-**BLOCKED BY INSTRUCTOR — LIVE CHANGE REQUEST NOT PROVIDED.** No unique instructor-provided request was found in the accessible official materials or repository during final closure on 14 November 2026. The student's private inbox and paper handouts are not accessible here. No request, implementation, acceptance result or assessment score is invented.
+The real TY5-17 request has now been located in the supplied official materials:
+**Evidence quotes in citations**. It adds a string quote(max300) copied literally
+from the matching stored chunk,retaining file/page and measuring SetA fact coverage.
+This supersedes the earlier unavailable-request snapshot. No implementation is
+made on main or freeze. Branch `change-request` is based on freeze8701c27;
+its CHANGE_REQUEST.md will contain implementation/tests/actual measurements.
 
-The present-day `freeze` tag now targets verified release `8701c27f55b76cdc3dcee729c69f9f61aaac492c`; it was created at **2026-11-14 21:44:35 +03:00** with the student's explicit approval. `a-submit` is unchanged. No `change-request` branch is created without an actual request; its absence is an external grading dependency, not a missing core R1–R8 implementation.
+Main retains this received-request pointer under post-freeze Markdown rules.
+Read the completed branch document at:
+https://github.com/roaaibrahimm/Roaa_Almanasrah_TY5/blob/change-request/deliverables/CHANGE_REQUEST.md
 
-For a future authorized request, record its exact wording, questions/assumptions, design and affected files, API compatibility, before/after tests and full Set A measurements, implementation/documentation commits, and remaining limitations. This file will be completed from the real request and measured results.
+## Exact official request as received
+
+# Change request TY5-17: Evidence quotes in citations
+
+Release: Day 4 (Wednesday 21 October) at 09:35. Due: pushed on branch `change-request` by 11:00 with `deliverables/CHANGE_REQUEST.md`.
+
+Staff want to see the exact sentence behind an answer.
+
+- Add `quote` (string, max 300 characters) to every citation of `/ask`: the passage from the cited page that supports the answer. Keep `file` and `page` as they are (the contract stays valid).
+- The quote must be copied from the document text (or OCR text), not written by the model: verify it is a substring of the stored chunk and drop or fix it otherwise.
+- Report on Set A how often the quote contains the expected fact.
+
+Deliver: the change on branch `change-request`, tests for it, and `deliverables/CHANGE_REQUEST.md` (what you changed, how you tested it, measured impact, what you would do with more time).

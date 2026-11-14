@@ -59,3 +59,12 @@ or model benchmark was done. The student did not confirm the account-to-email
 mapping and chose to handle official-email invitations in the GitHub website;
 the agent did not change collaborator access. No live presentation, Q&A,
 instructor response, unseen result, grade or student attestation is claimed.
+
+
+Official assessment continuation,14November2026:Codex located the actual client
+SetB/unique request,verified package hashes,evaluated unchanged freeze in isolated
+state,and wrote measured failure analysis with labelled diagnostic replays.
+SetB was not used to tune production logic. Raw reports were published on the
+actual change-request branch to respect main's Markdown-only post-freeze rule.
+Quote implementation and its tests/SetA coverage belong exclusively to that
+branch. No unseen score,client answer or personal attestation is fabricated.

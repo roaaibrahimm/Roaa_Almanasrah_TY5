@@ -1,5 +1,17 @@
 # Final submission checkpoint — 14 November 2026
 
+## Official assessment inputs now located — 14 November2026
+
+Earlier unavailable-input statements below are historical. Official TY5-17
+SetB and Evidence-quotes change request were found in the supplied materials.
+Frozen SetB completed:11/16 QA/citations,2/4 refusals,0 leaks,25/36 fields,
+1/4 schema-valid,3 wrong docs reviewed. See FAILURE_ANALYSIS.md for every
+failure and verified-vs-hypothesized causes. No frozen code tuning performed.
+Raw evidence is published on change-request(reports/official_set_b_20261114),
+commit273bfb9. Actual quote implementation follows there,not on main.
+Only deliverables Markdown changes may go to main;never move freeze/a-submit.
+
+
 ## Latest final closure
 
 Read [SUBMISSION_CLOSURE_AR.md](SUBMISSION_CLOSURE_AR.md). Five actual client
