@@ -64,6 +64,11 @@ def test_unrelated_topic_negation_and_non_numeric_questions_keep_normal_rag():
     assert grounded_numeric_lookup("Would home collection cost more if I add insurance?", chunks) is None
 
 
+def test_partial_numeric_fact_cannot_answer_a_second_requested_metric():
+    chunks = [source("The home collection fee is JOD 13.375.")]
+    assert grounded_numeric_lookup("What is the home collection fee and duration in days?", chunks) is None
+
+
 def test_location_translation_is_bounded_query_only_and_failure_is_safe():
     class Model:
         def json(self, messages, schema, **kwargs):

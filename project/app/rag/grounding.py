@@ -47,7 +47,7 @@ EXTRA_STOP = set("a s at within through when value presentation been have has ha
 OPERATIONS = {"collection", "delivery", "redelivery", "home", "express"}
 METRICS = {"fee", "percentage", "declared_value", "length", "duration", "maximum"}
 CONDITIONS = OPERATIONS | {"not", "fault", "late", "insurance", "declared_value", "identity", "recipient", "above"}
-_TERMS = [(re.compile(r"(?<!\w)" + re.escape(alias) + r"(?!\w)"), concept)
+_TERMS = [(re.compile(re.escape(alias) if alias == "%" else r"(?<!\w)" + re.escape(alias) + r"(?!\w)"), concept)
           for alias, concept in sorted(
               {(normalize(alias), concept) for concept, aliases in ALIASES.items() for alias in aliases},
               key=lambda pair: len(pair[0]), reverse=True)]
@@ -123,7 +123,8 @@ def grounded_numeric_lookup(question: str, chunks: list[dict], entity_hint=None)
         # A printed fee-row may inherit its metric from an explicit nearby heading.
         if re.search(r"رسوم الخدمات|service fees|services and prices", unit.get("page_text", unit["text"]), re.I):
             context.add("fee")
-        if not query & CONDITIONS <= context or ("not" in context and "not" not in query):
+        if (not query & CONDITIONS <= context or not query & METRICS <= context
+                or ("not" in context and "not" not in query)):
             continue
         score = len(query & context) / len(query)
         if score >= .72:
