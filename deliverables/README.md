@@ -1,5 +1,12 @@
 # TY5-17 handover
 
+Latest: [final closure and grading checklist](SUBMISSION_CLOSURE_AR.md),
+[five posted client questions](CLIENT_QUESTIONS.md), and
+[personal presentation guide](PRESENTATION_GUIDE_AR.md). Present-day annotated
+`freeze` targets verified `8701c27`; subsequent main changes are deliverables
+Markdown only. Set B/live request and instructor access acceptance remain
+external obligations. Read the closure record before older audit snapshots.
+
 Start with [the final submission audit](FINAL_SUBMISSION_AUDIT_AR.md) and
 [RESUME.md](RESUME.md). Default full evaluation:27/27 answers/citations,
 81/90 fields,6/6 agent,4/4 refusals,zero leaks;146 automated tests and26/26

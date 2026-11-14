@@ -48,3 +48,14 @@ no credentials are printed/committed. Private repository identity,fast-forward
 history,remote artifact blobs and collaborator/invitation state are checked;
 no access is granted and no personal understanding/attestation is signed.
 Human review,missing SetB/live request and physical8GB validation remain pending.
+
+Final closure, 14 November 2026: Codex posted the student's five explicitly
+authorized client-question issues (#1–#5), recorded their actual URLs/timestamps,
+and created/published the present-day annotated freeze on 8701c27 after the
+student's explicit confirmation. It prepared a personal presentation guide and
+grading/blocker checklist, and corrected pending Set B/live-request records.
+Only deliverables Markdown changes follow the freeze; no new application work
+or model benchmark was done. The student did not confirm the account-to-email
+mapping and chose to handle official-email invitations in the GitHub website;
+the agent did not change collaborator access. No live presentation, Q&A,
+instructor response, unseen result, grade or student attestation is claimed.

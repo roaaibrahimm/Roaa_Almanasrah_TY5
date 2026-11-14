@@ -1,5 +1,25 @@
 # Final submission checkpoint — 14 November 2026
 
+## Latest final closure
+
+Read [SUBMISSION_CLOSURE_AR.md](SUBMISSION_CLOSURE_AR.md). Five actual client
+questions are now posted as GitHub Issues #1–#5, with the required prefix/label
+and real 14 November timestamps in [CLIENT_QUESTIONS.md](CLIENT_QUESTIONS.md).
+The student explicitly approved creating `freeze` on verified `8701c27` today;
+annotated tag published at 21:44:35 +03:00. `a-submit` stays at `962afce`.
+After freeze, only `deliverables/*.md` may change on main; never move tags.
+
+The two existing EmranAI7/tahircyborg invitations were expired. Their official
+email mapping was not proved; the student declined to confirm the usernames
+and chose to send official-email invitations through the GitHub website.
+No access was changed by the agent. Acceptance requires the instructors.
+Set B and the actual live request remain unavailable; the corresponding files
+explicitly record instructor blockers. No fake change-request branch.
+[PRESENTATION_GUIDE_AR.md](PRESENTATION_GUIDE_AR.md) prepares the live demo/Q&A;
+it does not claim the live assessment or personal attestation is complete.
+
+Earlier release measurements below are preserved, not re-run during closure.
+
 ## Final submission verification — 14 November 2026
 
 The user explicitly authorized final publication to the verified private
