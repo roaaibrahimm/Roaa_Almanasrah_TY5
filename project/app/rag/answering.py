@@ -96,6 +96,10 @@ class Answerer:
         extractive = extractive_lookup(question,chunks)
         if extractive is not None:
             return extractive
+        if hasattr(self.retriever, "ground"):
+            grounded = self.retriever.ground(question, role)
+            if grounded is not None:
+                return grounded
         # Collapse PDF layout padding and bound evidence before the model context fills.
         # Keep the question last so backend context trimming cannot remove it first.
         evidence = []

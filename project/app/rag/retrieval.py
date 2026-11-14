@@ -12,6 +12,7 @@ from app.infrastructure.ollama import Ollama
 from app.infrastructure.store import Store
 from app.text import tokens
 from app.rag.recency import effective_context
+from app.rag.grounding import grounded_numeric_lookup, translate_location
 
 STOP = set("what which is are the a an of in to for and on how with by from its it be do does our your this as".split())
 
@@ -51,14 +52,24 @@ class Retriever:
     def __init__(self, settings: Settings, config: ClientConfig, store: Store, ollama: Ollama):
         self.settings, self.config, self.store, self.ollama = settings, config, store, ollama
 
-    def retrieve(self, question: str, role: str) -> list[dict]:
+    def authorized_chunks(self, role: str) -> list[dict]:
         categories = self.config.categories_for(role)
         if not categories:
             return []
         files = active_files(self.config, categories)
         ready = {r["file"] for r in self.store.files() if r["status"] == "ready"}
         allowed = [c for c in self.store.chunks(categories) if c["file"] in files & ready]
-        allowed = effective_context(allowed, self.config)
+        return effective_context(allowed, self.config)
+
+    def ground(self, question: str, role: str):
+        if self.settings.fact_alignment == "off":
+            return None
+        return grounded_numeric_lookup(question, self.authorized_chunks(role),
+                                       lambda name: translate_location(name, self.ollama))
+
+    def retrieve(self, question: str, role: str) -> list[dict]:
+        categories = self.config.categories_for(role)
+        allowed = self.authorized_chunks(role)
         if not allowed:
             return []
         by_id = {c["id"]: c for c in allowed}
@@ -82,7 +93,8 @@ class Retriever:
         selected = ranked[:self.settings.top_k]
         # Include effective amendments to any selected base, without discarding its other rules.
         bases = {c["file"] for c in selected}
-        amendments = {f for f in files if set(self.config.documents[f].get("amends") or []) & bases}
+        amendments = {c["file"] for c in allowed
+                      if set(self.config.documents[c["file"]].get("amends") or []) & bases}
         for chunk in allowed:
             if chunk["file"] in amendments and chunk["id"] not in {c["id"] for c in selected}:
                 selected.append(chunk)

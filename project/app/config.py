@@ -62,6 +62,7 @@ class Settings:
     chunk_overlap: int = field(default_factory=lambda: int(_env("CHUNK_OVERLAP", "160")))
     chunk_strategy: str = field(default_factory=lambda: _env("CHUNK_STRATEGY", "structure"))
     retrieval: str = field(default_factory=lambda: _env("RETRIEVAL", "dense"))
+    fact_alignment: str = field(default_factory=lambda: _env("FACT_ALIGNMENT", "bilingual"))
     top_k: int = field(default_factory=lambda: int(_env("TOP_K", "5")))
     min_dense_score: float = field(default_factory=lambda: float(_env("MIN_DENSE_SCORE", "0.35")))
     model_timeout: float = field(default_factory=lambda: float(_env("MODEL_TIMEOUT", "90")))
@@ -78,6 +79,8 @@ class Settings:
             raise ValueError("Invalid chunk size/overlap")
         if self.chunk_strategy not in {"fixed", "structure"} or self.retrieval not in {"dense", "bm25", "hybrid"}:
             raise ValueError("Invalid chunk/retrieval strategy")
+        if self.fact_alignment not in {"off", "bilingual"}:
+            raise ValueError("Invalid fact alignment strategy")
         if not 1 <= self.top_k <= 12 or not 0 <= self.min_dense_score <= 1:
             raise ValueError("Invalid retrieval settings")
         if min(self.ocr_dpi, self.num_ctx, self.max_tokens, self.num_thread, self.max_upload_mb,
